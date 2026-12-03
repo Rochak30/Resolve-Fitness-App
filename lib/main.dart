@@ -3,8 +3,14 @@ import 'package:provider/provider.dart';
 import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:resolve/firebase_options.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
