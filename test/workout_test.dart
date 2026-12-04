@@ -31,6 +31,17 @@ void main() {
     expect(find.text('Barbell Bicep Curl'), findsOneWidget);
   });
 
+  testWidgets('Load buttons change the weight', (WidgetTester tester) async {
+    await openWorkout(tester);
+    expect(find.text('15.0 KG'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('+1.25'));
+    await tester.tap(find.text('+1.25'));
+    await tester.pump();
+
+    expect(find.text('16.25 KG'), findsOneWidget);
+  });
+
   test('Logging sets moves to the next exercise', () async {
     final viewModel = WorkoutViewModel(repository: WorkoutRepositoryImpl());
     await viewModel.load();

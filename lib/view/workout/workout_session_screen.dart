@@ -8,6 +8,7 @@ import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/model/workout_exercise.dart';
 import 'package:resolve/view/workout/widgets/exercise_card.dart';
 import 'package:resolve/view/workout/widgets/exercise_progress_bar.dart';
+import 'package:resolve/view/workout/widgets/set_card.dart';
 import 'package:resolve/view/workout/widgets/workout_header.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
@@ -121,6 +122,15 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
                 ExerciseCard(
                   exercise: exercise,
                   onGuide: () => _openGuide(exercise),
+                ),
+                const SizedBox(height: 14),
+
+                // ---------- Current set ----------
+                SetCard(
+                  exercise: exercise,
+                  currentSet: viewModel.currentSet,
+                  kg: viewModel.kg,
+                  onKgChange: viewModel.changeKg,
                 ),
               ],
             ),
