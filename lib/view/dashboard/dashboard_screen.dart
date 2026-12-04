@@ -63,10 +63,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 todayIndex: 5,
               ),
               const SizedBox(height: 24),
-              // Steps, calories and heart rate cards go here.
-
-              // ---------- Weekly progress (Nirajan) ----------
-              // Gym attendance and the weekly calories chart go here.
 
               // ---------- Today's workout ----------
               SectionHeader(
@@ -105,8 +101,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
 
       // ---------- Bottom navigation ----------
-      floatingActionButton: ScanButton(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => _showComingSoon('QR check-in'),
+        child: const Icon(Icons.qr_code_scanner),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: DashboardBottomNav(
