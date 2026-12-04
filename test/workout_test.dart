@@ -56,6 +56,46 @@ void main() {
     expect(find.text('9: you could do about 1 more rep'), findsOneWidget);
   });
 
+  testWidgets('Logging a set starts a rest timer', (WidgetTester tester) async {
+    await openWorkout(tester);
+
+    await tester.tap(find.text('LOG SET 1 & REST (60S) →'));
+    await tester.pump();
+    expect(find.text('60s'), findsOneWidget);
+    expect(find.text('SET 2 OF 3'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('58s'), findsOneWidget);
+
+    await tester.tap(find.text('Skip rest'));
+    await tester.pump();
+    expect(find.text('LOG SET 2 & REST (60S) →'), findsOneWidget);
+  });
+
+  testWidgets('END asks before leaving the workout', (
+    WidgetTester tester,
+  ) async {
+    await openWorkout(tester);
+
+    await tester.tap(find.text('END'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('End workout?'), findsOneWidget);
+  });
+
+  testWidgets('Skipping every exercise shows the summary', (
+    WidgetTester tester,
+  ) async {
+    await openWorkout(tester);
+
+    for (int i = 0; i < 6; i++) {
+      await tester.tap(find.text('Skip Exercise'));
+      await tester.pump();
+    }
+
+    expect(find.text('Workout complete'), findsOneWidget);
+  });
+
   test('Logging sets moves to the next exercise', () async {
     final viewModel = WorkoutViewModel(repository: WorkoutRepositoryImpl());
     await viewModel.load();

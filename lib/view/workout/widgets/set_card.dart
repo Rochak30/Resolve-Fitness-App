@@ -194,7 +194,9 @@ class SetCard extends StatelessWidget {
             ),
           ),
           Text(
-            'Total weight for ${exercise.equipment.toLowerCase()}',
+            _isBodyweight
+                ? 'Leave at 0 if you add no weight'
+                : 'Total weight for ${exercise.equipment.toLowerCase()}',
             style: const TextStyle(color: AppColors.grey, fontSize: 11),
           ),
           const SizedBox(height: 8),
