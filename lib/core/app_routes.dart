@@ -10,6 +10,8 @@ import 'package:resolve/view/onboarding/training_preferences_screen.dart';
 import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
+import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
+import 'package:resolve/view/exercises/exercise_selection.dart';
 
 class AppRoutes {
   // ---------- Route names ----------
@@ -24,6 +26,8 @@ class AppRoutes {
   static const String editProfile = '/edit-profile';
   static const String settings = '/settings';
   static const String dashboard = '/dashboard';
+  static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
+  static const String exerciseSelection = '/exercise-selection';
 
   // ---------- Route table ----------
   static final Map<String, WidgetBuilder> routes = {
@@ -38,5 +42,8 @@ class AppRoutes {
     editProfile: (context) => const EditProfileScreen(),
     settings: (context) => const SettingsScreen(),
     dashboard: (context) => const DashboardScreen(),
+    exerciseSearchAndFilters: (context) =>
+        const ExerciseSearchAndFiltersScreen(),
+    exerciseSelection: (context) => const ExerciseSelectionScreen(),
   };
 }

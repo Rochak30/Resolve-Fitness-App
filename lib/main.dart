@@ -5,6 +5,7 @@ import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:resolve/firebase_options.dart';
+import 'package:resolve/viewmodel/exercise_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +24,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileViewModel()),
         ChangeNotifierProvider(create: (_) => TrainingPreferencesViewModel()),
+        ChangeNotifierProvider(create: (_) => ExerciseViewModel()),
       ],
       
       child: MaterialApp(
@@ -37,7 +39,7 @@ class MyApp extends StatelessWidget {
         ),
 
         // ---------- Routes ----------
-        initialRoute: AppRoutes.trainingPreferences,
+        initialRoute: AppRoutes.exerciseSelection,
         routes: AppRoutes.routes,
       ),
     );
