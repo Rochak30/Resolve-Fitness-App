@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:resolve/main.dart';
+import 'package:resolve/repository/dashboard_repository_impl.dart';
 import 'package:resolve/view/dashboard/dashboard_screen.dart';
+import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -50,7 +53,14 @@ void main() {
   testWidgets('Dashboard shows today\'s workout and meals', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: DashboardScreen()));
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) =>
+            DashboardViewModel(repository: DashboardRepositoryImpl()),
+        child: const MaterialApp(home: DashboardScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
 
     // ---------- Workout card ----------
     expect(find.text('Chest workout'), findsOneWidget);

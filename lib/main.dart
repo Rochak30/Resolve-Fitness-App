@@ -1,10 +1,20 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_routes.dart';
+import 'package:resolve/firebase_options.dart';
+import 'package:resolve/repository/auth_repository_impl.dart';
+import 'package:resolve/repository/dashboard_repository_impl.dart';
+import 'package:resolve/repository/workout_repository_impl.dart';
+import 'package:resolve/viewmodel/auth_viewmodel.dart';
+import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
+import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -15,10 +25,19 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(
+          create: (_) => AuthViewModel(repository: AuthRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              DashboardViewModel(repository: DashboardRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => WorkoutViewModel(repository: WorkoutRepositoryImpl()),
+        ),
         ChangeNotifierProvider(create: (_) => ProfileViewModel()),
         ChangeNotifierProvider(create: (_) => TrainingPreferencesViewModel()),
       ],
-      
       child: MaterialApp(
         // ---------- App settings ----------
         debugShowCheckedModeBanner: false,
@@ -31,7 +50,7 @@ class MyApp extends StatelessWidget {
         ),
 
         // ---------- Routes ----------
-        initialRoute: AppRoutes.trainingPreferences,
+        initialRoute: AppRoutes.login,
         routes: AppRoutes.routes,
       ),
     );

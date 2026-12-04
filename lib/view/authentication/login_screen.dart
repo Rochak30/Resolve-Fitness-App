@@ -1,9 +1,11 @@
 // Owner: Rochak
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/view/authentication/widgets/social_media_card.dart';
+import 'package:resolve/viewmodel/auth_viewmodel.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -28,10 +30,21 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   // ---------- Actions ----------
-  void _signIn() {
-    if (_formKey.currentState!.validate()) {
-      // Sprint 1 has no backend, so any valid email and passkey signs in.
+  Future<void> _signIn() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final AuthViewModel viewModel = context.read<AuthViewModel>();
+    final bool signedIn = await viewModel.login(
+      _emailController.text.trim(),
+      _passwordController.text,
+    );
+    if (!mounted) return;
+
+    if (signedIn) {
       Navigator.pushReplacementNamed(context, AppRoutes.dashboard);
+    } else {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(viewModel.errorMessage!)));
     }
   }
 
@@ -43,6 +56,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // The button is switched off while signing in, to stop double taps.
+    final bool isSigningIn = context.watch<AuthViewModel>().isLoading;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -270,7 +286,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: double.infinity,
                   height: 56,
                   child: ElevatedButton(
-                    onPressed: _signIn,
+                    onPressed: isSigningIn ? null : _signIn,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.teal,
                       foregroundColor: AppColors.green,
