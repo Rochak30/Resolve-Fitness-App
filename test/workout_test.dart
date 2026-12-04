@@ -1,8 +1,36 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
+import 'package:resolve/view/workout/workout_session_screen.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
+// Opens the workout screen on a phone-sized test screen.
+Future<void> openWorkout(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+
+  await tester.pumpWidget(
+    ChangeNotifierProvider(
+      create: (_) => WorkoutViewModel(repository: WorkoutRepositoryImpl()),
+      child: const MaterialApp(home: WorkoutSessionScreen()),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('Workout screen shows the first exercise', (
+    WidgetTester tester,
+  ) async {
+    await openWorkout(tester);
+
+    expect(find.text('EXERCISE 1 OF 6'), findsOneWidget);
+    expect(find.text('0% Completed'), findsOneWidget);
+    expect(find.text('Barbell Bicep Curl'), findsOneWidget);
+  });
+
   test('Logging sets moves to the next exercise', () async {
     final viewModel = WorkoutViewModel(repository: WorkoutRepositoryImpl());
     await viewModel.load();

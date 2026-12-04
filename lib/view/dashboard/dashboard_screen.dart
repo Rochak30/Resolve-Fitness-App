@@ -34,6 +34,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   // ---------- Actions ----------
+  void _startWorkout() {
+    Navigator.pushNamed(context, AppRoutes.workoutSession);
+  }
+
   void _showComingSoon(String feature) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('$feature is coming in a later sprint')),
@@ -55,7 +59,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: DashboardBottomNav(
-        onWorkoutTap: () => _showComingSoon('Workouts'),
+        onWorkoutTap: _startWorkout,
         onMealTap: () => _showComingSoon('Meals'),
         onProfileTap: () => Navigator.pushNamed(context, AppRoutes.profile),
       ),
@@ -124,7 +128,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             title: summary.workout.title,
             details: summary.workout.details,
             level: summary.workout.level,
-            onStart: () => _showComingSoon('Workouts'),
+            onStart: _startWorkout,
           ),
           const SizedBox(height: 40),
 
