@@ -18,4 +18,10 @@ class AppColors {
   static const Color green = Color(0xFF2E6B5E);
   static const Color mint = Color(0xFFDDEFEA);
   static const Color teal = Color(0xFF8FCBC4);
+
+  static const Color dark = Color(0xFF263238);    // titles, buttons
+  static const Color slate = Color(0xFF455A64);   // secondary text, icons
+  
+  static const Color border = Color(0xFFCFD8DC);  // borders, dividers
+  static const Color background = Color(0xFFECEFF1); // screen background
 }

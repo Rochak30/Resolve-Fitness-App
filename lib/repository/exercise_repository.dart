@@ -1,6 +1,4 @@
-
-
-import 'package:cloud_firestore/cloud_firestore.dart';
+﻿import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../model/exercise.dart';
 
@@ -13,7 +11,6 @@ class ExerciseRepository {
       : _customFirestore = firestore;
 
   FirebaseFirestore get _db => _customFirestore ?? FirebaseFirestore.instance;
-
 
   Future<List<Exercise>> fetchAll() async {
     final snapshot = await _db.collection(_collection).get();
@@ -85,7 +82,6 @@ class ExerciseRepository {
       equipment: Equipment.bodyweight,
       category: ExerciseCategory.mobility,
     ),
-
     Exercise(
       id: 'ex_007',
       name: 'Barbell Bent-Over Row',
@@ -128,7 +124,6 @@ class ExerciseRepository {
       equipment: Equipment.bodyweight,
       category: ExerciseCategory.mobility,
     ),
-
     Exercise(
       id: 'ex_013',
       name: 'Barbell Overhead Press',
@@ -171,7 +166,6 @@ class ExerciseRepository {
       equipment: Equipment.bodyweight,
       category: ExerciseCategory.mobility,
     ),
-
     Exercise(
       id: 'ex_019',
       name: 'Barbell Bicep Curl',
@@ -207,7 +201,6 @@ class ExerciseRepository {
       equipment: Equipment.bodyweight,
       category: ExerciseCategory.strength,
     ),
-
     Exercise(
       id: 'ex_024',
       name: 'Barbell Back Squat',
@@ -257,7 +250,6 @@ class ExerciseRepository {
       equipment: Equipment.bodyweight,
       category: ExerciseCategory.mobility,
     ),
-
     Exercise(
       id: 'ex_031',
       name: 'Dumbbell Russian Twist',
