@@ -1,9 +1,10 @@
 // Owner: Rochak (layout, workout, meals) and Nirajan (quick access, weekly progress)
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/core/app_routes.dart';
-import 'package:resolve/model/meal.dart';
+import 'package:resolve/model/dashboard_summary.dart';
 import 'package:resolve/view/dashboard/widgets/dashboard_bottom_nav.dart';
 import 'package:resolve/view/dashboard/widgets/dashboard_header.dart';
 import 'package:resolve/view/dashboard/widgets/gym_attendance_row.dart';
@@ -12,6 +13,7 @@ import 'package:resolve/view/dashboard/widgets/section_header.dart';
 import 'package:resolve/view/dashboard/widgets/todays_meals_card.dart';
 import 'package:resolve/view/dashboard/widgets/weekly_calories_chart.dart';
 import 'package:resolve/view/dashboard/widgets/workout_plan_card.dart';
+import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -21,11 +23,15 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  // ---------- Hardcoded data (Sprint 1 has no backend) ----------
-  final List<Meal> _meals = const [
-    Meal(name: 'Breakfast', foods: 'Oats, Berries & Whey', calories: 420),
-    Meal(name: 'Lunch', foods: 'Grilled Chicken & Brown Rice', calories: 680),
-  ];
+  // ---------- Load the data ----------
+  @override
+  void initState() {
+    super.initState();
+    // Waits for the first frame, so the screen is ready to be updated.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<DashboardViewModel>().load();
+    });
+  }
 
   // ---------- Actions ----------
   void _showComingSoon(String feature) {
@@ -36,69 +42,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final DashboardViewModel viewModel = context.watch<DashboardViewModel>();
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ---------- Header ----------
-              DashboardHeader(
-                name: 'Resolve User',
-                onNotificationsTap: () => _showComingSoon('Notifications'),
-              ),
-              const SizedBox(height: 20),
-
-              // ---------- Quick access (Nirajan) ----------
-              const QuickStatsRow(),
-              const SizedBox(height: 24),
-
-              // ---------- Weekly progress (Nirajan) ----------
-              const GymAttendanceRow(isCheckedIn: false),
-              const SizedBox(height: 24),
-              const WeeklyCaloriesChart(
-                caloriesPerDay: [85, 120, 105, 125, 100, 150, 70],
-                todayIndex: 5,
-              ),
-              const SizedBox(height: 24),
-
-              // ---------- Today's workout ----------
-              SectionHeader(
-                title: 'Personalized workout plan',
-                actionText: 'View all',
-                onActionTap: () => _showComingSoon('Workout plans'),
-              ),
-              const SizedBox(height: 15),
-              WorkoutPlanCard(
-                imagePath: 'assets/images/chest_workout.png',
-                title: 'Chest workout',
-                details: '5–8 min · Strength training',
-                level: 'Intermediate',
-                onStart: () => _showComingSoon('Workouts'),
-              ),
-              const SizedBox(height: 40),
-
-              // ---------- Today's meals ----------
-              SectionHeader(
-                title: "Today's Meals",
-                actionText: '+ Log meal',
-                onActionTap: () => _showComingSoon('Meal logging'),
-              ),
-              const SizedBox(height: 12),
-              TodaysMealsCard(
-                caloriesEaten: 1840,
-                calorieGoal: 2400,
-                proteinGrams: 95,
-                carbsGrams: 180,
-                meals: _meals,
-                onLogMeal: () => _showComingSoon('Meal logging'),
-              ),
-            ],
-          ),
-        ),
-      ),
+      body: SafeArea(child: _buildBody(viewModel)),
 
       // ---------- Bottom navigation ----------
       floatingActionButton: FloatingActionButton(
@@ -110,6 +58,92 @@ class _DashboardScreenState extends State<DashboardScreen> {
         onWorkoutTap: () => _showComingSoon('Workouts'),
         onMealTap: () => _showComingSoon('Meals'),
         onProfileTap: () => Navigator.pushNamed(context, AppRoutes.profile),
+      ),
+    );
+  }
+
+  // ---------- Page content ----------
+  Widget _buildBody(DashboardViewModel viewModel) {
+    final DashboardSummary? summary = viewModel.summary;
+
+    // Nothing to show yet: either still loading, or loading failed.
+    if (summary == null) {
+      if (viewModel.errorMessage == null) {
+        return const Center(
+          child: CircularProgressIndicator(color: AppColors.green),
+        );
+      }
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(viewModel.errorMessage!),
+            TextButton(
+              onPressed: viewModel.load,
+              child: const Text('Try again'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // ---------- Header ----------
+          DashboardHeader(
+            name: summary.userName,
+            onNotificationsTap: () => _showComingSoon('Notifications'),
+          ),
+          const SizedBox(height: 20),
+
+          // ---------- Quick access (Nirajan) ----------
+          const QuickStatsRow(),
+          const SizedBox(height: 24),
+
+          // ---------- Weekly progress (Nirajan) ----------
+          GymAttendanceRow(isCheckedIn: summary.isCheckedIn),
+          const SizedBox(height: 24),
+          WeeklyCaloriesChart(
+            caloriesPerDay: summary.caloriesPerDay,
+            todayIndex: summary.todayIndex,
+          ),
+          const SizedBox(height: 24),
+
+          // ---------- Today's workout ----------
+          SectionHeader(
+            title: 'Personalized workout plan',
+            actionText: 'View all',
+            onActionTap: () => _showComingSoon('Workout plans'),
+          ),
+          const SizedBox(height: 15),
+          WorkoutPlanCard(
+            imagePath: summary.workout.imagePath,
+            title: summary.workout.title,
+            details: summary.workout.details,
+            level: summary.workout.level,
+            onStart: () => _showComingSoon('Workouts'),
+          ),
+          const SizedBox(height: 40),
+
+          // ---------- Today's meals ----------
+          SectionHeader(
+            title: "Today's Meals",
+            actionText: '+ Log meal',
+            onActionTap: () => _showComingSoon('Meal logging'),
+          ),
+          const SizedBox(height: 12),
+          TodaysMealsCard(
+            caloriesEaten: summary.caloriesEaten,
+            calorieGoal: summary.calorieGoal,
+            proteinGrams: summary.proteinGrams,
+            carbsGrams: summary.carbsGrams,
+            meals: summary.meals,
+            onLogMeal: () => _showComingSoon('Meal logging'),
+          ),
+        ],
       ),
     );
   }
