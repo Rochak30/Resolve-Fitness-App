@@ -10,7 +10,12 @@ import 'package:resolve/view/onboarding/training_preferences_screen.dart';
 import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
+<<<<<<< HEAD
 import 'package:resolve/view/workout/workout_session_screen.dart';
+=======
+import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
+import 'package:resolve/view/exercises/exercise_selection.dart';
+>>>>>>> 3990f765599116baa95fd03c98b1d599372bfc98
 
 class AppRoutes {
   // ---------- Route names ----------
@@ -25,7 +30,12 @@ class AppRoutes {
   static const String editProfile = '/edit-profile';
   static const String settings = '/settings';
   static const String dashboard = '/dashboard';
+<<<<<<< HEAD
   static const String workoutSession = '/workout-session';
+=======
+  static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
+  static const String exerciseSelection = '/exercise-selection';
+>>>>>>> 3990f765599116baa95fd03c98b1d599372bfc98
 
   // ---------- Route table ----------
   static final Map<String, WidgetBuilder> routes = {
@@ -40,6 +50,12 @@ class AppRoutes {
     editProfile: (context) => const EditProfileScreen(),
     settings: (context) => const SettingsScreen(),
     dashboard: (context) => const DashboardScreen(),
+<<<<<<< HEAD
     workoutSession: (context) => const WorkoutSessionScreen(),
+=======
+    exerciseSearchAndFilters: (context) =>
+        const ExerciseSearchAndFiltersScreen(),
+    exerciseSelection: (context) => const ExerciseSelectionScreen(),
+>>>>>>> 3990f765599116baa95fd03c98b1d599372bfc98
   };
 }
