@@ -13,6 +13,7 @@ import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:resolve/firebase_options.dart';
 import 'package:resolve/viewmodel/exercise_viewmodel.dart';
+import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
