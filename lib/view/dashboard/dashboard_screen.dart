@@ -52,7 +52,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 20),
 
               // ---------- Quick access (Nirajan) ----------
-<<<<<<< HEAD
               const QuickStatsRow(),
               const SizedBox(height: 24),
 
@@ -64,12 +63,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 todayIndex: 5,
               ),
               const SizedBox(height: 24),
-=======
               // Steps, calories and heart rate cards go here.
 
               // ---------- Weekly progress (Nirajan) ----------
               // Gym attendance and the weekly calories chart go here.
->>>>>>> 10bbaeffef6036c15a2d494072710b6987b8e494
 
               // ---------- Today's workout ----------
               SectionHeader(
@@ -79,7 +76,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: 15),
               WorkoutPlanCard(
-                imagePath: 'assets/images/chest_workout_2.png',
+                imagePath: 'assets/images/chest_workout.png',
                 title: 'Chest workout',
                 details: '5–8 min · Strength training',
                 level: 'Intermediate',

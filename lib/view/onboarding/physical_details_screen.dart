@@ -65,7 +65,7 @@ class _PhysicalDetailsScreenState extends State<PhysicalDetailsScreen> {
       );
       return;
     }
-    Navigator.of(context).pushNamed(AppRoutes.trainingPreferences);
+    // Navigator.of(context).pushNamed(AppRoutes.trainingPreferences);
   }
 
   void _onSkip() {

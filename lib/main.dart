@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
         ),
 
         // ---------- Routes ----------
-        initialRoute: AppRoutes.trainingPreferences,
+        initialRoute: AppRoutes.login,
         routes: AppRoutes.routes,
       ),
     );
