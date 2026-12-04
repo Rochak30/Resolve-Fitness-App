@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/model/workout_exercise.dart';
+import 'package:resolve/view/workout/widgets/exercise_card.dart';
 import 'package:resolve/view/workout/widgets/exercise_progress_bar.dart';
 import 'package:resolve/view/workout/widgets/workout_header.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
@@ -117,13 +118,9 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
                 const SizedBox(height: 16),
 
                 // ---------- Current exercise ----------
-                Text(
-                  exercise.name,
-                  style: const TextStyle(
-                    color: AppColors.textDark,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                  ),
+                ExerciseCard(
+                  exercise: exercise,
+                  onGuide: () => _openGuide(exercise),
                 ),
               ],
             ),
