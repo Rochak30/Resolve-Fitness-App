@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/model/workout_exercise.dart';
 import 'package:resolve/view/workout/widgets/format_kg.dart';
+import 'package:resolve/view/workout/widgets/reps_and_effort.dart';
 import 'package:resolve/view/workout/widgets/round_button.dart';
 
 // The set being done now: its target and what was actually lifted.
@@ -12,6 +13,10 @@ class SetCard extends StatelessWidget {
   final int currentSet;
   final double kg;
   final ValueChanged<double> onKgChange;
+  final int reps;
+  final ValueChanged<int> onRepsChange;
+  final int rpe;
+  final ValueChanged<int> onRpeSelected;
 
   const SetCard({
     super.key,
@@ -19,6 +24,10 @@ class SetCard extends StatelessWidget {
     required this.currentSet,
     required this.kg,
     required this.onKgChange,
+    required this.reps,
+    required this.onRepsChange,
+    required this.rpe,
+    required this.onRpeSelected,
   });
 
   // Exercises such as dips use your own body, so the target has no weight.
@@ -236,6 +245,15 @@ class SetCard extends StatelessWidget {
                 child: RoundButton(label: '+5', onTap: () => onKgChange(5)),
               ),
             ],
+          ),
+          const SizedBox(height: 16),
+
+          // ---------- Repetitions and effort ----------
+          RepsAndEffort(
+            reps: reps,
+            onRepsChange: onRepsChange,
+            rpe: rpe,
+            onRpeSelected: onRpeSelected,
           ),
         ],
       ),

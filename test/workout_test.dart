@@ -42,6 +42,20 @@ void main() {
     expect(find.text('16.25 KG'), findsOneWidget);
   });
 
+  testWidgets('Reps and effort can be changed', (WidgetTester tester) async {
+    await openWorkout(tester);
+
+    await tester.ensureVisible(find.text('+'));
+    await tester.tap(find.text('+'));
+    await tester.pump();
+    expect(find.text('13 REPS'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('9'));
+    await tester.tap(find.text('9'));
+    await tester.pump();
+    expect(find.text('9: you could do about 1 more rep'), findsOneWidget);
+  });
+
   test('Logging sets moves to the next exercise', () async {
     final viewModel = WorkoutViewModel(repository: WorkoutRepositoryImpl());
     await viewModel.load();
