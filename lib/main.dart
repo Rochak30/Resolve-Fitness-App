@@ -10,11 +10,14 @@ import 'package:resolve/viewmodel/auth_viewmodel.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
-import 'package:resolve/viewmodel/workout_viewmodel.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:resolve/firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 

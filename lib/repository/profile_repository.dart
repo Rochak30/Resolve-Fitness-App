@@ -1,6 +1,3 @@
-// Handles local storage for the profile (US-1.4).
-// Only this file knows about shared_preferences and JSON.
-
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
