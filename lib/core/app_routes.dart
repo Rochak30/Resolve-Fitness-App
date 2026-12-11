@@ -11,6 +11,7 @@ import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
+import 'package:resolve/view/daily_workout/daily_workout_screen.dart';
 import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
 import 'package:resolve/view/exercises/exercise_selection.dart';
 
@@ -30,6 +31,7 @@ class AppRoutes {
   static const String workoutSession = '/workout-session';
   static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
   static const String exerciseSelection = '/exercise-selection';
+  static const String dailyWorkout = '/daily-workout';
   // ---------- Route table ----------
   static final Map<String, WidgetBuilder> routes = {
     login: (context) => const LoginScreen(),
@@ -47,5 +49,6 @@ class AppRoutes {
     exerciseSearchAndFilters: (context) =>
         const ExerciseSearchAndFiltersScreen(),
     exerciseSelection: (context) => const ExerciseSelectionScreen(),
+    dailyWorkout: (context) => const DailyWorkoutScreen(),
   };
 }
