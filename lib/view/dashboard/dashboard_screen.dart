@@ -122,6 +122,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
             level: summary.workout.level,
             onStart: _startWorkout,
           ),
+          const SizedBox(height: 24),
+
+          // ---------- Workout programs ----------
+          SectionHeader(
+            title: 'Workout programs',
+            actionText: 'View all',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.workoutPrograms),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Pick a goal and follow a weekly plan.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
           const SizedBox(height: 40),
 
           // ---------- Today's meals ----------

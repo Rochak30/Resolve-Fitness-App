@@ -22,6 +22,8 @@ import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
+import 'package:resolve/repository/started_program_repository_impl.dart';
+import 'package:resolve/viewmodel/program_details_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +65,11 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => DailyWorkoutViewModel()),
         ChangeNotifierProvider(
           create: (_) => ProgramViewModel(repository: ProgramRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ProgramDetailsViewModel(
+            repository: StartedProgramRepositoryImpl(),
+          ),
         ),
       ],
       child: MaterialApp(

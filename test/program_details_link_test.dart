@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/repository/program_repository_impl.dart';
 import 'package:resolve/repository/started_program_repository_impl.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
@@ -32,7 +33,10 @@ void main() {
             ),
           ),
         ],
-        child: const MaterialApp(home: ProgramListScreen()),
+        child: MaterialApp(
+          home: const ProgramListScreen(),
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
       ),
     );
     await tester.pumpAndSettle();
