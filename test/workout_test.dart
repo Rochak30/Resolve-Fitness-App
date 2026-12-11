@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:resolve/repository/sample_workouts.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
@@ -125,5 +126,25 @@ void main() {
 
     expect(viewModel.isFinished, true);
     expect(viewModel.completedSets, 0);
+  });
+
+  testWidgets('A chosen workout opens instead of today\'s workout', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => WorkoutViewModel(repository: WorkoutRepositoryImpl()),
+        child: MaterialApp(home: WorkoutSessionScreen(session: pushDay)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // The header shows the workout name in capitals.
+    expect(find.textContaining('PUSH DAY', findRichText: true), findsOneWidget);
+    expect(find.text(pushDay.exercises.first.name), findsOneWidget);
   });
 }
