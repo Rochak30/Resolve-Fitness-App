@@ -120,7 +120,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           SectionHeader(
             title: 'Personalized workout plan',
             actionText: 'View all',
-            onActionTap: () => _showComingSoon('Workout plans'),
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.workoutPrograms),
           ),
           const SizedBox(height: 15),
           WorkoutPlanCard(

@@ -5,10 +5,12 @@ import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/firebase_options.dart';
 import 'package:resolve/repository/auth_repository_impl.dart';
 import 'package:resolve/repository/dashboard_repository_impl.dart';
+import 'package:resolve/repository/program_repository_impl.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/viewmodel/auth_viewmodel.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
+import 'package:resolve/viewmodel/program_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:resolve/firebase_options.dart';
@@ -39,6 +41,9 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (_) => WorkoutViewModel(repository: WorkoutRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ProgramViewModel(repository: ProgramRepositoryImpl()),
         ),
         ChangeNotifierProvider(create: (_) => ProfileViewModel()),
         ChangeNotifierProvider(create: (_) => TrainingPreferencesViewModel()),

@@ -3,9 +3,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/model/workout_program.dart';
+import 'package:resolve/repository/dashboard_repository_impl.dart';
 import 'package:resolve/repository/program_repository_impl.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
+import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
 
 // Opens the programs screen on a phone-sized window.
@@ -68,5 +71,36 @@ void main() {
     expect(find.text('Strong Basics'), findsOneWidget);
     expect(find.text('Heavy Lifts'), findsOneWidget);
     expect(find.text('Fat Burn Starter'), findsNothing);
+  });
+
+  // ---------- Link ----------
+  testWidgets('View all on the dashboard opens the programs', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) =>
+                DashboardViewModel(repository: DashboardRepositoryImpl()),
+          ),
+          ChangeNotifierProvider(
+            create: (_) =>
+                ProgramViewModel(repository: ProgramRepositoryImpl()),
+          ),
+        ],
+        child: MaterialApp(
+          routes: AppRoutes.routes,
+          initialRoute: AppRoutes.dashboard,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('View all'));
+    await tester.tap(find.text('View all'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What is your goal?'), findsOneWidget);
   });
 }

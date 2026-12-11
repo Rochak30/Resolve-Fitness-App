@@ -9,6 +9,7 @@ import 'package:resolve/view/onboarding/physical_details_screen.dart';
 import 'package:resolve/view/onboarding/training_preferences_screen.dart';
 import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
+import 'package:resolve/view/programs/program_list_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
 import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
@@ -30,6 +31,7 @@ class AppRoutes {
   static const String workoutSession = '/workout-session';
   static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
   static const String exerciseSelection = '/exercise-selection';
+  static const String workoutPrograms = '/workout-programs';
   // ---------- Route table ----------
   static final Map<String, WidgetBuilder> routes = {
     login: (context) => const LoginScreen(),
@@ -47,5 +49,6 @@ class AppRoutes {
     exerciseSearchAndFilters: (context) =>
         const ExerciseSearchAndFiltersScreen(),
     exerciseSelection: (context) => const ExerciseSelectionScreen(),
+    workoutPrograms: (context) => const ProgramListScreen(),
   };
 }
