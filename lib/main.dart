@@ -5,13 +5,15 @@ import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/firebase_options.dart';
 import 'package:resolve/repository/auth_repository_impl.dart';
 import 'package:resolve/repository/dashboard_repository_impl.dart';
+import 'package:resolve/repository/exercise_guide_repository_impl.dart';
+import 'package:resolve/repository/home_workout_repository_impl.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/viewmodel/auth_viewmodel.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
+import 'package:resolve/viewmodel/exercise_guide_viewmodel.dart';
+import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:resolve/firebase_options.dart';
 import 'package:resolve/viewmodel/exercise_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
@@ -40,6 +42,15 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => WorkoutViewModel(repository: WorkoutRepositoryImpl()),
         ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              HomeWorkoutViewModel(repository: HomeWorkoutRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ExerciseGuideViewModel(
+            repository: ExerciseGuideRepositoryImpl(),
+          ),
+        ),
         ChangeNotifierProvider(create: (_) => ProfileViewModel()),
         ChangeNotifierProvider(create: (_) => TrainingPreferencesViewModel()),
         ChangeNotifierProvider(create: (_) => ExerciseViewModel()),
@@ -56,7 +67,7 @@ class MyApp extends StatelessWidget {
         ),
 
         // ---------- Routes ----------
-        initialRoute: AppRoutes.login,
+        initialRoute: AppRoutes.homeWorkouts,
         routes: AppRoutes.routes,
       ),
     );
