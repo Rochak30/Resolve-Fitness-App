@@ -107,8 +107,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _showMessage('Please accept the Athlete Terms & Conditions');
       return;
     }
-    // Sprint 1 has no backend, so a valid form starts the athlete profile.
-    // Navigator.pushReplacementNamed(context, AppRoutes.trainingPreferences);
+    // There is no backend yet, so a valid form goes back to the login screen.
+    _goToLogin();
   }
 
   void _goToLogin() {
