@@ -11,6 +11,7 @@ import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
+import 'package:resolve/view/workout/home_workout_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
 import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
 import 'package:resolve/view/exercises/exercise_selection.dart';
@@ -28,6 +29,7 @@ class AppRoutes {
   static const String editProfile = '/edit-profile';
   static const String settings = '/settings';
   static const String dashboard = '/dashboard';
+  static const String homeWorkouts = '/home-workouts';
   static const String workoutSession = '/workout-session';
   static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
   static const String exerciseSelection = '/exercise-selection';
@@ -45,9 +47,10 @@ class AppRoutes {
     editProfile: (context) => const EditProfileScreen(),
     settings: (context) => const SettingsScreen(),
     dashboard: (context) => const DashboardScreen(),
+    homeWorkouts: (context) => const HomeWorkoutScreen(),
     workoutSession: (context) => const WorkoutSessionScreen(),
     exerciseSearchAndFilters: (context) =>
-        const ExerciseSearchAndFiltersScreen(),
+    const ExerciseSearchAndFiltersScreen(),
     exerciseSelection: (context) => const ExerciseSelectionScreen(),
     workoutPrograms: (context) => const ProgramListScreen(),
   };

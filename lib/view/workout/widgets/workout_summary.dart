@@ -9,6 +9,7 @@ class WorkoutSummary extends StatelessWidget {
   final int sets;
   final double volume;
   final VoidCallback onDone;
+  final String doneLabel;
 
   const WorkoutSummary({
     super.key,
@@ -16,6 +17,7 @@ class WorkoutSummary extends StatelessWidget {
     required this.sets,
     required this.volume,
     required this.onDone,
+    this.doneLabel = 'Back to dashboard',
   });
 
   // One line of the summary, such as "Sets logged   18".
@@ -73,7 +75,10 @@ class WorkoutSummary extends StatelessWidget {
                 children: [
                   _row('Time', '$minutes min'),
                   _row('Sets logged', '$sets'),
-                  _row('Total weight lifted', '${volume.round()} kg'),
+                  _row(
+                    volume > 0 ? 'Total weight lifted' : 'Training mode',
+                    volume > 0 ? '${volume.round()} kg' : 'Bodyweight',
+                  ),
                 ],
               ),
             ),
@@ -88,7 +93,7 @@ class WorkoutSummary extends StatelessWidget {
                   foregroundColor: Colors.white,
                   elevation: 0,
                 ),
-                child: const Text('Back to dashboard'),
+                child: Text(doneLabel),
               ),
             ),
           ],

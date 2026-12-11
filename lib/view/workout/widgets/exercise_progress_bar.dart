@@ -23,17 +23,32 @@ class ExerciseProgressBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'EXERCISE ${current + 1} OF $total',
-              style: const TextStyle(
-                color: AppColors.green,
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'EXERCISE ${current + 1} OF $total',
+                  maxLines: 1,
+                  style: const TextStyle(
+                    color: AppColors.green,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
             ),
-            Text(
-              '$percent% Completed',
-              style: const TextStyle(color: AppColors.grey, fontSize: 12),
+            const SizedBox(width: 8),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: Text(
+                  '$percent% Completed',
+                  maxLines: 1,
+                  style: const TextStyle(color: AppColors.grey, fontSize: 12),
+                ),
+              ),
             ),
           ],
         ),
