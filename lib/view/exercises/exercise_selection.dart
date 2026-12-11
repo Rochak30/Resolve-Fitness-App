@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_routes.dart';
+import 'package:resolve/view/dashboard/widgets/dashboard_bottom_nav.dart';
 import 'package:resolve/view/exercises/widgets/selection_header_and_nav.dart';
 import 'package:resolve/view/exercises/widgets/selection_plan_sections.dart';
 import 'package:resolve/view/profile/profile_colors.dart';
@@ -356,7 +357,7 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -435,14 +436,11 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: SelectionBottomNav(
-        onHomeTap: () => Navigator.of(context).pushNamed(AppRoutes.dashboard),
-        onTrainTap: () {},
-        onRunTap: () =>
-            _showPreviewMessage('Run tracking is coming in a later sprint'),
-        onMealTap: () =>
-            _showPreviewMessage('Meal planning is coming in a later sprint'),
-        onProfileTap: () => Navigator.of(context).pushNamed(AppRoutes.profile),
+      floatingActionButton: ScanButton.forComingSoon(context),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: DashboardBottomNav.forTab(
+        context,
+        selectedIndex: 1,
       ),
     );
   }

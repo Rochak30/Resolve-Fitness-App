@@ -7,15 +7,22 @@ import 'package:resolve/view/profile/profile_colors.dart';
 class SelectionTopBar extends StatelessWidget {
   final VoidCallback onNotificationsTap;
   final VoidCallback onAvatarTap;
+  final bool showNotifications;
+  final String? avatarInitials;
 
   const SelectionTopBar({
     super.key,
     required this.onNotificationsTap,
     required this.onAvatarTap,
+    this.showNotifications = true,
+    this.avatarInitials,
   });
 
   @override
   Widget build(BuildContext context) {
+    final trimmedInitials = avatarInitials?.trim();
+    final hasInitials = trimmedInitials != null && trimmedInitials.isNotEmpty;
+
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -31,84 +38,105 @@ class SelectionTopBar extends StatelessWidget {
             children: [
               const _ResolveBrandBadge(),
               const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'RESOLVE',
-                    style: AppTextStyles.labelSm.copyWith(
-                      fontSize: 9.5,
-                      letterSpacing: 1.0,
-                      color: const Color(0xFF3A8F83),
-                    ),
-                  ),
-                  Text(
-                    'TRAIN',
-                    style: AppTextStyles.headlineSm.copyWith(
-                      fontSize: 16,
-                      height: 1.1,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.2,
-                      color: ProfileColors.dark,
-                    ),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              InkWell(
-                onTap: onNotificationsTap,
-                borderRadius: BorderRadius.circular(20),
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      const Icon(
-                        Icons.notifications_none_rounded,
-                        size: 24,
-                        color: ProfileColors.mid,
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'RESOLVE',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.labelSm.copyWith(
+                        fontSize: 9.5,
+                        letterSpacing: 1.0,
+                        color: const Color(0xFF3A8F83),
                       ),
-                      Positioned(
-                        top: 1,
-                        right: 2,
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: ProfileColors.accent,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 1.4),
-                          ),
-                        ),
+                    ),
+                    Text(
+                      'TRAIN',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.headlineSm.copyWith(
+                        fontSize: 16,
+                        height: 1.1,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.2,
+                        color: ProfileColors.dark,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const Spacer(),
+              if (showNotifications) ...[
+                InkWell(
+                  onTap: onNotificationsTap,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        const Icon(
+                          Icons.notifications_none_rounded,
+                          size: 24,
+                          color: ProfileColors.mid,
+                        ),
+                        Positioned(
+                          top: 1,
+                          right: 2,
+                          child: Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: ProfileColors.accent,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 1.4,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ],
               GestureDetector(
                 onTap: onAvatarTap,
                 child: Container(
                   width: 34,
                   height: 34,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(color: ProfileColors.border, width: 1.5),
-                    color: AppColors.mint,
+                    color: hasInitials ? const Color(0xFFB5DDD7) : AppColors.mint,
                   ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/images/gym.jpeg',
-                      fit: BoxFit.cover,
-                      alignment: const Alignment(0.1, -0.5),
-                      errorBuilder: (_, _, _) => const Icon(
-                        Icons.person_outline_rounded,
-                        size: 18,
-                        color: ProfileColors.dark,
-                      ),
-                    ),
-                  ),
+                  child: hasInitials
+                      ? Text(
+                          trimmedInitials.toUpperCase(),
+                          style: AppTextStyles.labelMd.copyWith(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                            color: ProfileColors.dark,
+                          ),
+                        )
+                      : ClipOval(
+                          child: Image.asset(
+                            'assets/images/gym.jpeg',
+                            fit: BoxFit.cover,
+                            alignment: const Alignment(0.1, -0.5),
+                            errorBuilder: (_, _, _) => const Icon(
+                              Icons.person_outline_rounded,
+                              size: 18,
+                              color: ProfileColors.dark,
+                            ),
+                          ),
+                        ),
                 ),
               ),
             ],
@@ -173,28 +201,30 @@ class _MountainMarkPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Secondary header row with back button, program title, calendar, and menu.
+/// Secondary header row with back button, program title, and trailing actions.
 class SelectionContextBar extends StatelessWidget {
   final String programSubtitle;
   final String programTitle;
   final VoidCallback onBack;
-  final VoidCallback onCalendarTap;
-  final VoidCallback onMenuTap;
+  final VoidCallback? onCalendarTap;
+  final VoidCallback? onMenuTap;
+  final Widget? trailing;
 
   const SelectionContextBar({
     super.key,
     required this.programSubtitle,
     required this.programTitle,
     required this.onBack,
-    required this.onCalendarTap,
-    required this.onMenuTap,
+    this.onCalendarTap,
+    this.onMenuTap,
+    this.trailing,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _CircleActionButton(
+        SelectionCircleButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Back',
           onTap: onBack,
@@ -234,32 +264,39 @@ class SelectionContextBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        _CircleActionButton(
-          icon: Icons.calendar_today_outlined,
-          iconSize: 17,
-          tooltip: 'Schedule',
-          onTap: onCalendarTap,
-        ),
-        const SizedBox(width: 8),
-        _CircleActionButton(
-          icon: Icons.more_vert_rounded,
-          tooltip: 'More options',
-          onTap: onMenuTap,
-        ),
+        if (trailing != null)
+          trailing!
+        else ...[
+          SelectionCircleButton(
+            icon: Icons.calendar_today_outlined,
+            iconSize: 17,
+            tooltip: 'Schedule',
+            onTap: onCalendarTap ?? () {},
+          ),
+          const SizedBox(width: 8),
+          SelectionCircleButton(
+            icon: Icons.more_vert_rounded,
+            tooltip: 'More options',
+            onTap: onMenuTap ?? () {},
+          ),
+        ],
       ],
     );
   }
 }
 
-class _CircleActionButton extends StatelessWidget {
+class SelectionCircleButton extends StatelessWidget {
   final IconData icon;
   final double iconSize;
+  final Color? iconColor;
   final String tooltip;
   final VoidCallback onTap;
 
-  const _CircleActionButton({
+  const SelectionCircleButton({
+    super.key,
     required this.icon,
     this.iconSize = 19,
+    this.iconColor,
     required this.tooltip,
     required this.onTap,
   });
@@ -279,119 +316,12 @@ class _CircleActionButton extends StatelessWidget {
           child: SizedBox(
             width: 38,
             height: 38,
-            child: Icon(icon, size: iconSize, color: ProfileColors.dark),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Five-tab bottom navigation bar with Train active.
-class SelectionBottomNav extends StatelessWidget {
-  final VoidCallback onHomeTap;
-  final VoidCallback onTrainTap;
-  final VoidCallback onRunTap;
-  final VoidCallback onMealTap;
-  final VoidCallback onProfileTap;
-
-  const SelectionBottomNav({
-    super.key,
-    required this.onHomeTap,
-    required this.onTrainTap,
-    required this.onRunTap,
-    required this.onMealTap,
-    required this.onProfileTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(
-          top: BorderSide(color: Color(0xFFE3E8EC)),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 62,
-          child: Row(
-            children: [
-              _NavTabItem(
-                icon: Icons.home_outlined,
-                label: 'Home',
-                isSelected: false,
-                onTap: onHomeTap,
-              ),
-              _NavTabItem(
-                icon: Icons.fitness_center_rounded,
-                label: 'Train',
-                isSelected: true,
-                onTap: onTrainTap,
-              ),
-              _NavTabItem(
-                icon: Icons.directions_run_rounded,
-                label: 'Run',
-                isSelected: false,
-                onTap: onRunTap,
-              ),
-              _NavTabItem(
-                icon: Icons.restaurant_rounded,
-                label: 'Meal',
-                isSelected: false,
-                onTap: onMealTap,
-              ),
-              _NavTabItem(
-                icon: Icons.person_outline_rounded,
-                label: 'Profile',
-                isSelected: false,
-                onTap: onProfileTap,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NavTabItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _NavTabItem({
-    required this.icon,
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final color = isSelected ? const Color(0xFF1F6E63) : ProfileColors.mid;
-
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 22, color: color),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              style: AppTextStyles.labelSm.copyWith(
-                fontSize: 11,
-                letterSpacing: 0.1,
-                color: color,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              ),
+            child: Icon(
+              icon,
+              size: iconSize,
+              color: iconColor ?? ProfileColors.dark,
             ),
-          ],
+          ),
         ),
       ),
     );
