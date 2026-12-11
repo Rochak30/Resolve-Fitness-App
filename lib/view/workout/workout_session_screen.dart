@@ -8,11 +8,8 @@ import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_exercise.dart';
 import 'package:resolve/model/workout_session.dart';
-<<<<<<< HEAD
-=======
 import 'package:resolve/repository/exercise_guide_repository_impl.dart';
 import 'package:resolve/view/workout/exercise_guide_screen.dart';
->>>>>>> 130c49b8d98ea6db91faa38f1245ef787926b31b
 import 'package:resolve/view/workout/widgets/exercise_card.dart';
 import 'package:resolve/view/workout/widgets/exercise_progress_bar.dart';
 import 'package:resolve/view/workout/widgets/logged_sets.dart';
@@ -26,21 +23,17 @@ import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
 class WorkoutSessionScreen extends StatefulWidget {
-<<<<<<< HEAD
   // A workout picked from a program. Leave it empty for today's workout.
   final WorkoutSession? session;
-
-  const WorkoutSessionScreen({super.key, this.session});
-=======
   final WorkoutSession? initialSession;
   final HomeWorkout? homeWorkout;
 
   const WorkoutSessionScreen({
     super.key,
+    this.session,
     this.initialSession,
     this.homeWorkout,
   });
->>>>>>> 130c49b8d98ea6db91faa38f1245ef787926b31b
 
   @override
   State<WorkoutSessionScreen> createState() => _WorkoutSessionScreenState();
@@ -59,17 +52,14 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
     super.initState();
     // Waits for the first frame, so the screen is ready to be updated.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-<<<<<<< HEAD
-      context.read<WorkoutViewModel>().load(widget.session);
-=======
       if (!mounted) return;
       final vm = context.read<WorkoutViewModel>();
-      if (widget.initialSession != null) {
-        vm.loadSession(widget.initialSession!);
+      final chosen = widget.session ?? widget.initialSession;
+      if (chosen != null) {
+        vm.loadSession(chosen);
       } else {
         vm.load();
       }
->>>>>>> 130c49b8d98ea6db91faa38f1245ef787926b31b
     });
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -217,7 +207,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
           children: [
             Text(viewModel.errorMessage!),
             TextButton(
-              onPressed: () => viewModel.load(widget.session),
+              onPressed: () => viewModel.load(widget.session ?? widget.initialSession),
               child: const Text('Try again'),
             ),
           ],

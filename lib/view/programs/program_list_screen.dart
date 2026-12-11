@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/model/workout_program.dart';
 import 'package:resolve/view/programs/widgets/goal_selector.dart';
 import 'package:resolve/view/programs/widgets/program_card.dart';
@@ -28,9 +29,7 @@ class _ProgramListScreenState extends State<ProgramListScreen> {
 
   // ---------- Actions ----------
   void _openProgram(WorkoutProgram program) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Details for ${program.name} are coming soon')),
-    );
+    Navigator.pushNamed(context, AppRoutes.programDetails, arguments: program);
   }
 
   @override

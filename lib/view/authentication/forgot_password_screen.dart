@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_routes.dart';
+import 'package:provider/provider.dart';
 import 'package:resolve/view/authentication/widgets/auth_footer_link.dart';
 import 'package:resolve/view/authentication/widgets/auth_scaffold.dart';
 import 'package:resolve/view/authentication/widgets/field_label.dart';
 import 'package:resolve/view/authentication/widgets/info_note_card.dart';
 import 'package:resolve/view/widgets/app_text_field.dart';
 import 'package:resolve/view/widgets/primary_button.dart';
+import 'package:resolve/viewmodel/auth_viewmodel.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -26,24 +27,35 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  void _sendCode() {
+  Future<void> _sendCode() async {
     final email = _emailController.text.trim();
 
-    // Frontend check only: is it shaped like an email?
     if (!_emailPattern.hasMatch(email)) {
       setState(() => _emailError = 'Enter a valid email address');
       return;
     }
 
-    // TODO(backend): ask the API to email a reset code to [email].
+    final auth = context.read<AuthViewModel>();
+    final ok = await auth.sendPasswordReset(email);
+    if (!mounted) return;
 
-    // The OTP screen gets the email so it can show where the code was sent.
-    // After a successful code check it should open AppRoutes.resetPassword.
-    Navigator.pushNamed(context, AppRoutes.otpVerify, arguments: email);
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password reset email sent. Check your inbox.'),
+        ),
+      );
+      Navigator.of(context).maybePop();
+    } else {
+      setState(() {
+        _emailError = auth.errorMessage ?? 'Could not send reset email.';
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = context.watch<AuthViewModel>().isLoading;
     return AuthScaffold(
       title: 'Reset Access',
       subtitle:
@@ -72,7 +84,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
       ],
       footer: [
-        PrimaryButton(text: 'Send reset code', onPressed: _sendCode),
+        PrimaryButton(
+          text: isLoading ? 'Sending...' : 'Send reset link',
+          onPressed: isLoading ? null : _sendCode,
+        ),
         const SizedBox(height: 16),
         AuthFooterLink(
           prompt: 'Remembered it?',

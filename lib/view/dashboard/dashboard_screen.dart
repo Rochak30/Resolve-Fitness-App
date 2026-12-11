@@ -38,12 +38,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Navigator.pushNamed(context, AppRoutes.workoutSession);
   }
 
-  void _showComingSoon(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$feature is coming in a later sprint')),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final DashboardViewModel viewModel = context.watch<DashboardViewModel>();
@@ -95,7 +89,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // ---------- Header ----------
           DashboardHeader(
             name: summary.userName,
-            onNotificationsTap: () => _showComingSoon('Notifications'),
+            onNotificationsTap: () =>
+                Navigator.pushNamed(context, AppRoutes.notifications),
           ),
           const SizedBox(height: 20),
 
@@ -133,7 +128,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           SectionHeader(
             title: "Today's Meals",
             actionText: '+ Log meal',
-            onActionTap: () => _showComingSoon('Meal logging'),
+            onActionTap: () => Navigator.pushNamed(context, AppRoutes.meals),
           ),
           const SizedBox(height: 12),
           TodaysMealsCard(
@@ -142,7 +137,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             proteinGrams: summary.proteinGrams,
             carbsGrams: summary.carbsGrams,
             meals: summary.meals,
-            onLogMeal: () => _showComingSoon('Meal logging'),
+            onLogMeal: () => Navigator.pushNamed(context, AppRoutes.meals),
           ),
         ],
       ),

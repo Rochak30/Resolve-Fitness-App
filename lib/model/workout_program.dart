@@ -59,6 +59,8 @@ class WorkoutProgram {
   });
 
   int get daysPerWeek => week.where((day) => !day.isRestDay).length;
+}
+
 class ScheduledExercise {
   final String exerciseId;
   final int order;
@@ -251,12 +253,12 @@ class WorkoutPlanDay {
 }
 
 /// Weekly workout schedule containing up to 7 WorkoutPlanDay entries.
-class WorkoutProgram {
+class WorkoutWeekPlan {
   final List<WorkoutPlanDay> days;
 
-  const WorkoutProgram({required this.days});
+  const WorkoutWeekPlan({required this.days});
 
-  factory WorkoutProgram.fromMap(Map<String, dynamic> map) {
+  factory WorkoutWeekPlan.fromMap(Map<String, dynamic> map) {
     final rawDays = map['days'] as List<dynamic>? ?? const [];
     final List<WorkoutPlanDay> parsedDays = [];
     for (final item in rawDays) {
@@ -272,7 +274,7 @@ class WorkoutProgram {
     }
     parsedDays.sort((a, b) => a.weekday.compareTo(b.weekday));
 
-    return WorkoutProgram(days: List.unmodifiable(parsedDays));
+    return WorkoutWeekPlan(days: List.unmodifiable(parsedDays));
   }
 
   Map<String, dynamic> toMap() {
@@ -288,14 +290,14 @@ class WorkoutProgram {
     return null;
   }
 
-  WorkoutProgram copyWith({List<WorkoutPlanDay>? days}) {
-    return WorkoutProgram(days: days ?? this.days);
+  WorkoutWeekPlan copyWith({List<WorkoutPlanDay>? days}) {
+    return WorkoutWeekPlan(days: days ?? this.days);
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is WorkoutProgram && _listEquals(other.days, days);
+    return other is WorkoutWeekPlan && _listEquals(other.days, days);
   }
 
   @override

@@ -1,21 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:resolve/model/home_workout.dart';
+import 'package:resolve/model/workout_program.dart';
+import 'package:resolve/model/workout_session.dart';
 import 'package:resolve/view/authentication/forgot_password_screen.dart';
 import 'package:resolve/view/authentication/login_screen.dart';
 import 'package:resolve/view/authentication/otp_verify_screen.dart';
 import 'package:resolve/view/authentication/register_screen.dart';
 import 'package:resolve/view/authentication/reset_password_screen.dart';
 import 'package:resolve/view/dashboard/dashboard_screen.dart';
+import 'package:resolve/view/daily_workout/daily_workout_screen.dart';
+import 'package:resolve/view/exercise/exercise_library_screen.dart';
+import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
+import 'package:resolve/view/exercises/exercise_selection.dart';
+import 'package:resolve/view/gym/gym_selection_screen.dart';
 import 'package:resolve/view/onboarding/physical_details_screen.dart';
 import 'package:resolve/view/onboarding/training_preferences_screen.dart';
 import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
+import 'package:resolve/view/programs/program_details_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
+import 'package:resolve/view/workout/exercise_guide_screen.dart';
+import 'package:resolve/view/workout/home_workout_detail_screen.dart';
 import 'package:resolve/view/workout/home_workout_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
-import 'package:resolve/view/daily_workout/daily_workout_screen.dart';
-import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
-import 'package:resolve/view/exercises/exercise_selection.dart';
 
 class AppRoutes {
   // ---------- Route names ----------
@@ -31,11 +39,19 @@ class AppRoutes {
   static const String settings = '/settings';
   static const String dashboard = '/dashboard';
   static const String homeWorkouts = '/home-workouts';
+  static const String homeWorkoutDetail = '/home-workout-detail';
   static const String workoutSession = '/workout-session';
+  static const String exerciseGuide = '/exercise-guide';
+  static const String exerciseLibrary = '/exercise-library';
   static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
   static const String exerciseSelection = '/exercise-selection';
   static const String workoutPrograms = '/workout-programs';
+  static const String programDetails = '/program-details';
   static const String dailyWorkout = '/daily-workout';
+  static const String gymSelection = '/gym-selection';
+  static const String meals = '/meals';
+  static const String notifications = '/notifications';
+
   // ---------- Route table ----------
   static final Map<String, WidgetBuilder> routes = {
     login: (context) => const LoginScreen(),
@@ -50,11 +66,117 @@ class AppRoutes {
     settings: (context) => const SettingsScreen(),
     dashboard: (context) => const DashboardScreen(),
     homeWorkouts: (context) => const HomeWorkoutScreen(),
-    workoutSession: (context) => const WorkoutSessionScreen(),
     exerciseSearchAndFilters: (context) =>
-    const ExerciseSearchAndFiltersScreen(),
+        const ExerciseSearchAndFiltersScreen(),
     exerciseSelection: (context) => const ExerciseSelectionScreen(),
+    exerciseLibrary: (context) => const ExerciseLibraryScreen(),
     workoutPrograms: (context) => const ProgramListScreen(),
     dailyWorkout: (context) => const DailyWorkoutScreen(),
+    gymSelection: (context) => const GymSelectionScreen(),
   };
+
+  static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case programDetails:
+        final args = settings.arguments;
+        if (args is WorkoutProgram) {
+          return MaterialPageRoute(
+            builder: (_) => ProgramDetailsScreen(program: args),
+            settings: settings,
+          );
+        }
+        return _badArgs('Program details needs a program.');
+      case homeWorkoutDetail:
+        final workout = settings.arguments;
+        if (workout is HomeWorkout) {
+          return MaterialPageRoute(
+            builder: (_) => HomeWorkoutDetailScreen(workout: workout),
+            settings: settings,
+          );
+        }
+        return _badArgs('Home workout details needs a workout.');
+      case exerciseGuide:
+        final exerciseId = settings.arguments;
+        if (exerciseId is String && exerciseId.isNotEmpty) {
+          return MaterialPageRoute(
+            builder: (_) => ExerciseGuideScreen(exerciseId: exerciseId),
+            settings: settings,
+          );
+        }
+        return _badArgs('Exercise guide needs an exercise id.');
+      case workoutSession:
+        final args = settings.arguments;
+        if (args is WorkoutSession) {
+          return MaterialPageRoute(
+            builder: (_) => WorkoutSessionScreen(session: args),
+            settings: settings,
+          );
+        }
+        if (args is Map) {
+          return MaterialPageRoute(
+            builder: (_) => WorkoutSessionScreen(
+              session: args['session'] as WorkoutSession?,
+              initialSession: args['initialSession'] as WorkoutSession?,
+              homeWorkout: args['homeWorkout'] as HomeWorkout?,
+            ),
+            settings: settings,
+          );
+        }
+        return MaterialPageRoute(
+          builder: (_) => const WorkoutSessionScreen(),
+          settings: settings,
+        );
+      case meals:
+        return MaterialPageRoute(
+          builder: (_) => _SimpleInfoScreen(
+            title: 'Meals',
+            message: 'Meal tracking is not set up yet. Your nutrition plan will appear here.',
+          ),
+          settings: settings,
+        );
+      case notifications:
+        return MaterialPageRoute(
+          builder: (_) => _SimpleInfoScreen(
+            title: 'Notifications',
+            message: 'You have no notifications right now.',
+          ),
+          settings: settings,
+        );
+      default:
+        return null;
+    }
+  }
+
+  static Route<dynamic> _badArgs(String message) {
+    return MaterialPageRoute(
+      builder: (_) => Scaffold(
+        appBar: AppBar(title: const Text('Navigation error')),
+        body: Center(child: Text(message)),
+      ),
+    );
+  }
+}
+
+class _SimpleInfoScreen extends StatelessWidget {
+  final String title;
+  final String message;
+
+  const _SimpleInfoScreen({required this.title, required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            message,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 16),
+          ),
+        ),
+      ),
+    );
+  }
 }

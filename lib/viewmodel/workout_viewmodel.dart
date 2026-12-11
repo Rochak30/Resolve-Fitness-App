@@ -86,10 +86,6 @@ class WorkoutViewModel extends ChangeNotifier {
   }
 
   // ---------- Actions ----------
-<<<<<<< HEAD
-  // Opens the chosen workout. With none chosen, it opens today's workout.
-  Future<void> load([WorkoutSession? chosen]) async {
-=======
   void loadSession(WorkoutSession session) {
     _isLoading = false;
     _errorMessage = null;
@@ -103,8 +99,8 @@ class WorkoutViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> load() async {
->>>>>>> 130c49b8d98ea6db91faa38f1245ef787926b31b
+  // Opens the chosen workout. With none chosen, it opens today's workout.
+  Future<void> load([WorkoutSession? chosen]) async {
     if (_isLoading) return;
 
     _isLoading = true;
@@ -119,7 +115,10 @@ class WorkoutViewModel extends ChangeNotifier {
       final session = chosen ?? await _repository.getTodayWorkout();
       _session = session;
       _logs = List.generate(session.exercises.length, (_) => <SetLog>[]);
-      _fillTarget();
+      _isFinished = session.exercises.isEmpty;
+      if (session.exercises.isNotEmpty) {
+        _fillTarget();
+      }
     } catch (e) {
       _errorMessage = 'Could not load your workout. Please try again.';
     } finally {

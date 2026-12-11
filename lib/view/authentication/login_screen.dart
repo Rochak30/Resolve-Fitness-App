@@ -392,10 +392,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 12),
                       const Divider(color: AppColors.border),
                       TextButton.icon(
-                        onPressed: () => _showComingSoon('Guest mode'),
+                        onPressed: () {
+                          Navigator.pushNamed(context, AppRoutes.register);
+                        },
                         icon: const Icon(Icons.directions_run, size: 18),
                         label: const Text(
-                          'TRAIN AS GUEST (OFFLINE MODE)',
+                          'CREATE ACCOUNT TO GET STARTED',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/core/app_routes.dart';
 
 class GymSelectionScreen extends StatefulWidget {
   const GymSelectionScreen({super.key});
@@ -80,7 +81,11 @@ class _GymSelectionScreenState extends State<GymSelectionScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Selected: $choice')),
     );
-    // TODO: navigate to next onboarding screen
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    } else {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+    }
   }
 
   @override

@@ -1,4 +1,4 @@
-
+﻿
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -16,7 +16,7 @@ class WorkoutProgramRepository {
   FirebaseFirestore get _db => _customFirestore ?? FirebaseFirestore.instance;
 
 
-  Future<WorkoutProgram> fetchProgram() async {
+  Future<WorkoutWeekPlan> fetchProgram() async {
     final snapshot =
         await _db.collection(_collection).doc(_defaultDocId).get();
 
@@ -26,7 +26,7 @@ class WorkoutProgramRepository {
       return _defaultWeekProgram;
     }
 
-    final parsed = WorkoutProgram.fromMap(data);
+    final parsed = WorkoutWeekPlan.fromMap(data);
     if (parsed.days.isEmpty) {
       // Fallback: built-in default week if the stored document has no valid days.
       return _defaultWeekProgram;
@@ -45,7 +45,7 @@ class WorkoutProgramRepository {
   }
 
 
-  static const WorkoutProgram _defaultWeekProgram = WorkoutProgram(
+  static const WorkoutWeekPlan _defaultWeekProgram = WorkoutWeekPlan(
     days: [
       WorkoutPlanDay(
         weekday: DateTime.monday,

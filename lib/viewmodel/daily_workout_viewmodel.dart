@@ -1,4 +1,4 @@
-
+﻿
 
 import 'package:flutter/foundation.dart';
 
@@ -42,9 +42,9 @@ class DailyWorkoutViewModel extends ChangeNotifier {
         _exerciseRepository = exerciseRepository ?? ExerciseRepository(),
         _weekdayProvider = weekdayProvider ?? (() => DateTime.now().weekday);
 
-  // ── State ──────────────────────────────────────────────────────────────────
+  // â”€â”€ State â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-  WorkoutProgram? _program;
+  WorkoutWeekPlan? _program;
   Map<String, Exercise> _exercisesById = const {};
   bool _isLoading = false;
   String? _errorMessage;
@@ -84,7 +84,7 @@ class DailyWorkoutViewModel extends ChangeNotifier {
   bool get isEmpty =>
       !_isLoading && _errorMessage == null && !isRestDay && todayExercises.isEmpty;
 
-  // ── Actions ────────────────────────────────────────────────────────────────
+  // â”€â”€ Actions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Future<void> load() async {
     if (_isLoading) return;
@@ -99,7 +99,7 @@ class DailyWorkoutViewModel extends ChangeNotifier {
         _exerciseRepository.fetchAll(),
       ]);
 
-      final program = results[0] as WorkoutProgram;
+      final program = results[0] as WorkoutWeekPlan;
       final exercises = results[1] as List<Exercise>;
 
       _program = program;
@@ -120,7 +120,7 @@ class DailyWorkoutViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ── Helpers ────────────────────────────────────────────────────────────────
+  // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   String _friendlyError(Object e) {
     if (kDebugMode) {

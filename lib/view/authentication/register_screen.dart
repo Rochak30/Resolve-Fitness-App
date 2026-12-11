@@ -2,10 +2,12 @@
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/view/authentication/auth_colors.dart';
 import 'package:resolve/view/authentication/widgets/auth_header.dart';
 import 'package:resolve/view/authentication/widgets/register_hero.dart';
+import 'package:resolve/viewmodel/auth_viewmodel.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -101,14 +103,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _confirmController.text == _passwordController.text;
 
   // ---------- Actions ----------
-  void _submit() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (!_acceptedTerms) {
       _showMessage('Please accept the Athlete Terms & Conditions');
       return;
     }
-    // There is no backend yet, so a valid form goes back to the login screen.
-    _goToLogin();
+
+    final auth = context.read<AuthViewModel>();
+    final ok = await auth.register(
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+    if (!mounted) return;
+
+    if (ok) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.dashboard,
+        (route) => false,
+      );
+    } else {
+      _showMessage(auth.errorMessage ?? 'Could not create account.');
+    }
   }
 
   void _goToLogin() {
@@ -147,6 +165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).padding.bottom;
+    final isLoading = context.watch<AuthViewModel>().isLoading;
 
     return Scaffold(
       backgroundColor: AuthColors.background,
@@ -524,7 +543,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const SizedBox(height: 24),
 
                               // ---------- Submit ----------
-                              _PrimaryButton(onPressed: _submit),
+                              _PrimaryButton(onPressed: _submit, isLoading: isLoading),
                               const SizedBox(height: 16),
 
                               // ---------- Divider ----------
@@ -1045,13 +1064,14 @@ class _LevelButton extends StatelessWidget {
 
 class _PrimaryButton extends StatelessWidget {
   final VoidCallback onPressed;
+  final bool isLoading;
 
-  const _PrimaryButton({required this.onPressed});
+  const _PrimaryButton({required this.onPressed, this.isLoading = false});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onPressed,
+      onTap: isLoading ? null : onPressed,
       behavior: HitTestBehavior.opaque,
       child: Container(
         height: 56,
@@ -1068,32 +1088,41 @@ class _PrimaryButton extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'CREATE ACCOUNT & START TRAINING',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      height: 22 / 16,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.4,
+          child: isLoading
+              ? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: AuthColors.onPrimaryContainer,
+                  ),
+                )
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          'CREATE ACCOUNT & START TRAINING',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            height: 22 / 16,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.4,
+                            color: AuthColors.onPrimaryContainer,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(
+                      Icons.arrow_forward,
+                      size: 20,
                       color: AuthColors.onPrimaryContainer,
                     ),
-                  ),
+                  ],
                 ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.arrow_forward,
-                size: 20,
-                color: AuthColors.onPrimaryContainer,
-              ),
-            ],
-          ),
         ),
       ),
     );

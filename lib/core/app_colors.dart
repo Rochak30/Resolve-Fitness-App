@@ -21,7 +21,4 @@ class AppColors {
 
   static const Color dark = Color(0xFF263238);    // titles, buttons
   static const Color slate = Color(0xFF455A64);   // secondary text, icons
-  
-  static const Color border = Color(0xFFCFD8DC);  // borders, dividers
-  static const Color background = Color(0xFFECEFF1); // screen background
 }

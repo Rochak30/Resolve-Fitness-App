@@ -2,14 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/core/app_routes.dart';
 
-void _showComingSoonSnackBar(BuildContext context, String feature) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(content: Text('$feature is coming in a later sprint')),
-    );
-}
-
 // ---------- Bottom navigation bar ----------
 // Shared across Home, Workout, and Profile pages with the center scan button.
 class DashboardBottomNav extends StatelessWidget {
@@ -60,7 +52,7 @@ class DashboardBottomNav extends StatelessWidget {
         }
         Navigator.of(context).pushNamed(AppRoutes.exerciseSelection);
       },
-      onMealTap: () => _showComingSoonSnackBar(context, 'Meals'),
+      onMealTap: () => Navigator.of(context).pushNamed(AppRoutes.meals),
       onProfileTap: () {
         if (selectedIndex == 3) {
           onCurrentTabTap?.call();
@@ -169,7 +161,7 @@ class ScanButton extends StatelessWidget {
   factory ScanButton.forComingSoon(BuildContext context, {Key? key}) {
     return ScanButton(
       key: key,
-      onPressed: () => _showComingSoonSnackBar(context, 'QR check-in'),
+      onPressed: () => Navigator.of(context).pushNamed(AppRoutes.gymSelection),
     );
   }
 
