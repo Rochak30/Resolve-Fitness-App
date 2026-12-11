@@ -81,7 +81,8 @@ class WorkoutViewModel extends ChangeNotifier {
   }
 
   // ---------- Actions ----------
-  Future<void> load() async {
+  // Opens the chosen workout. With none chosen, it opens today's workout.
+  Future<void> load([WorkoutSession? chosen]) async {
     if (_isLoading) return;
 
     _isLoading = true;
@@ -93,7 +94,7 @@ class WorkoutViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final session = await _repository.getTodayWorkout();
+      final session = chosen ?? await _repository.getTodayWorkout();
       _session = session;
       _logs = List.generate(session.exercises.length, (_) => <SetLog>[]);
       _fillTarget();

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/model/workout_exercise.dart';
+import 'package:resolve/model/workout_session.dart';
 import 'package:resolve/view/workout/widgets/exercise_card.dart';
 import 'package:resolve/view/workout/widgets/exercise_progress_bar.dart';
 import 'package:resolve/view/workout/widgets/logged_sets.dart';
@@ -17,7 +18,10 @@ import 'package:resolve/view/workout/widgets/workout_summary.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
 class WorkoutSessionScreen extends StatefulWidget {
-  const WorkoutSessionScreen({super.key});
+  // A workout picked from a program. Leave it empty for today's workout.
+  final WorkoutSession? session;
+
+  const WorkoutSessionScreen({super.key, this.session});
 
   @override
   State<WorkoutSessionScreen> createState() => _WorkoutSessionScreenState();
@@ -35,7 +39,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
     super.initState();
     // Waits for the first frame, so the screen is ready to be updated.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<WorkoutViewModel>().load();
+      context.read<WorkoutViewModel>().load(widget.session);
     });
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -131,7 +135,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
           children: [
             Text(viewModel.errorMessage!),
             TextButton(
-              onPressed: viewModel.load,
+              onPressed: () => viewModel.load(widget.session),
               child: const Text('Try again'),
             ),
           ],
