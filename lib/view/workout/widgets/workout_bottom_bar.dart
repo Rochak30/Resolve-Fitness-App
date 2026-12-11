@@ -35,7 +35,9 @@ class WorkoutBottomBar extends StatelessWidget {
             label: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                'LOG SET $setNumber & REST (${restSeconds}S) →',
+                restSeconds > 0
+                    ? 'LOG SET $setNumber & REST (${restSeconds}S) →'
+                    : 'LOG SET $setNumber →',
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,

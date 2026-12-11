@@ -93,6 +93,7 @@ class SetCard extends StatelessWidget {
               const Expanded(
                 child: Text(
                   'ACTIVE FOCUS',
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppColors.grey,
@@ -101,29 +102,45 @@ class SetCard extends StatelessWidget {
                   ),
                 ),
               ),
-              for (int set = 1; set <= exercise.sets; set++)
-                Padding(
-                  padding: const EdgeInsets.only(left: 5),
-                  child: CircleAvatar(
-                    radius: 12,
-                    backgroundColor: set <= currentSet
-                        ? AppColors.green
-                        : AppColors.background,
-                    // Finished sets show a tick instead of their number.
-                    child: set < currentSet
-                        ? const Icon(Icons.check, size: 14, color: Colors.white)
-                        : Text(
-                            '$set',
-                            style: TextStyle(
-                              color: set == currentSet
-                                  ? Colors.white
-                                  : AppColors.grey,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                            ),
+              const SizedBox(width: 4),
+              Flexible(
+                fit: FlexFit.loose,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (int set = 1; set <= exercise.sets; set++)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 5),
+                          child: CircleAvatar(
+                            radius: 12,
+                            backgroundColor: set <= currentSet
+                                ? AppColors.green
+                                : AppColors.background,
+                            // Finished sets show a tick instead of their number.
+                            child: set < currentSet
+                                ? const Icon(
+                                    Icons.check,
+                                    size: 14,
+                                    color: Colors.white,
+                                  )
+                                : Text(
+                                    '$set',
+                                    style: TextStyle(
+                                      color: set == currentSet
+                                          ? Colors.white
+                                          : AppColors.grey,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
                           ),
+                        ),
+                    ],
                   ),
                 ),
+              ),
             ],
           ),
           const SizedBox(height: 14),

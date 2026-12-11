@@ -36,7 +36,12 @@ class WorkoutViewModel extends ChangeNotifier {
   int get reps => _reps;
   int get rpe => _rpe;
 
-  WorkoutExercise? get exercise => _session?.exercises[_exerciseIndex];
+  WorkoutExercise? get exercise {
+    final exercises = _session?.exercises;
+    if (exercises == null || exercises.isEmpty) return null;
+    if (_exerciseIndex < 0 || _exerciseIndex >= exercises.length) return null;
+    return exercises[_exerciseIndex];
+  }
 
   WorkoutExercise? get nextExercise {
     final exercises = _session?.exercises ?? [];
@@ -81,6 +86,19 @@ class WorkoutViewModel extends ChangeNotifier {
   }
 
   // ---------- Actions ----------
+  void loadSession(WorkoutSession session) {
+    _isLoading = false;
+    _errorMessage = null;
+    _session = session;
+    _logs = List.generate(session.exercises.length, (_) => <SetLog>[]);
+    _exerciseIndex = 0;
+    _isFinished = session.exercises.isEmpty;
+    if (session.exercises.isNotEmpty) {
+      _fillTarget();
+    }
+    notifyListeners();
+  }
+
   Future<void> load() async {
     if (_isLoading) return;
 

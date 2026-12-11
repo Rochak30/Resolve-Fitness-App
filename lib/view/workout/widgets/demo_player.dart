@@ -45,6 +45,42 @@ class _DemoPlayerState extends State<DemoPlayer> {
 
   @override
   Widget build(BuildContext context) {
+    final hasImages =
+        widget.startImage.trim().isNotEmpty && widget.endImage.trim().isNotEmpty;
+
+    if (!hasImages) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(
+          color: AppColors.mint,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.teal.withAlpha(110)),
+        ),
+        child: const Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.accessibility_new_rounded,
+              size: 48,
+              color: AppColors.green,
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Bodyweight movement · Follow form steps below',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.green,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Column(
       children: [
         // ---------- Photo ----------
@@ -57,8 +93,30 @@ class _DemoPlayerState extends State<DemoPlayer> {
               index: _position,
               sizing: StackFit.expand,
               children: [
-                Image.asset(widget.startImage, fit: BoxFit.cover),
-                Image.asset(widget.endImage, fit: BoxFit.cover),
+                Image.asset(
+                  widget.startImage,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const ColoredBox(
+                    color: AppColors.mint,
+                    child: Icon(
+                      Icons.accessibility_new_rounded,
+                      size: 48,
+                      color: AppColors.green,
+                    ),
+                  ),
+                ),
+                Image.asset(
+                  widget.endImage,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const ColoredBox(
+                    color: AppColors.mint,
+                    child: Icon(
+                      Icons.accessibility_new_rounded,
+                      size: 48,
+                      color: AppColors.green,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

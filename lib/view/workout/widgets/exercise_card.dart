@@ -96,16 +96,27 @@ class ExerciseCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         children: [
-                          Icon(Icons.bolt, size: 16, color: AppColors.green),
-                          SizedBox(width: 4),
-                          Text(
-                            'TACTICAL CUE',
-                            style: TextStyle(
-                              color: AppColors.green,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
+                          const Icon(
+                            Icons.bolt,
+                            size: 16,
+                            color: AppColors.green,
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'TACTICAL CUE',
+                                maxLines: 1,
+                                style: const TextStyle(
+                                  color: AppColors.green,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -132,19 +143,56 @@ class ExerciseCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    exercise.imagePath,
-                    width: 104,
-                    height: 104,
-                    fit: BoxFit.cover,
-                  ),
+                _ExerciseThumb(
+                  imagePath: exercise.imagePath,
+                  size: MediaQuery.sizeOf(context).width < 360 ? 84 : 104,
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ExerciseThumb extends StatelessWidget {
+  final String imagePath;
+  final double size;
+
+  const _ExerciseThumb({required this.imagePath, required this.size});
+
+  Widget _placeholder() {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: AppColors.mint,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.teal.withAlpha(110)),
+      ),
+      child: const Icon(
+        Icons.accessibility_new_rounded,
+        size: 36,
+        color: AppColors.green,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (imagePath.trim().isEmpty) {
+      return _placeholder();
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.asset(
+        imagePath,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => _placeholder(),
       ),
     );
   }

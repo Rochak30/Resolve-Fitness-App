@@ -5,7 +5,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_exercise.dart';
+import 'package:resolve/model/workout_session.dart';
+import 'package:resolve/repository/exercise_guide_repository_impl.dart';
+import 'package:resolve/view/workout/exercise_guide_screen.dart';
 import 'package:resolve/view/workout/widgets/exercise_card.dart';
 import 'package:resolve/view/workout/widgets/exercise_progress_bar.dart';
 import 'package:resolve/view/workout/widgets/logged_sets.dart';
@@ -14,10 +18,19 @@ import 'package:resolve/view/workout/widgets/set_card.dart';
 import 'package:resolve/view/workout/widgets/workout_bottom_bar.dart';
 import 'package:resolve/view/workout/widgets/workout_header.dart';
 import 'package:resolve/view/workout/widgets/workout_summary.dart';
+import 'package:resolve/viewmodel/exercise_guide_viewmodel.dart';
+import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
 class WorkoutSessionScreen extends StatefulWidget {
-  const WorkoutSessionScreen({super.key});
+  final WorkoutSession? initialSession;
+  final HomeWorkout? homeWorkout;
+
+  const WorkoutSessionScreen({
+    super.key,
+    this.initialSession,
+    this.homeWorkout,
+  });
 
   @override
   State<WorkoutSessionScreen> createState() => _WorkoutSessionScreenState();
@@ -28,6 +41,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
   Timer? _timer;
   int _seconds = 0;
   int _restLeft = 0; // Seconds of rest left. 0 means not resting.
+  bool _recordedCompletion = false;
 
   // ---------- Load the workout ----------
   @override
@@ -35,7 +49,13 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
     super.initState();
     // Waits for the first frame, so the screen is ready to be updated.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<WorkoutViewModel>().load();
+      if (!mounted) return;
+      final vm = context.read<WorkoutViewModel>();
+      if (widget.initialSession != null) {
+        vm.loadSession(widget.initialSession!);
+      } else {
+        vm.load();
+      }
     });
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -58,21 +78,61 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
 
   // ---------- Actions ----------
   void _openGuide(WorkoutExercise exercise) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('The guide for ${exercise.name} is coming soon')),
+    ExerciseGuideViewModel? existingVm;
+    try {
+      existingVm = context.read<ExerciseGuideViewModel>();
+    } on ProviderNotFoundException {
+      existingVm = null;
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => existingVm != null
+            ? ChangeNotifierProvider.value(
+                value: existingVm,
+                child: ExerciseGuideScreen(exerciseId: exercise.id),
+              )
+            : ChangeNotifierProvider(
+                create: (_) => ExerciseGuideViewModel(
+                  repository: ExerciseGuideRepositoryImpl(),
+                ),
+                child: ExerciseGuideScreen(exerciseId: exercise.id),
+              ),
+      ),
     );
+  }
+
+  void _recordIfFinished(WorkoutViewModel viewModel) {
+    if (_recordedCompletion || !viewModel.isFinished) return;
+    final homeWorkout = widget.homeWorkout;
+    if (homeWorkout == null) return;
+
+    _recordedCompletion = true;
+    try {
+      context.read<HomeWorkoutViewModel>().recordSessionCompletion(
+            workout: homeWorkout,
+            durationSeconds: _seconds,
+            completedSets: viewModel.completedSets,
+            totalVolume: viewModel.totalVolume,
+          );
+    } on ProviderNotFoundException {
+      // Safe when WorkoutSessionScreen is rendered without HomeWorkoutViewModel.
+    }
   }
 
   void _logSet() {
     final WorkoutViewModel viewModel = context.read<WorkoutViewModel>();
     final int rest = viewModel.exercise!.restSeconds;
     viewModel.logSet();
+    _recordIfFinished(viewModel);
     // No rest needed after the very last set.
     setState(() => _restLeft = viewModel.isFinished ? 0 : rest);
   }
 
   void _skipExercise() {
-    context.read<WorkoutViewModel>().skipExercise();
+    final WorkoutViewModel viewModel = context.read<WorkoutViewModel>();
+    viewModel.skipExercise();
+    _recordIfFinished(viewModel);
     setState(() => _restLeft = 0);
   }
 
@@ -116,6 +176,18 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
 
   // ---------- Page content ----------
   Widget _buildBody(WorkoutViewModel viewModel) {
+    if (viewModel.isFinished) {
+      return WorkoutSummary(
+        seconds: _seconds,
+        sets: viewModel.completedSets,
+        volume: viewModel.totalVolume,
+        doneLabel: widget.homeWorkout != null
+            ? 'Back to home workout'
+            : 'Back to dashboard',
+        onDone: () => Navigator.pop(context),
+      );
+    }
+
     final WorkoutExercise? exercise = viewModel.exercise;
 
     // Nothing to show yet: either still loading, or loading failed.
@@ -136,15 +208,6 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
             ),
           ],
         ),
-      );
-    }
-
-    if (viewModel.isFinished) {
-      return WorkoutSummary(
-        seconds: _seconds,
-        sets: viewModel.completedSets,
-        volume: viewModel.totalVolume,
-        onDone: () => Navigator.pop(context),
       );
     }
 
