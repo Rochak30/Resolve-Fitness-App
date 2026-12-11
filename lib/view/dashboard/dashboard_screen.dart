@@ -53,15 +53,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: SafeArea(child: _buildBody(viewModel)),
 
       // ---------- Bottom navigation ----------
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showComingSoon('QR check-in'),
-        child: const Icon(Icons.qr_code_scanner),
-      ),
+      floatingActionButton: ScanButton.forComingSoon(context),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: DashboardBottomNav(
-        onWorkoutTap: _startWorkout,
-        onMealTap: () => _showComingSoon('Meals'),
-        onProfileTap: () => Navigator.pushNamed(context, AppRoutes.profile),
+      bottomNavigationBar: DashboardBottomNav.forTab(
+        context,
+        selectedIndex: 0,
       ),
     );
   }
@@ -92,7 +88,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -119,8 +115,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // ---------- Today's workout ----------
           SectionHeader(
             title: 'Personalized workout plan',
-            actionText: 'View all',
-            onActionTap: () => _showComingSoon('Workout plans'),
+            actionText: 'Home workouts',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.homeWorkouts),
           ),
           const SizedBox(height: 15),
           WorkoutPlanCard(

@@ -5,6 +5,7 @@ import '../../core/app_routes.dart';
 import '../../model/user_profile.dart';
 import '../../viewmodel/profile_viewmodel.dart';
 import '../../viewmodel/training_preferences_viewmodel.dart';
+import '../dashboard/widgets/dashboard_bottom_nav.dart';
 import '../onboarding/training_preferences_screen.dart';
 import 'edit_profile_screen.dart';
 import 'profile_colors.dart';
@@ -74,6 +75,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           );
         },
       ),
+      floatingActionButton: ScanButton.forComingSoon(context),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: DashboardBottomNav.forTab(
+        context,
+        selectedIndex: 3,
+      ),
     );
   }
 
@@ -122,7 +129,7 @@ class _ProfileContent extends StatelessWidget {
         context.watch<TrainingPreferencesViewModel>().preferences;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 44),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
