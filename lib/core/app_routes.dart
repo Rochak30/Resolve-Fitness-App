@@ -24,6 +24,7 @@ import 'package:resolve/view/templates/workout_templates_screen.dart';
 import 'package:resolve/view/workout/exercise_guide_screen.dart';
 import 'package:resolve/view/workout/home_workout_detail_screen.dart';
 import 'package:resolve/view/workout/home_workout_screen.dart';
+import 'package:resolve/view/workout/interval_timer_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
 
 class AppRoutes {
@@ -42,6 +43,7 @@ class AppRoutes {
   static const String homeWorkouts = '/home-workouts';
   static const String homeWorkoutDetail = '/home-workout-detail';
   static const String workoutSession = '/workout-session';
+  static const String intervalTimer = '/interval-timer';
   static const String exerciseGuide = '/exercise-guide';
   static const String exerciseLibrary = '/exercise-library';
   static const String exerciseSearchAndFilters = '/exercise-search-and-filters';
@@ -76,6 +78,7 @@ class AppRoutes {
     workoutTemplates: (context) => const WorkoutTemplatesScreen(),
     dailyWorkout: (context) => const DailyWorkoutScreen(),
     gymSelection: (context) => const GymSelectionScreen(),
+    intervalTimer: (context) => const IntervalTimerScreen(),
   };
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {

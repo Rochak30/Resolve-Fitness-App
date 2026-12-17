@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_exercise.dart';
 import 'package:resolve/model/workout_session.dart';
@@ -140,6 +141,10 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
     setState(() => _restLeft = 0);
   }
 
+  void _openIntervalTimer() {
+    Navigator.of(context).pushNamed(AppRoutes.intervalTimer);
+  }
+
   Future<void> _askToEnd() async {
     final bool? end = await showDialog<bool>(
       context: context,
@@ -262,7 +267,10 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
                 ),
 
                 // ---------- Sets already done ----------
-                LoggedSets(sets: viewModel.currentLogs),
+                LoggedSets(
+                  sets: viewModel.currentLogs,
+                  isBodyweight: exercise.targetKg == 0,
+                ),
               ],
             ),
           ),
@@ -283,6 +291,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
                   nextName: viewModel.nextExercise?.name,
                   onLogSet: _logSet,
                   onSkipExercise: _skipExercise,
+                  onIntervalTimer: _openIntervalTimer,
                 ),
         ),
       ],

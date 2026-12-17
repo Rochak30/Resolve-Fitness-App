@@ -10,6 +10,7 @@ import 'package:resolve/view/exercises/widgets/selection_header_and_nav.dart';
 import 'package:resolve/view/exercises/widgets/selection_plan_sections.dart';
 import 'package:resolve/view/profile/profile_colors.dart';
 import 'package:resolve/view/workout/exercise_guide_screen.dart';
+import 'package:resolve/view/workout/interval_timer_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
 import 'package:resolve/viewmodel/exercise_guide_viewmodel.dart';
 import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
@@ -172,6 +173,31 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
                   RecoveryTipCard(
                     title: 'HOME RECOVERY TIP',
                     body: workout.recoveryTip,
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const IntervalTimerScreen(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.timer_outlined, size: 18),
+                    label: const Text(
+                      'INTERVAL TIMER',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.green,
+                      backgroundColor: Colors.white,
+                      side: const BorderSide(color: AppColors.teal),
+                      minimumSize: const Size(double.infinity, 46),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   RoutineSnapshotBar(
