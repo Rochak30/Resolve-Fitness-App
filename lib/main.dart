@@ -11,7 +11,9 @@ import 'package:resolve/repository/home_workout_repository_impl.dart';
 import 'package:resolve/repository/program_repository_impl.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/view/authentication/login_screen.dart';
+import 'package:resolve/view/daily_workout/daily_workout_screen.dart';
 import 'package:resolve/view/dashboard/dashboard_screen.dart';
+import 'package:resolve/view/workout_history/workout_history_screen.dart';
 import 'package:resolve/viewmodel/auth_viewmodel.dart';
 import 'package:resolve/viewmodel/daily_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
@@ -21,7 +23,9 @@ import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
+import 'package:resolve/viewmodel/workout_history_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -64,6 +68,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => ProgramViewModel(repository: ProgramRepositoryImpl()),
         ),
+        ChangeNotifierProvider(create: (_) => WorkoutHistoryViewModel()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
