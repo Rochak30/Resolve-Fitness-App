@@ -20,6 +20,7 @@ import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/programs/program_details_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
+import 'package:resolve/view/templates/workout_templates_screen.dart';
 import 'package:resolve/view/workout/exercise_guide_screen.dart';
 import 'package:resolve/view/workout/home_workout_detail_screen.dart';
 import 'package:resolve/view/workout/home_workout_screen.dart';
@@ -47,6 +48,7 @@ class AppRoutes {
   static const String exerciseSelection = '/exercise-selection';
   static const String workoutPrograms = '/workout-programs';
   static const String programDetails = '/program-details';
+  static const String workoutTemplates = '/workout-templates';
   static const String dailyWorkout = '/daily-workout';
   static const String gymSelection = '/gym-selection';
   static const String meals = '/meals';
@@ -71,6 +73,7 @@ class AppRoutes {
     exerciseSelection: (context) => const ExerciseSelectionScreen(),
     exerciseLibrary: (context) => const ExerciseLibraryScreen(),
     workoutPrograms: (context) => const ProgramListScreen(),
+    workoutTemplates: (context) => const WorkoutTemplatesScreen(),
     dailyWorkout: (context) => const DailyWorkoutScreen(),
     gymSelection: (context) => const GymSelectionScreen(),
   };

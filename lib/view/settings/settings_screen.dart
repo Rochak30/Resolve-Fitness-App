@@ -51,6 +51,13 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _SettingsTile(
+            icon: Icons.playlist_add_check,
+            title: 'My Workout Templates',
+            subtitle: 'Build your own workouts and repeat them',
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.workoutTemplates),
+          ),
+          const SizedBox(height: 12),
+          _SettingsTile(
             icon: Icons.place_outlined,
             title: 'Training Place',
             subtitle: 'Choose gym, home, or outdoor',

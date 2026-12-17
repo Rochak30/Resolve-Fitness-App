@@ -136,6 +136,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
             'Pick a goal and follow a weekly plan.',
             style: TextStyle(fontSize: 13, color: AppColors.grey),
           ),
+          const SizedBox(height: 24),
+
+          // ---------- My workout templates ----------
+          SectionHeader(
+            title: 'My workout templates',
+            actionText: 'Open',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.workoutTemplates),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Build your own workout and repeat it any time.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
           const SizedBox(height: 40),
 
           // ---------- Today's meals ----------
