@@ -16,21 +16,21 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-  // ── Form infrastructure ────────────────────────────────────────────────
+
   final _formKey = GlobalKey<FormState>();
 
-  // ── Controllers ────────────────────────────────────────────────────────
+
   final _nameController   = TextEditingController();
   final _ageController    = TextEditingController();
   final _heightController = TextEditingController();
 
-  // ── Dropdown state ─────────────────────────────────────────────────────
+
   String?       _selectedGender;
   FitnessLevel? _selectedFitnessLevel;
 
   static const List<String> _genderOptions = ['Male', 'Female', 'Other'];
 
-  // ── Pre-fill flag ──────────────────────────────────────────────────────
+
   bool _prefilled = false;
 
   @override
@@ -60,7 +60,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
-  // ── Save handler ───────────────────────────────────────────────────────
+
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
@@ -79,7 +79,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (!mounted) return;
 
     if (vm.errorMessage == null) {
-      // ── SUCCESS ─────────────────────────────────────────────────────
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Row(
@@ -98,7 +98,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       );
       Navigator.of(context).pop();
     } else {
-      // ── FAILURE – do NOT navigate back ──────────────────────────────
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
@@ -118,7 +118,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     }
   }
 
-  // ── Build ──────────────────────────────────────────────────────────────
+
 
   @override
   Widget build(BuildContext context) {
@@ -193,7 +193,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
           ),
 
-          // Full-screen overlay while saving
+
           if (isSaving)
             Container(
               color: Colors.black.withAlpha(50),
@@ -208,7 +208,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  // ── Field builders ─────────────────────────────────────────────────────
+
 
   Widget _buildNameField() {
     return TextFormField(
@@ -327,9 +327,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Private layout helpers (scoped to this screen only)
-// ---------------------------------------------------------------------------
+
 
 class _FormSectionLabel extends StatelessWidget {
   final String label;
