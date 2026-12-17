@@ -267,7 +267,10 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
                 ),
 
                 // ---------- Sets already done ----------
-                LoggedSets(sets: viewModel.currentLogs),
+                LoggedSets(
+                  sets: viewModel.currentLogs,
+                  isBodyweight: exercise.targetKg == 0,
+                ),
               ],
             ),
           ),

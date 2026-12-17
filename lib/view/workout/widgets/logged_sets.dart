@@ -9,7 +9,21 @@ import 'package:resolve/view/workout/widgets/format_kg.dart';
 class LoggedSets extends StatelessWidget {
   final List<SetLog> sets;
 
-  const LoggedSets({super.key, required this.sets});
+  // True for exercises that use body weight instead of a barbell or machine.
+  final bool isBodyweight;
+
+  const LoggedSets({super.key, required this.sets, this.isBodyweight = false});
+
+  String _summary(SetLog set) {
+    final String repsAndEffort = '${set.reps} reps, RPE ${set.rpe}';
+    if (!isBodyweight) {
+      return '${formatKg(set.kg)} kg × $repsAndEffort';
+    }
+    if (set.kg > 0) {
+      return 'Bodyweight + ${formatKg(set.kg)} kg × $repsAndEffort';
+    }
+    return 'Bodyweight × $repsAndEffort';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +42,7 @@ class LoggedSets extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Set ${i + 1}: ${formatKg(sets[i].kg)} kg × '
-                    '${sets[i].reps} reps, RPE ${sets[i].rpe}',
+                    'Set ${i + 1}: ${_summary(sets[i])}',
                     style: const TextStyle(
                       color: AppColors.textDark,
                       fontSize: 13,
