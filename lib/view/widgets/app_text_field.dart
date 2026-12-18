@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
 class AppTextField extends StatelessWidget {
   final String hint;
@@ -31,9 +31,16 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final errorBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(15),
-      borderSide: BorderSide(color: Colors.red.shade600),
+    OutlineInputBorder border(Color color, [double width = 1]) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
+    final borderless = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
     );
 
     return TextField(
@@ -45,20 +52,23 @@ class AppTextField extends StatelessWidget {
       autofillHints: autofillHints,
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: AppColors.grey),
+        hintStyle: TextStyle(
+          color: AuthColors.onSurfaceVariant.withValues(alpha: 0.6),
+          fontSize: 14,
+        ),
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         errorText: errorText,
+        errorStyle: const TextStyle(fontSize: 12, height: 1.3),
 
-        // ---------- Look: filled, rounded, no border ----------
+        // ---------- Look: soft filled surface, no border ----------
         filled: true,
-        fillColor: AppColors.fieldFill,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide.none,
-        ),
-        errorBorder: errorBorder,
-        focusedErrorBorder: errorBorder,
+        fillColor: AuthColors.surfaceContainer,
+        border: borderless,
+        enabledBorder: borderless,
+        focusedBorder: border(AuthColors.primary.withValues(alpha: 0.45), 1.5),
+        errorBorder: border(AuthColors.error),
+        focusedErrorBorder: border(AuthColors.error, 1.5),
       ),
     );
   }

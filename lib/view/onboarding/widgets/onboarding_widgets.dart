@@ -1,5 +1,4 @@
-// Shared widgets for US-1.6 onboarding screen.
-// Styled with ProfileColors + AppTextStyles — no new colours introduced.
+
 
 import 'package:flutter/material.dart';
 
@@ -7,9 +6,7 @@ import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/view/profile/profile_colors.dart';
 
-// ---------------------------------------------------------------------------
-// OnboardingScaffold – common page wrapper (kept for isEditing re-entry mode)
-// ---------------------------------------------------------------------------
+
 
 class OnboardingScaffold extends StatelessWidget {
   final String title;
@@ -126,9 +123,7 @@ class _BottomBar extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// OnboardingSectionLabel – small-caps section heading
-// ---------------------------------------------------------------------------
+
 
 class OnboardingSectionLabel extends StatelessWidget {
   final String label;
@@ -149,9 +144,7 @@ class OnboardingSectionLabel extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// SelectableChip – multi-select or single-select pill chip
-// ---------------------------------------------------------------------------
+
 
 class SelectableChip extends StatelessWidget {
   final String label;
@@ -223,9 +216,6 @@ class SelectableChip extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// OnboardingContinueButton – the primary CTA at the bottom of each step
-// ---------------------------------------------------------------------------
 
 class OnboardingContinueButton extends StatelessWidget {
   final String label;
@@ -277,9 +267,7 @@ class OnboardingContinueButton extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// OnboardingInfoNote – grey helper note
-// ---------------------------------------------------------------------------
+
 
 class OnboardingInfoNote extends StatelessWidget {
   final String text;
@@ -311,18 +299,7 @@ class OnboardingInfoNote extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// OnboardingDropdownField – animated overlay dropdown (fade + slide + scale).
-//
-// • Opens as an Overlay so it never pushes other fields down.
-// • Chevron rotates 180° when open (AnimatedRotation).
-// • Only one dropdown can be open at a time (_activeDropdown notifier).
-// • Tapping outside or selecting an option closes with a quick fade-out.
-// • No new packages — pure Flutter.
-// ---------------------------------------------------------------------------
 
-// File-level notifier: tracks the one state that currently owns the overlay.
-// When a new dropdown opens it asks the previous one to close first.
 final _activeDropdown = ValueNotifier<_OnboardingDropdownFieldState?>(null);
 
 class OnboardingDropdownField<T> extends StatefulWidget {
@@ -352,13 +329,13 @@ class OnboardingDropdownField<T> extends StatefulWidget {
 
 class _OnboardingDropdownFieldState<T>
     extends State<OnboardingDropdownField<T>> with SingleTickerProviderStateMixin {
-  // ── Animation ──────────────────────────────────────────────────────────────
+
   late final AnimationController _ctrl;
   late final Animation<double> _fadeAnim;
   late final Animation<double> _scaleAnim;
   late final Animation<Offset> _slideAnim;
 
-  // ── Overlay ────────────────────────────────────────────────────────────────
+
   OverlayEntry? _overlay;
   bool _isOpen = false;
 
@@ -380,13 +357,13 @@ class _OnboardingDropdownFieldState<T>
 
   @override
   void dispose() {
-    // Remove overlay without animation (widget is leaving the tree).
+
     _removeOverlayImmediate();
     _ctrl.dispose();
     super.dispose();
   }
 
-  // ── Overlay lifecycle ──────────────────────────────────────────────────────
+
 
   void _removeOverlayImmediate() {
     _overlay?.remove();
@@ -396,7 +373,7 @@ class _OnboardingDropdownFieldState<T>
   }
 
   void _openOverlay() {
-    // Close any other open dropdown first.
+
     final other = _activeDropdown.value;
     if (other != null && other != this) {
       other._closeWithAnimation();
@@ -443,7 +420,7 @@ class _OnboardingDropdownFieldState<T>
     });
   }
 
-  // ── Build ──────────────────────────────────────────────────────────────────
+
 
   @override
   Widget build(BuildContext context) {
@@ -491,9 +468,6 @@ class _OnboardingDropdownFieldState<T>
   }
 }
 
-// ---------------------------------------------------------------------------
-// _DropdownOverlay – the animated panel inserted into the Overlay.
-// ---------------------------------------------------------------------------
 
 class _DropdownOverlay<T> extends StatelessWidget {
   final Offset fieldOffset;
@@ -526,12 +500,12 @@ class _DropdownOverlay<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenH = MediaQuery.of(context).size.height;
     final panelTop = fieldOffset.dy + fieldHeight + 4;
-    // Clamp so the list never overflows off the bottom of the screen.
+
     final maxPanelH = (screenH - panelTop - 20).clamp(80.0, 260.0);
 
     return Stack(
       children: [
-        // ── Transparent barrier: tap outside → dismiss ──────────────────
+
         Positioned.fill(
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
@@ -539,7 +513,7 @@ class _DropdownOverlay<T> extends StatelessWidget {
           ),
         ),
 
-        // ── Animated dropdown panel ─────────────────────────────────────
+
         Positioned(
           left: fieldOffset.dx,
           top: panelTop,
@@ -620,9 +594,6 @@ class _DropdownOverlay<T> extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// _FieldContent – icon + label + current value/hint text inside the trigger
-// ---------------------------------------------------------------------------
 
 class _FieldContent extends StatelessWidget {
   final IconData icon;
@@ -671,9 +642,6 @@ class _FieldContent extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// OnboardingPrefsCard – white rounded card with the 2×2 dropdown grid
-// ---------------------------------------------------------------------------
 
 class OnboardingPrefsCard extends StatelessWidget {
   final List<Widget> fields; // exactly 4 expected (2 rows × 2 cols)
@@ -699,7 +667,7 @@ class OnboardingPrefsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Card header
+
           Row(
             children: [
               Icon(Icons.person_outline_rounded,
@@ -713,7 +681,7 @@ class OnboardingPrefsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          // 2×2 grid
+
           Row(
             children: [
               Expanded(child: fields[0]),
@@ -735,21 +703,18 @@ class OnboardingPrefsCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// OnboardingPageDots – dot indicator + "Next" button row
-// ---------------------------------------------------------------------------
 
 class OnboardingPageDots extends StatelessWidget {
-  /// Total number of pages.
+
   final int total;
 
-  /// Index of the active page (0-based).
+
   final int current;
 
-  /// Label shown next to the arrow button (defaults to "Next").
+
   final String nextLabel;
 
-  /// Called when the arrow button is tapped.
+
   final VoidCallback? onNext;
 
   const OnboardingPageDots({

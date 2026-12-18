@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/core/app_routes.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 import 'package:resolve/view/authentication/widgets/social_media_card.dart';
 import 'package:resolve/viewmodel/auth_viewmodel.dart';
 
@@ -60,140 +60,78 @@ class _LoginScreenState extends State<LoginScreen> {
     final bool isSigningIn = context.watch<AuthViewModel>().isLoading;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AuthColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ---------- Hero card ----------
-                Container(
-                  width: double.infinity,
-                  height: 240,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.border),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 8,
-                              height: 8,
-                              decoration: const BoxDecoration(
-                                color: AppColors.green,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            const Text(
-                              'KTM ALTITUDE LAB • 1,400M+',
-                              style: TextStyle(
-                                color: AppColors.green,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Text(
-                        'RESOLVE',
-                        style: TextStyle(
-                          color: AppColors.textDark,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                // ---------- Session chip ----------
+                // ---------- Wordmark ----------
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
+                      width: 36,
+                      height: 36,
                       decoration: BoxDecoration(
-                        color: AppColors.mint,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: const Text(
-                        'SESSION SYNC',
-                        style: TextStyle(
-                          color: AppColors.green,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.5,
+                        color: AuthColors.primaryContainer.withValues(
+                          alpha: 0.55,
                         ),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.fitness_center,
+                        size: 18,
+                        color: AuthColors.onPrimaryContainer,
                       ),
                     ),
                     const SizedBox(width: 10),
                     const Text(
-                      '• POKHARA • KTM',
+                      'Resolve',
                       style: TextStyle(
-                        color: AppColors.grey,
-                        fontSize: 12,
-                        letterSpacing: 0.5,
+                        color: AuthColors.onSurface,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.2,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 40),
 
                 // ---------- Heading ----------
                 const Text(
-                  'Welcome Back, Athlete',
+                  'Welcome back',
                   style: TextStyle(
-                    color: AppColors.textDark,
+                    color: AuthColors.onSurface,
                     fontSize: 28,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.4,
+                    height: 1.15,
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Sign in to sync your high-altitude pace, tactical lifting '
-                  'logs, and disciplined training streaks.',
+                  'Sign in to pick up where you left off. '
+                  'Your plans, logs and progress are synced.',
                   style: TextStyle(
-                    color: AppColors.grey,
+                    color: AuthColors.onSurfaceVariant,
                     fontSize: 15,
                     height: 1.5,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 32),
 
                 // ---------- Email ----------
-                _buildLabel('ACCOUNT EMAIL'),
+                _buildLabel('Email'),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: _fieldDecoration(
-                    hint: 'athlete@altitude.np',
+                    hint: 'you@example.com',
                     icon: Icons.alternate_email,
                   ),
                   validator: (value) {
@@ -212,17 +150,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildLabel('SECURITY PASSKEY'),
+                    _buildLabel('Password'),
                     GestureDetector(
                       onTap: () {
                         Navigator.pushNamed(context, AppRoutes.forgotPassword);
                       },
                       child: const Text(
-                        'Forgot Key?',
+                        'Forgot password?',
                         style: TextStyle(
-                          color: AppColors.green,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                          color: AuthColors.primary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -233,14 +171,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _passwordController,
                   obscureText: _hidePassword,
                   decoration: _fieldDecoration(
-                    hint: '••••••••••••',
+                    hint: 'Your password',
                     icon: Icons.lock_outline,
                     suffixIcon: IconButton(
                       icon: Icon(
                         _hidePassword
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        color: AppColors.textDark,
+                        color: AuthColors.onSurfaceVariant.withValues(
+                          alpha: 0.75,
+                        ),
+                        size: 20,
                       ),
                       onPressed: () {
                         setState(() {
@@ -251,22 +192,23 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your passkey';
+                      return 'Please enter your password';
                     }
                     if (value.length < 6) {
-                      return 'Passkey must be at least 6 characters';
+                      return 'Password must be at least 6 characters';
                     }
                     return null;
                   },
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
 
                 // ---------- Keep session active ----------
                 Row(
                   children: [
                     Checkbox(
                       value: _keepSessionActive,
-                      activeColor: AppColors.green,
+                      activeColor: AuthColors.primary,
+                      visualDensity: VisualDensity.compact,
                       onChanged: (value) {
                         setState(() {
                           _keepSessionActive = value ?? false;
@@ -274,8 +216,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     const Text(
-                      'Keep instrument session active',
-                      style: TextStyle(color: AppColors.textDark, fontSize: 14),
+                      'Keep me signed in',
+                      style: TextStyle(
+                        color: AuthColors.onSurfaceVariant,
+                        fontSize: 14,
+                      ),
                     ),
                   ],
                 ),
@@ -284,48 +229,65 @@ class _LoginScreenState extends State<LoginScreen> {
                 // ---------- Sign in button ----------
                 SizedBox(
                   width: double.infinity,
-                  height: 56,
+                  height: 54,
                   child: ElevatedButton(
                     onPressed: isSigningIn ? null : _signIn,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.teal,
-                      foregroundColor: AppColors.green,
+                      backgroundColor: AuthColors.primaryContainer,
+                      foregroundColor: AuthColors.onPrimaryContainer,
+                      disabledBackgroundColor: AuthColors.primaryContainer
+                          .withValues(alpha: 0.55),
+                      disabledForegroundColor: AuthColors.onPrimaryContainer
+                          .withValues(alpha: 0.7),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    child: const Text(
-                      'SIGN IN',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
-                      ),
-                    ),
+                    child: isSigningIn
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AuthColors.onPrimaryContainer,
+                            ),
+                          )
+                        : const Text(
+                            'Sign in',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                   ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
 
                 // ---------- Divider ----------
-                const Row(
+                Row(
                   children: [
-                    Expanded(child: Divider(color: AppColors.border)),
+                    const Expanded(
+                      child: Divider(color: AuthColors.border, height: 1),
+                    ),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
-                        'RESOLVE',
+                        'or continue with',
                         style: TextStyle(
-                          color: AppColors.grey,
+                          color: AuthColors.onSurfaceVariant.withValues(
+                            alpha: 0.85,
+                          ),
                           fontSize: 12,
-                          letterSpacing: 1,
                         ),
                       ),
                     ),
-                    Expanded(child: Divider(color: AppColors.border)),
+                    const Expanded(
+                      child: Divider(color: AuthColors.border, height: 1),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
 
                 // ---------- Social sign-in ----------
                 Row(
@@ -351,65 +313,33 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 32),
 
-                // ---------- Register and guest card ----------
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Column(
-                    children: [
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        children: [
-                          const Text(
-                            'New to high-altitude performance? ',
-                            style: TextStyle(
-                              color: AppColors.textDark,
-                              fontSize: 14,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.pushNamed(context, AppRoutes.register);
-                            },
-                            child: const Text(
-                              'Create Athlete Account',
-                              style: TextStyle(
-                                color: AppColors.green,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
+                // ---------- Register link ----------
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    const Text(
+                      'New to Resolve? ',
+                      style: TextStyle(
+                        color: AuthColors.onSurfaceVariant,
+                        fontSize: 14,
                       ),
-                      const SizedBox(height: 12),
-                      const Divider(color: AppColors.border),
-                      TextButton.icon(
-                        onPressed: () {
-                          Navigator.pushNamed(context, AppRoutes.register);
-                        },
-                        icon: const Icon(Icons.directions_run, size: 18),
-                        label: const Text(
-                          'CREATE ACCOUNT TO GET STARTED',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0.8,
-                          ),
-                        ),
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.textDark,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoutes.register);
+                      },
+                      child: const Text(
+                        'Create account',
+                        style: TextStyle(
+                          color: AuthColors.primary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -424,10 +354,9 @@ class _LoginScreenState extends State<LoginScreen> {
     return Text(
       text,
       style: const TextStyle(
-        color: AppColors.textDark,
+        color: AuthColors.onSurfaceVariant,
         fontSize: 13,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.8,
+        fontWeight: FontWeight.w500,
       ),
     );
   }
@@ -437,22 +366,40 @@ class _LoginScreenState extends State<LoginScreen> {
     required IconData icon,
     Widget? suffixIcon,
   }) {
+    OutlineInputBorder border(Color color, [double width = 1]) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: AppColors.grey),
-      prefixIcon: Icon(icon, color: AppColors.textDark),
+      hintStyle: TextStyle(
+        color: AuthColors.onSurfaceVariant.withValues(alpha: 0.55),
+        fontSize: 14,
+      ),
+      prefixIcon: Icon(
+        icon,
+        size: 20,
+        color: AuthColors.onSurfaceVariant.withValues(alpha: 0.75),
+      ),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: Colors.white,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      fillColor: AuthColors.surfaceContainer,
+      contentPadding: const EdgeInsets.symmetric(vertical: 16),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
       ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.green, width: 1.5),
-      ),
+      focusedBorder: border(AuthColors.primary.withValues(alpha: 0.45), 1.5),
+      errorBorder: border(AuthColors.error),
+      focusedErrorBorder: border(AuthColors.error, 1.5),
+      errorStyle: const TextStyle(fontSize: 12, height: 1.3),
     );
   }
 }

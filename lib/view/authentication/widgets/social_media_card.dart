@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
 class SocialMediaCard extends StatelessWidget {
   final String imagePath;
@@ -14,25 +14,29 @@ class SocialMediaCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 70,
+      height: 52,
       child: Card(
-        // ---------- Look: white with a thin border ----------
-        color: Colors.white,
+        // ---------- Look: soft filled surface, no border ----------
+        color: AuthColors.surfaceContainer,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: AppColors.border),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // ---------- Logo ----------
-            Image.asset(imagePath, width: 40, height: 40),
+            Image.asset(imagePath, width: 22, height: 22),
             const SizedBox(width: 10),
 
             // ---------- Label ----------
-            Text(label, style: const TextStyle(fontSize: 20)),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w500,
+                color: AuthColors.onSurface,
+              ),
+            ),
           ],
         ),
       ),

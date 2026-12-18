@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/view/authentication/auth_colors.dart';
 
-/// 320px hero banner with the athlete image, altitude pill and brand block.
+/// Soft hero banner at the top of the register screen: the athlete photo
+/// sits behind a gentle fade into the page background, with a quiet
+/// wordmark block over it.
 class RegisterHero extends StatelessWidget {
-  static const double height = 320;
+  static const double height = 240;
 
   final String imageUrl;
 
@@ -18,7 +20,7 @@ class RegisterHero extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // ---------- Background image ----------
-          const ColoredBox(color: AuthColors.border),
+          const ColoredBox(color: AuthColors.surfaceHigh),
           Transform.scale(
             scale: 1.05,
             child: Image.network(
@@ -32,14 +34,14 @@ class RegisterHero extends StatelessWidget {
           ),
 
           // ---------- Fade to background (top -> bottom) ----------
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0x4DECEFF1),
-                  Color(0xB3ECEFF1),
+                  AuthColors.background.withValues(alpha: 0.25),
+                  AuthColors.background.withValues(alpha: 0.55),
                   AuthColors.background,
                 ],
               ),
@@ -47,15 +49,15 @@ class RegisterHero extends StatelessWidget {
           ),
 
           // ---------- Fade to background (bottom -> top) ----------
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
                   AuthColors.background,
-                  Color(0xD9ECEFF1),
-                  Color(0x00ECEFF1),
+                  AuthColors.background.withValues(alpha: 0.75),
+                  AuthColors.background.withValues(alpha: 0),
                 ],
               ),
             ),
@@ -63,77 +65,47 @@ class RegisterHero extends StatelessWidget {
 
           // ---------- Foreground content ----------
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    const _AltitudePill(),
-                    const Spacer(),
-                    _VersionChip(),
-                  ],
-                ),
+                const _AltitudePill(),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ---------- RESOLVE wordmark ----------
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          const Text(
-                            'RESOLVE',
-                            style: TextStyle(
-                              fontSize: 38,
-                              height: 42 / 38,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -1.14,
-                              color: AuthColors.onSurface,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          const Padding(
-                            padding: EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              'FITNESS APP NEPAL',
-                              style: TextStyle(
-                                fontSize: 10,
-                                height: 14 / 10,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1,
-                                color: AuthColors.primary,
-                              ),
-                            ),
-                          ),
-                        ],
+                    const Text(
+                      'Resolve',
+                      style: TextStyle(
+                        fontSize: 30,
+                        height: 1.1,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.5,
+                        color: AuthColors.onSurface,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
-                      'CREATE ATHLETE ACCOUNT',
+                      'Create your account',
                       style: TextStyle(
-                        fontSize: 20,
-                        height: 26 / 20,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.2,
+                        fontSize: 17,
+                        height: 1.3,
+                        fontWeight: FontWeight.w600,
                         color: AuthColors.onSurface,
                       ),
                     ),
                     const SizedBox(height: 4),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 320),
-                      child: const Text(
-                        'Begin your high-altitude strength & endurance journey '
-                        'across urban basements and Himalayan ridges.',
+                      child: Text(
+                        'Start training — your plans, logs and progress, '
+                        'all in one place.',
                         style: TextStyle(
-                          fontSize: 12,
-                          height: 16 / 12,
-                          color: AuthColors.onSurfaceVariant,
+                          fontSize: 13,
+                          height: 1.45,
+                          color: AuthColors.onSurfaceVariant.withValues(
+                            alpha: 0.9,
+                          ),
                         ),
                       ),
                     ),
@@ -154,130 +126,33 @@ class _AltitudePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.9),
+        color: Colors.white.withValues(alpha: 0.65),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AuthColors.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 2,
-            offset: const Offset(0, 1),
-          ),
-        ],
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _LiveDot(),
-          SizedBox(width: 8),
-          Text(
-            'KTM SPEED LAB • 1,400M',
+          Container(
+            width: 6,
+            height: 6,
+            decoration: const BoxDecoration(
+              color: AuthColors.primary,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 6),
+          const Text(
+            'Kathmandu · 1,400 m',
             style: TextStyle(
-              fontSize: 10,
-              height: 14 / 10,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
+              fontSize: 11,
+              height: 14 / 11,
+              fontWeight: FontWeight.w500,
               color: AuthColors.primary,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _VersionChip extends StatelessWidget {
-  const _VersionChip();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: AuthColors.border),
-      ),
-      child: const Text(
-        'V2.4 // NP',
-        style: TextStyle(
-          fontSize: 10,
-          height: 14 / 10,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 1,
-          color: AuthColors.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-}
-
-/// Small pulsing "live" indicator used inside the altitude pill.
-class _LiveDot extends StatefulWidget {
-  const _LiveDot();
-
-  @override
-  State<_LiveDot> createState() => _LiveDotState();
-}
-
-class _LiveDotState extends State<_LiveDot>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 8,
-      height: 8,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          final t = Curves.easeOut.transform(_controller.value);
-          return Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              Transform.scale(
-                scale: 1 + t * 1.4,
-                child: Opacity(opacity: 0.75 * (1 - t), child: const _Dot()),
-              ),
-              const _Dot(),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 8,
-      height: 8,
-      decoration: const BoxDecoration(
-        color: AuthColors.primary,
-        shape: BoxShape.circle,
       ),
     );
   }
@@ -293,7 +168,7 @@ class _HeroFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF455A64), Color(0xFF90A4AE), Color(0xFFCFD8DC)],
+          colors: [Color(0xFFDCE5DF), Color(0xFFC9D6CD), Color(0xFFE4E9E5)],
         ),
       ),
     );

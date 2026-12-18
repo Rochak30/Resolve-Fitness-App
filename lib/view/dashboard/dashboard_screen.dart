@@ -49,10 +49,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       // ---------- Bottom navigation ----------
       floatingActionButton: ScanButton.forComingSoon(context),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: DashboardBottomNav.forTab(
-        context,
-        selectedIndex: 0,
-      ),
+      bottomNavigationBar: DashboardBottomNav.forTab(context, selectedIndex: 0),
     );
   }
 
@@ -148,6 +145,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 8),
           const Text(
             'Build your own workout and repeat it any time.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
+          const SizedBox(height: 24),
+
+          // ---------- HIIT & Functional ----------
+          SectionHeader(
+            title: 'HIIT & functional',
+            actionText: 'Open',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.hiitWorkouts),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Intervals, functional training, calisthenics and CrossFit-style WODs.',
             style: TextStyle(fontSize: 13, color: AppColors.grey),
           ),
           const SizedBox(height: 40),

@@ -31,15 +31,13 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
       cycleProgressLabel: 'Day 1 of 6',
       dateLabel: 'MONDAY, NOV 2',
       title: 'ARMS DAY',
-      description:
-          'Biceps peak tension & tricep horseshoe overload protocol.',
+      description: 'Biceps peak tension & tricep horseshoe overload protocol.',
       estimatedTime: '50m',
       snapshotTime: '~50 MIN',
       levelCode: 'INT',
       volumeFocus: 'Hypertrophy volume',
       recoveryTitle: 'KATHMANDU VALLEY RECOVERY TIP',
-      recoveryBody:
-          'Hydrate aggressively between supersets. Higher elevation increases respiratory fluid loss during high-tempo arm pump cycles.',
+      recoveryBody: 'Hydrate aggressively between supersets. Higher elevation increases respiratory fluid loss during high-tempo arm pump cycles.',
       exercises: [
         PlannedExerciseItem(
           order: 1,
@@ -108,8 +106,7 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
       levelCode: 'INT',
       volumeFocus: 'Strength & hypertrophy',
       recoveryTitle: 'KATHMANDU VALLEY RECOVERY TIP',
-      recoveryBody:
-          'Keep scapulae retracted on pressing sets and take full nasal breaths between heavy compounds at altitude.',
+      recoveryBody: 'Keep scapulae retracted on pressing sets and take full nasal breaths between heavy compounds at altitude.',
       exercises: [
         PlannedExerciseItem(
           order: 1,
@@ -162,15 +159,13 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
       cycleProgressLabel: 'Day 3 of 6',
       dateLabel: 'WEDNESDAY, NOV 4',
       title: 'BACK DAY',
-      description:
-          'Vertical lat width & mid-back thickness rowing sequence.',
+      description: 'Vertical lat width & mid-back thickness rowing sequence.',
       estimatedTime: '55m',
       snapshotTime: '~55 MIN',
       levelCode: 'INT',
       volumeFocus: 'Posterior chain volume',
       recoveryTitle: 'KATHMANDU VALLEY RECOVERY TIP',
-      recoveryBody:
-          'Use controlled 2-second eccentrics on rows and replenish electrolytes after dense compound pulling blocks.',
+      recoveryBody: 'Use controlled 2-second eccentrics on rows and replenish electrolytes after dense compound pulling blocks.',
       exercises: [
         PlannedExerciseItem(
           order: 1,
@@ -221,8 +216,7 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
       levelCode: 'INT',
       volumeFocus: 'Shoulder cap focus',
       recoveryTitle: 'KATHMANDU VALLEY RECOVERY TIP',
-      recoveryBody:
-          'Warm up rotator cuffs with scapular slides before pressing and keep rest periods steady for clean form.',
+      recoveryBody: 'Warm up rotator cuffs with scapular slides before pressing and keep rest periods steady for clean form.',
       exercises: [
         PlannedExerciseItem(
           order: 1,
@@ -266,15 +260,13 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
       cycleProgressLabel: 'Day 6 of 6',
       dateLabel: 'SATURDAY, NOV 7',
       title: 'LEGS DAY',
-      description:
-          'Lower-body squat mechanics, quad drive, and glute-hamstring balance.',
+      description: 'Lower-body squat mechanics, quad drive, and glute-hamstring balance.',
       estimatedTime: '60m',
       snapshotTime: '~60 MIN',
       levelCode: 'INT',
       volumeFocus: 'Lower body strength',
       recoveryTitle: 'KATHMANDU VALLEY RECOVERY TIP',
-      recoveryBody:
-          'Extended oxygen recovery helps on heavy squat sets; stay hydrated and pace your warm-up ramp.',
+      recoveryBody: 'Extended oxygen recovery helps on heavy squat sets; stay hydrated and pace your warm-up ramp.',
       exercises: [
         PlannedExerciseItem(
           order: 1,
@@ -353,7 +345,8 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
           SelectionTopBar(
             onNotificationsTap: () =>
                 _showPreviewMessage('No new training notifications'),
-            onAvatarTap: () => Navigator.of(context).pushNamed(AppRoutes.profile),
+            onAvatarTap: () =>
+                Navigator.of(context).pushNamed(AppRoutes.profile),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -375,6 +368,11 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
                       'Microcycle calendar coming in a later sprint',
                     ),
                     onMenuTap: _openExerciseSearch,
+                  ),
+                  const SizedBox(height: 14),
+                  _HiitEntryCard(
+                    onTap: () =>
+                        Navigator.of(context).pushNamed(AppRoutes.hiitWorkouts),
                   ),
                   const SizedBox(height: 14),
                   SelectionSummaryCard(
@@ -438,9 +436,72 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
       ),
       floatingActionButton: ScanButton.forComingSoon(context),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: DashboardBottomNav.forTab(
-        context,
-        selectedIndex: 1,
+      bottomNavigationBar: DashboardBottomNav.forTab(context, selectedIndex: 1),
+    );
+  }
+}
+
+/// Entry point to the HIIT & Functional module (intervals, functional
+/// training, calisthenics and CrossFit-style WODs) from the Workout page.
+class _HiitEntryCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _HiitEntryCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFF1A262B),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE85D26).withAlpha(38),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(
+                  Icons.bolt_rounded,
+                  color: Color(0xFFE85D26),
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'HIIT & FUNCTIONAL',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Intervals • Functional • Calisthenics • CrossFit WODs',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: Color(0xFFB0BEC5), fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFFE85D26)),
+            ],
+          ),
+        ),
       ),
     );
   }

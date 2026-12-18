@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
-/// Small uppercase label above a field, with an optional hint on the right.
+/// Small muted label above a field, with an optional hint on the right.
 class FieldLabel extends StatelessWidget {
   final String label;
   final String? trailing;
@@ -11,28 +11,25 @@ class FieldLabel extends StatelessWidget {
     this.label, {
     super.key,
     this.trailing,
-    this.trailingColor = AppColors.grey,
+    this.trailingColor = AuthColors.onSurfaceVariant,
   });
 
   @override
   Widget build(BuildContext context) {
     const style = TextStyle(
-      fontSize: 12,
-      fontWeight: FontWeight.w700,
-      letterSpacing: 0.8,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: AuthColors.onSurfaceVariant,
     );
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label.toUpperCase(),
-          style: style.copyWith(color: Colors.black87),
-        ),
+        Text(label, style: style),
         if (trailing != null)
           Text(
-            trailing!.toUpperCase(),
-            style: style.copyWith(color: trailingColor),
+            trailing!,
+            style: style.copyWith(color: trailingColor, fontSize: 12),
           ),
       ],
     );

@@ -25,15 +25,16 @@ import 'package:resolve/viewmodel/program_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_builder_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_template_viewmodel.dart';
+import 'package:resolve/viewmodel/workout_history_viewmodel.dart';
+import 'package:resolve/repository/hiit_workout_repository_impl.dart';
+import 'package:resolve/viewmodel/hiit_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 import 'package:resolve/repository/started_program_repository_impl.dart';
 import 'package:resolve/viewmodel/program_details_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -59,9 +60,8 @@ class MyApp extends StatelessWidget {
               HomeWorkoutViewModel(repository: HomeWorkoutRepositoryImpl()),
         ),
         ChangeNotifierProvider(
-          create: (_) => ExerciseGuideViewModel(
-            repository: ExerciseGuideRepositoryImpl(),
-          ),
+          create: (_) =>
+              ExerciseGuideViewModel(repository: ExerciseGuideRepositoryImpl()),
         ),
         ChangeNotifierProvider(create: (_) => ProfileViewModel()),
         ChangeNotifierProvider(create: (_) => TrainingPreferencesViewModel()),
@@ -85,6 +85,11 @@ class MyApp extends StatelessWidget {
             templateRepository: WorkoutTemplateRepositoryImpl(),
             exerciseRepository: ExerciseRepository(),
           ),
+        ),
+        ChangeNotifierProvider(create: (_) => WorkoutHistoryViewModel()),
+        ChangeNotifierProvider(
+          create: (_) =>
+              HiitWorkoutViewModel(repository: HiitWorkoutRepositoryImpl()),
         ),
       ],
       child: MaterialApp(

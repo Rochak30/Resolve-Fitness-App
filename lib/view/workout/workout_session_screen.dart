@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/core/app_routes.dart';
+import 'package:resolve/model/hiit_workout.dart';
 import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_exercise.dart';
 import 'package:resolve/model/workout_session.dart';
@@ -20,6 +21,7 @@ import 'package:resolve/view/workout/widgets/workout_bottom_bar.dart';
 import 'package:resolve/view/workout/widgets/workout_header.dart';
 import 'package:resolve/view/workout/widgets/workout_summary.dart';
 import 'package:resolve/viewmodel/exercise_guide_viewmodel.dart';
+import 'package:resolve/viewmodel/hiit_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 
@@ -28,12 +30,14 @@ class WorkoutSessionScreen extends StatefulWidget {
   final WorkoutSession? session;
   final WorkoutSession? initialSession;
   final HomeWorkout? homeWorkout;
+  final HiitWorkout? hiitWorkout;
 
   const WorkoutSessionScreen({
     super.key,
     this.session,
     this.initialSession,
     this.homeWorkout,
+    this.hiitWorkout,
   });
 
   @override
@@ -109,17 +113,34 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
 
   void _recordIfFinished(WorkoutViewModel viewModel) {
     if (_recordedCompletion || !viewModel.isFinished) return;
+
+    final hiitWorkout = widget.hiitWorkout;
+    if (hiitWorkout != null) {
+      _recordedCompletion = true;
+      try {
+        context.read<HiitWorkoutViewModel>().recordSessionCompletion(
+          workout: hiitWorkout,
+          durationSeconds: _seconds,
+          completedSets: viewModel.completedSets,
+          totalVolume: viewModel.totalVolume,
+        );
+      } on ProviderNotFoundException {
+        // Safe when rendered without HiitWorkoutViewModel.
+      }
+      return;
+    }
+
     final homeWorkout = widget.homeWorkout;
     if (homeWorkout == null) return;
 
     _recordedCompletion = true;
     try {
       context.read<HomeWorkoutViewModel>().recordSessionCompletion(
-            workout: homeWorkout,
-            durationSeconds: _seconds,
-            completedSets: viewModel.completedSets,
-            totalVolume: viewModel.totalVolume,
-          );
+        workout: homeWorkout,
+        durationSeconds: _seconds,
+        completedSets: viewModel.completedSets,
+        totalVolume: viewModel.totalVolume,
+      );
     } on ProviderNotFoundException {
       // Safe when WorkoutSessionScreen is rendered without HomeWorkoutViewModel.
     }
@@ -190,7 +211,9 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
         seconds: _seconds,
         sets: viewModel.completedSets,
         volume: viewModel.totalVolume,
-        doneLabel: widget.homeWorkout != null
+        doneLabel: widget.hiitWorkout != null
+            ? 'Back to HIIT workouts'
+            : widget.homeWorkout != null
             ? 'Back to home workout'
             : 'Back to dashboard',
         onDone: () => Navigator.pop(context),
@@ -212,7 +235,8 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
           children: [
             Text(viewModel.errorMessage!),
             TextButton(
-              onPressed: () => viewModel.load(widget.session ?? widget.initialSession),
+              onPressed: () =>
+                  viewModel.load(widget.session ?? widget.initialSession),
               child: const Text('Try again'),
             ),
           ],

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
 /// Mountain-ridge banner shown at the top of the auth screens.
 /// Shows a back button automatically when there is a screen to go back to.
 class RidgeBanner extends StatelessWidget {
   final String chipLabel;
 
-  const RidgeBanner({super.key, this.chipLabel = 'KTM SPEED LAB • 1,400M'});
+  const RidgeBanner({super.key, this.chipLabel = 'Kathmandu · 1,400 m'});
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +22,8 @@ class RidgeBanner extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    AppColors.primary.withValues(alpha: 0.12),
-                    Colors.white,
+                    AuthColors.primaryContainer.withValues(alpha: 0.45),
+                    AuthColors.background,
                   ],
                 ),
               ),
@@ -42,10 +42,14 @@ class RidgeBanner extends StatelessWidget {
                     tooltip: 'Back',
                     onPressed: () => Navigator.of(context).maybePop(),
                     style: IconButton.styleFrom(
-                      backgroundColor: Colors.white,
+                      backgroundColor: Colors.white.withValues(alpha: 0.8),
                       fixedSize: const Size(44, 44),
                     ),
-                    icon: const Icon(Icons.arrow_back, size: 20),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      size: 20,
+                      color: AuthColors.onSurfaceVariant,
+                    ),
                   )
                 else
                   const SizedBox(width: 44, height: 44),
@@ -70,17 +74,17 @@ class _LocationChip extends StatelessWidget {
       height: 36,
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.9),
+        color: Colors.white.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 8,
-            height: 8,
+            width: 6,
+            height: 6,
             decoration: const BoxDecoration(
-              color: AppColors.primary,
+              color: AuthColors.primary,
               shape: BoxShape.circle,
             ),
           ),
@@ -88,10 +92,9 @@ class _LocationChip extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.6,
-              color: AppColors.title,
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
+              color: AuthColors.primary,
             ),
           ),
         ],
@@ -120,7 +123,7 @@ class _RidgePainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       back,
-      Paint()..color = AppColors.primary.withValues(alpha: 0.18),
+      Paint()..color = AuthColors.primaryContainer.withValues(alpha: 0.55),
     );
 
     // Front ridge (fades into the page)
@@ -136,7 +139,7 @@ class _RidgePainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       front,
-      Paint()..color = Colors.white.withValues(alpha: 0.85),
+      Paint()..color = AuthColors.background.withValues(alpha: 0.9),
     );
   }
 

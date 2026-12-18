@@ -1,8 +1,6 @@
-
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/authentication/auth_colors.dart';
 
 class AuthHeader extends StatelessWidget {
@@ -40,24 +38,23 @@ class AuthHeader extends StatelessWidget {
           spacing: 8,
           children: [
             Text(
-              'RESOLVE',
+              'Resolve',
               style: TextStyle(
-                fontSize: 44,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -1.5,
+                fontSize: 34,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.5,
                 height: 1,
-                color: AppColors.title,
+                color: AuthColors.onSurface,
               ),
             ),
             Padding(
               padding: EdgeInsets.only(bottom: 4),
               child: Text(
-                'FITNESS APP NEPAL',
+                'Fitness app · Nepal',
                 style: TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
-                  color: AppColors.primary,
+                  fontWeight: FontWeight.w500,
+                  color: AuthColors.onSurfaceVariant,
                 ),
               ),
             ),
@@ -65,12 +62,13 @@ class AuthHeader extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          title.toUpperCase(),
+          title,
           style: const TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.3,
-            height: 1.1,
+            fontSize: 24,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.2,
+            height: 1.15,
+            color: AuthColors.onSurface,
           ),
         ),
         if (subtitle != null) ...[
@@ -79,8 +77,8 @@ class AuthHeader extends StatelessWidget {
             subtitle!,
             style: const TextStyle(
               fontSize: 15,
-              height: 1.45,
-              color: AppColors.grey,
+              height: 1.5,
+              color: AuthColors.onSurfaceVariant,
             ),
           ),
         ],
@@ -92,15 +90,15 @@ class AuthHeader extends StatelessWidget {
   Widget _buildNavigationHeader(BuildContext context) {
     return ClipRect(
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
         child: Container(
           height: 64,
           padding: const EdgeInsets.only(left: 8, right: 16),
           decoration: BoxDecoration(
-            color: AuthColors.background.withValues(alpha: 0.9),
+            color: AuthColors.background.withValues(alpha: 0.85),
             border: Border(
               bottom: BorderSide(
-                color: AuthColors.border.withValues(alpha: 0.6),
+                color: AuthColors.border.withValues(alpha: 0.35),
               ),
             ),
           ),
@@ -112,19 +110,18 @@ class AuthHeader extends StatelessWidget {
                 child: IconButton(
                   padding: EdgeInsets.zero,
                   tooltip: 'Go back',
-                  onPressed:
-                      onBack ?? () => Navigator.of(context).maybePop(),
+                  onPressed: onBack ?? () => Navigator.of(context).maybePop(),
                   icon: const Icon(
                     Icons.arrow_back,
-                    size: 24,
-                    color: AuthColors.onSurface,
+                    size: 22,
+                    color: AuthColors.onSurfaceVariant,
                   ),
                 ),
               ),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
-                  title.toUpperCase(),
+                  title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -160,8 +157,8 @@ class _HeaderAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: AuthColors.primaryContainer.withValues(alpha: 0.6),
-          width: 2,
+          color: AuthColors.primaryContainer.withValues(alpha: 0.5),
+          width: 1.5,
         ),
       ),
       child: ClipOval(

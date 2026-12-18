@@ -25,7 +25,11 @@ import 'package:resolve/view/workout/exercise_guide_screen.dart';
 import 'package:resolve/view/workout/home_workout_detail_screen.dart';
 import 'package:resolve/view/workout/home_workout_screen.dart';
 import 'package:resolve/view/workout/interval_timer_screen.dart';
+import 'package:resolve/model/hiit_workout.dart';
+import 'package:resolve/view/workout/hiit_workout_detail_screen.dart';
+import 'package:resolve/view/workout/hiit_workout_screen.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
+import 'package:resolve/view/workout_history/workout_history_screen.dart';
 
 class AppRoutes {
   // ---------- Route names ----------
@@ -53,6 +57,9 @@ class AppRoutes {
   static const String workoutTemplates = '/workout-templates';
   static const String dailyWorkout = '/daily-workout';
   static const String gymSelection = '/gym-selection';
+  static const String workoutHistory = '/workout-history';
+  static const String hiitWorkouts = '/hiit-workouts';
+  static const String hiitWorkoutDetail = '/hiit-workout-detail';
   static const String meals = '/meals';
   static const String notifications = '/notifications';
 
@@ -79,6 +86,8 @@ class AppRoutes {
     dailyWorkout: (context) => const DailyWorkoutScreen(),
     gymSelection: (context) => const GymSelectionScreen(),
     intervalTimer: (context) => const IntervalTimerScreen(),
+    workoutHistory: (context) => const WorkoutHistoryScreen(),
+    hiitWorkouts: (context) => const HiitWorkoutScreen(),
   };
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -132,6 +141,15 @@ class AppRoutes {
           builder: (_) => const WorkoutSessionScreen(),
           settings: settings,
         );
+      case hiitWorkoutDetail:
+        final workout = settings.arguments;
+        if (workout is HiitWorkout) {
+          return MaterialPageRoute(
+            builder: (_) => HiitWorkoutDetailScreen(workout: workout),
+            settings: settings,
+          );
+        }
+        return _badArgs('HIIT workout details needs a workout.');
       case meals:
         return MaterialPageRoute(
           builder: (_) => _SimpleInfoScreen(

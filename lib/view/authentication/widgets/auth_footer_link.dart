@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
 /// "Remembered it? Sign In" style line under the main button.
 class AuthFooterLink extends StatelessWidget {
@@ -21,16 +21,19 @@ class AuthFooterLink extends StatelessWidget {
       children: [
         Text(
           prompt,
-          style: const TextStyle(fontSize: 15, color: AppColors.grey),
+          style: const TextStyle(
+            fontSize: 14,
+            color: AuthColors.onSurfaceVariant,
+          ),
         ),
         TextButton(
           onPressed: onTap,
           child: Text(
             actionText,
             style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: AppColors.primary,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: AuthColors.primary,
             ),
           ),
         ),

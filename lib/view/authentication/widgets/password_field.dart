@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 import 'package:resolve/view/widgets/app_text_field.dart';
 
 /// AppTextField for passcodes: lock icon + show/hide toggle (hidden by default).
@@ -38,12 +38,15 @@ class _PasswordFieldState extends State<PasswordField> {
       textInputAction: widget.textInputAction,
       autofillHints: widget.autofillHints,
       errorText: widget.errorText,
-      prefixIcon: const Icon(Icons.lock_outline, color: AppColors.grey),
+      prefixIcon: Icon(
+        Icons.lock_outline,
+        color: AuthColors.onSurfaceVariant.withValues(alpha: 0.75),
+      ),
       suffixIcon: IconButton(
-        tooltip: _obscure ? 'Show passcode' : 'Hide passcode',
+        tooltip: _obscure ? 'Show password' : 'Hide password',
         icon: Icon(
           _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-          color: AppColors.grey,
+          color: AuthColors.onSurfaceVariant.withValues(alpha: 0.75),
         ),
         onPressed: () => setState(() => _obscure = !_obscure),
       ),

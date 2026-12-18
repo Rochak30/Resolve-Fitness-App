@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -13,22 +13,29 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 58,
+      height: 54,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
+          backgroundColor: AuthColors.primaryContainer,
+          foregroundColor: AuthColors.onPrimaryContainer,
+          disabledBackgroundColor: AuthColors.primaryContainer.withValues(
+            alpha: 0.5,
+          ),
+          disabledForegroundColor: AuthColors.onPrimaryContainer.withValues(
+            alpha: 0.7,
+          ),
+          elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
         child: Text(
           text,
           style: const TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+            color: AuthColors.onPrimaryContainer,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),

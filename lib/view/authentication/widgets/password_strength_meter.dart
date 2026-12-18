@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
 /// The passcode rules in one place, so the UI and the submit button agree.
 class PasswordRules {
@@ -28,11 +28,11 @@ class PasswordRules {
       const ['', 'Weak', 'Fair', 'Good', 'Strong'][score(p)];
 
   static Color color(String p) => switch (score(p)) {
-    1 => Colors.red.shade600,
-    2 => Colors.orange.shade700,
-    3 => Colors.lightGreen.shade700,
-    4 => Colors.green.shade600,
-    _ => AppColors.grey,
+    1 => const Color(0xFFC07065),
+    2 => const Color(0xFFD3A05F),
+    3 => const Color(0xFF93B08D),
+    4 => AuthColors.primary,
+    _ => AuthColors.onSurfaceVariant,
   };
 }
 
@@ -58,10 +58,10 @@ class PasswordStrengthMeter extends StatelessWidget {
               Expanded(
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
-                  height: 6,
+                  height: 4,
                   decoration: BoxDecoration(
-                    color: i < score ? color : const Color(0xFFE5E7EB),
-                    borderRadius: BorderRadius.circular(3),
+                    color: i < score ? color : AuthColors.surfaceHigh,
+                    borderRadius: BorderRadius.circular(999),
                   ),
                 ),
               ),
@@ -75,9 +75,18 @@ class PasswordStrengthMeter extends StatelessWidget {
           spacing: 14,
           runSpacing: 6,
           children: [
-            _RuleChip(label: '8+ chars', met: PasswordRules.hasMinLength(password)),
-            _RuleChip(label: '1 number', met: PasswordRules.hasNumber(password)),
-            _RuleChip(label: '1 symbol', met: PasswordRules.hasSymbol(password)),
+            _RuleChip(
+              label: '8+ chars',
+              met: PasswordRules.hasMinLength(password),
+            ),
+            _RuleChip(
+              label: '1 number',
+              met: PasswordRules.hasNumber(password),
+            ),
+            _RuleChip(
+              label: '1 symbol',
+              met: PasswordRules.hasSymbol(password),
+            ),
           ],
         ),
       ],
@@ -98,16 +107,20 @@ class _RuleChip extends StatelessWidget {
       children: [
         Icon(
           met ? Icons.check_circle : Icons.radio_button_unchecked,
-          size: 16,
-          color: met ? Colors.green.shade600 : AppColors.grey,
+          size: 14,
+          color: met
+              ? AuthColors.primary.withValues(alpha: 0.85)
+              : AuthColors.onSurfaceVariant.withValues(alpha: 0.55),
         ),
         const SizedBox(width: 5),
         Text(
           label,
           style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: met ? Colors.black87 : AppColors.grey,
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+            color: met
+                ? AuthColors.onSurface
+                : AuthColors.onSurfaceVariant.withValues(alpha: 0.75),
           ),
         ),
       ],

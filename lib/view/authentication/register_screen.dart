@@ -93,9 +93,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   };
 
   String get _strengthLabel => switch (_strengthScore) {
-    0 || 1 => 'WEAK',
-    2 => 'MEDIUM',
-    _ => 'STRONG',
+    0 || 1 => 'Weak',
+    2 => 'Medium',
+    _ => 'Strong',
   };
 
   bool get _passwordsMatch =>
@@ -106,7 +106,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (!_acceptedTerms) {
-      _showMessage('Please accept the Athlete Terms & Conditions');
+      _showMessage('Please accept the terms to continue');
       return;
     }
 
@@ -186,9 +186,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       offset: const Offset(0, -8),
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(
-                          16,
+                          20,
                           0,
-                          16,
+                          20,
                           32 + bottomInset,
                         ),
                         child: Form(
@@ -198,8 +198,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             children: [
                               // ---------- Full name ----------
                               const _FieldLabel(
-                                title: 'Full Name',
-                                trailing: _FieldTag('REQUIRED'),
+                                title: 'Full name',
+                                trailing: _FieldTag('Required'),
                               ),
                               const SizedBox(height: 6),
                               TextFormField(
@@ -222,12 +222,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   return null;
                                 },
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 20),
 
                               // ---------- Email ----------
                               const _FieldLabel(
-                                title: 'Email Address',
-                                trailing: _FieldTag('VERIFIED ID'),
+                                title: 'Email address',
+                                trailing: SizedBox.shrink(),
                               ),
                               const SizedBox(height: 6),
                               TextFormField(
@@ -253,15 +253,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   return null;
                                 },
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 20),
 
                               // ---------- Password ----------
                               _FieldLabel(
-                                title: 'Security Passcode',
+                                title: 'Password',
                                 trailing: _FieldTag(
-                                  'STRENGTH: $_strengthLabel',
+                                  'Strength: $_strengthLabel',
                                   color: AuthColors.primary,
-                                  letterSpacing: 0,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -289,7 +288,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 ),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Please create a passcode';
+                                    return 'Please create a password';
                                   }
                                   if (!_hasMinLength ||
                                       !_hasNumber ||
@@ -303,29 +302,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const SizedBox(height: 4),
                               _StrengthMeter(filled: _strengthBars),
                               const SizedBox(height: 4),
-                              Row(
+                              Wrap(
+                                spacing: 12,
+                                runSpacing: 6,
                                 children: [
                                   _RequirementChip(
                                     label: '8+ chars',
                                     met: _hasMinLength,
                                   ),
-                                  const SizedBox(width: 12),
                                   _RequirementChip(
                                     label: '1 number',
                                     met: _hasNumber,
                                   ),
-                                  const SizedBox(width: 12),
                                   _RequirementChip(
                                     label: '1 symbol',
                                     met: _hasSymbol,
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 20),
 
-                              // ---------- Confirm passcode ----------
+                              // ---------- Confirm password ----------
                               _FieldLabel(
-                                title: 'Confirm Passcode',
+                                title: 'Confirm password',
                                 trailing: _MatchTag(
                                   hasInput: _confirmController.text.isNotEmpty,
                                   matches: _passwordsMatch,
@@ -348,19 +347,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   rightPadding: 4,
                                   suffixIcon: Icon(
                                     Icons.done_all,
-                                    size: 20,
+                                    size: 19,
                                     color: _passwordsMatch
-                                        ? AuthColors.primary
+                                        ? AuthColors.primary.withValues(
+                                            alpha: 0.8,
+                                          )
                                         : AuthColors.onSurfaceVariant
-                                              .withValues(alpha: 0.4),
+                                              .withValues(alpha: 0.35),
                                   ),
                                 ),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Please confirm your passcode';
+                                    return 'Please confirm your password';
                                   }
                                   if (value != _passwordController.text) {
-                                    return 'Passcodes do not match';
+                                    return 'Passwords do not match';
                                   }
                                   return null;
                                 },
@@ -368,16 +369,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const SizedBox(height: 24),
 
                               // ---------- Primary discipline ----------
-                              const Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    'PRIMARY DISCIPLINE',
-                                    style: _sectionLabelStyle,
-                                  ),
-                                  _FieldTag('SPLIT OPTIMIZER'),
-                                ],
+                              const Text(
+                                'Primary discipline',
+                                style: _sectionLabelStyle,
                               ),
                               const SizedBox(height: 8),
                               LayoutBuilder(
@@ -422,18 +416,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                               // ---------- Experience level ----------
                               const Text(
-                                'EXPERIENCE LEVEL',
+                                'Experience level',
                                 style: _sectionLabelStyle,
                               ),
                               const SizedBox(height: 8),
                               Container(
                                 padding: const EdgeInsets.all(4),
                                 decoration: BoxDecoration(
-                                  color: AuthColors.border.withValues(
-                                    alpha: 0.4,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: AuthColors.border),
+                                  color: AuthColors.surfaceContainer,
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Row(
                                   children: [
@@ -483,13 +474,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                               ? AuthColors.primaryContainer
                                               : Colors.white,
                                           borderRadius: BorderRadius.circular(
-                                            4,
+                                            6,
                                           ),
                                           border: Border.all(
                                             color: _acceptedTerms
                                                 ? AuthColors.primaryContainer
                                                 : AuthColors.border,
-                                            width: 2,
+                                            width: 1.5,
                                           ),
                                         ),
                                         child: _acceptedTerms
@@ -513,27 +504,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           color: AuthColors.onSurfaceVariant,
                                         ),
                                         children: [
-                                          const TextSpan(text: 'I accept the '),
+                                          const TextSpan(
+                                            text: 'I agree to the ',
+                                          ),
                                           TextSpan(
-                                            text:
-                                                'Resolve Athlete Terms & '
-                                                'Conditions',
+                                            text: 'Terms & Conditions',
                                             recognizer: _termsRecognizer,
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               color: AuthColors.onSurface,
-                                              fontWeight: FontWeight.w600,
+                                              fontWeight: FontWeight.w500,
                                               decoration:
                                                   TextDecoration.underline,
-                                              decorationColor:
-                                                  AuthColors.primaryContainer,
-                                              decorationThickness: 2,
+                                              decorationColor: AuthColors
+                                                  .primary
+                                                  .withValues(alpha: 0.4),
+                                              decorationThickness: 1,
                                             ),
                                           ),
-                                          const TextSpan(
-                                            text:
-                                                ' and understand load cell '
-                                                'calibration protocol.',
-                                          ),
+                                          const TextSpan(text: '.'),
                                         ],
                                       ),
                                     ),
@@ -543,13 +531,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const SizedBox(height: 24),
 
                               // ---------- Submit ----------
-                              _PrimaryButton(onPressed: _submit, isLoading: isLoading),
+                              _PrimaryButton(
+                                onPressed: _submit,
+                                isLoading: isLoading,
+                              ),
                               const SizedBox(height: 16),
 
                               // ---------- Divider ----------
-                              const Row(
+                              Row(
                                 children: [
-                                  Expanded(
+                                  const Expanded(
                                     child: Divider(
                                       height: 1,
                                       thickness: 1,
@@ -557,21 +548,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ),
                                   ),
                                   Padding(
-                                    padding: EdgeInsets.symmetric(
+                                    padding: const EdgeInsets.symmetric(
                                       horizontal: 12,
                                     ),
                                     child: Text(
-                                      'OR REGISTER WITH',
+                                      'or continue with',
                                       style: TextStyle(
-                                        fontSize: 10,
-                                        height: 14 / 10,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 1,
-                                        color: AuthColors.onSurfaceVariant,
+                                        fontSize: 12,
+                                        height: 16 / 12,
+                                        color: AuthColors.onSurfaceVariant
+                                            .withValues(alpha: 0.85),
                                       ),
                                     ),
                                   ),
-                                  Expanded(
+                                  const Expanded(
                                     child: Divider(
                                       height: 1,
                                       thickness: 1,
@@ -607,27 +597,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const SizedBox(height: 20),
 
                               // ---------- Sign in ----------
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                              Wrap(
+                                alignment: WrapAlignment.center,
                                 children: [
                                   const Text(
-                                    'Already have an account?',
+                                    'Already have an account? ',
                                     style: TextStyle(
                                       fontSize: 14,
                                       height: 20 / 14,
                                       color: AuthColors.onSurfaceVariant,
                                     ),
                                   ),
-                                  const SizedBox(width: 6),
                                   GestureDetector(
                                     onTap: _goToLogin,
                                     child: const Text(
-                                      'Sign In',
+                                      'Sign in',
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        height: 22 / 16,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: -0.16,
+                                        fontSize: 14,
+                                        height: 20 / 14,
+                                        fontWeight: FontWeight.w600,
                                         color: AuthColors.primary,
                                       ),
                                     ),
@@ -661,10 +649,9 @@ const TextStyle _inputStyle = TextStyle(
 );
 
 const TextStyle _sectionLabelStyle = TextStyle(
-  fontSize: 12,
-  height: 16 / 12,
-  fontWeight: FontWeight.w700,
-  letterSpacing: 0.6,
+  fontSize: 13,
+  height: 18 / 13,
+  fontWeight: FontWeight.w500,
   color: AuthColors.onSurfaceVariant,
 );
 
@@ -676,33 +663,44 @@ InputDecoration _inputDecoration({
 }) {
   OutlineInputBorder border(Color color, [double width = 1]) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(14),
       borderSide: BorderSide(color: color, width: width),
+    );
+  }
+
+  OutlineInputBorder borderless() {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
     );
   }
 
   return InputDecoration(
     isDense: true,
     filled: true,
-    fillColor: Colors.white,
+    fillColor: AuthColors.surfaceContainer,
     hintText: hint,
     hintStyle: TextStyle(
       fontSize: 14,
       height: 20 / 14,
-      color: AuthColors.onSurfaceVariant.withValues(alpha: 0.5),
+      color: AuthColors.onSurfaceVariant.withValues(alpha: 0.55),
     ),
-    prefixIcon: Icon(icon, size: 20, color: AuthColors.onSurfaceVariant),
+    prefixIcon: Icon(
+      icon,
+      size: 19,
+      color: AuthColors.onSurfaceVariant.withValues(alpha: 0.75),
+    ),
     prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 48),
     suffixIcon: suffixIcon,
     suffixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 48),
     contentPadding: EdgeInsets.fromLTRB(0, 14, rightPadding, 14),
-    border: border(AuthColors.border),
-    enabledBorder: border(AuthColors.border),
-    focusedBorder: border(AuthColors.primaryContainer, 2),
+    border: borderless(),
+    enabledBorder: borderless(),
+    focusedBorder: border(AuthColors.primary.withValues(alpha: 0.45), 1.5),
     errorBorder: border(AuthColors.error),
-    focusedErrorBorder: border(AuthColors.error, 2),
+    focusedErrorBorder: border(AuthColors.error, 1.5),
     errorStyle: const TextStyle(
-      fontSize: 11,
+      fontSize: 12,
       height: 1.3,
       color: AuthColors.error,
     ),
@@ -726,14 +724,13 @@ class _FieldLabel extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            title.toUpperCase(),
+            title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12,
-              height: 16 / 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.6,
+              fontSize: 13,
+              height: 18 / 13,
+              fontWeight: FontWeight.w500,
               color: AuthColors.onSurfaceVariant,
             ),
           ),
@@ -748,20 +745,18 @@ class _FieldLabel extends StatelessWidget {
 class _FieldTag extends StatelessWidget {
   final String text;
   final Color? color;
-  final double letterSpacing;
 
-  const _FieldTag(this.text, {this.color, this.letterSpacing = 0.6});
+  const _FieldTag(this.text, {this.color});
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      text.toUpperCase(),
+      text,
       style: TextStyle(
-        fontSize: 10,
-        height: 14 / 10,
-        fontWeight: FontWeight.w700,
-        letterSpacing: letterSpacing,
-        color: color ?? AuthColors.onSurfaceVariant.withValues(alpha: 0.7),
+        fontSize: 11,
+        height: 14 / 11,
+        fontWeight: FontWeight.w500,
+        color: color ?? AuthColors.onSurfaceVariant.withValues(alpha: 0.8),
       ),
     );
   }
@@ -775,23 +770,23 @@ class _MatchTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!hasInput) return const _FieldTag('REQUIRED');
+    if (!hasInput) return const _FieldTag('Required');
     if (!matches) {
       return const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.error_outline, size: 14, color: AuthColors.error),
+          Icon(Icons.error_outline, size: 13, color: AuthColors.error),
           SizedBox(width: 2),
-          _FieldTag('MISMATCH', color: AuthColors.error),
+          _FieldTag('No match', color: AuthColors.error),
         ],
       );
     }
     return const Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.verified, size: 14, color: AuthColors.primary),
+        Icon(Icons.verified, size: 13, color: AuthColors.primary),
         SizedBox(width: 2),
-        _FieldTag('MATCH', color: AuthColors.primary),
+        _FieldTag('Matches', color: AuthColors.primary),
       ],
     );
   }
@@ -808,7 +803,7 @@ class _VisibilityButton extends StatelessWidget {
     return IconButton(
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-      tooltip: hidden ? 'Show passcode' : 'Hide passcode',
+      tooltip: hidden ? 'Show password' : 'Hide password',
       onPressed: onPressed,
       icon: Icon(
         hidden ? Icons.visibility : Icons.visibility_off,
@@ -833,11 +828,11 @@ class _StrengthMeter extends StatelessWidget {
           Expanded(
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              height: 6,
+              height: 4,
               decoration: BoxDecoration(
                 color: i < filled
-                    ? AuthColors.primaryContainer
-                    : AuthColors.border.withValues(alpha: 0.6),
+                    ? AuthColors.primary.withValues(alpha: 0.55)
+                    : AuthColors.surfaceHigh,
                 borderRadius: BorderRadius.circular(999),
               ),
             ),
@@ -857,26 +852,25 @@ class _RequirementChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = met
-        ? AuthColors.primary
-        : AuthColors.onSurfaceVariant.withValues(alpha: 0.6);
+        ? AuthColors.primary.withValues(alpha: 0.85)
+        : AuthColors.onSurfaceVariant.withValues(alpha: 0.55);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
           met ? Icons.check_circle : Icons.radio_button_unchecked,
-          size: 14,
+          size: 13,
           color: color,
         ),
         const SizedBox(width: 4),
         Text(
           label,
           style: TextStyle(
-            fontSize: 10,
-            height: 14 / 10,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.6,
-            color: color,
+            fontSize: 12,
+            height: 16 / 12,
+            fontWeight: FontWeight.w400,
+            color: met ? AuthColors.onSurface : color,
           ),
         ),
       ],
@@ -907,101 +901,76 @@ class _DisciplineCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
+          color: selected
+              ? AuthColors.primaryContainer.withValues(alpha: 0.35)
+              : Colors.white,
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? AuthColors.primaryContainer : AuthColors.border,
-            width: selected ? 2 : 1,
+            color: selected
+                ? AuthColors.primary.withValues(alpha: 0.4)
+                : AuthColors.border,
+            width: selected ? 1.5 : 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: selected ? 0.08 : 0.05),
-              blurRadius: selected ? 6 : 2,
-              offset: const Offset(0, 1),
-            ),
-          ],
         ),
-        child: Stack(
-          children: [
-            if (selected)
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                child: Container(
-                  width: 6,
-                  decoration: const BoxDecoration(
-                    color: AuthColors.primaryContainer,
-                    borderRadius: BorderRadius.horizontal(
-                      left: Radius.circular(6),
-                    ),
-                  ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: selected
+                      ? AuthColors.primaryContainer.withValues(alpha: 0.7)
+                      : AuthColors.surfaceContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: selected
+                      ? AuthColors.onPrimaryContainer
+                      : AuthColors.onSurfaceVariant,
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AuthColors.primaryContainer
-                          : AuthColors.background,
-                      borderRadius: BorderRadius.circular(6),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15,
+                        height: 20 / 15,
+                        letterSpacing: -0.16,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                        color: AuthColors.onSurface,
+                      ),
                     ),
-                    child: Icon(
-                      icon,
-                      size: 22,
-                      color: selected
-                          ? AuthColors.onPrimaryContainer
-                          : AuthColors.onSurfaceVariant,
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        height: 14 / 11,
+                        fontWeight: FontWeight.w400,
+                        color: selected
+                            ? AuthColors.primary
+                            : AuthColors.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 16,
-                            height: 22 / 16,
-                            letterSpacing: -0.16,
-                            fontWeight: selected
-                                ? FontWeight.w700
-                                : FontWeight.w600,
-                            color: AuthColors.onSurface,
-                          ),
-                        ),
-                        Text(
-                          subtitle,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10,
-                            height: 14 / 10,
-                            letterSpacing: 0.6,
-                            fontWeight: selected
-                                ? FontWeight.w600
-                                : FontWeight.w700,
-                            color: selected
-                                ? AuthColors.primary
-                                : AuthColors.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1030,19 +999,7 @@ class _LevelButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: selected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: selected ? AuthColors.border : Colors.transparent,
-          ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 2,
-                    offset: const Offset(0, 1),
-                  ),
-                ]
-              : null,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
           label,
@@ -1051,7 +1008,7 @@ class _LevelButton extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             height: 16 / 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
             color: selected
                 ? AuthColors.onSurface
                 : AuthColors.onSurfaceVariant,
@@ -1074,54 +1031,31 @@ class _PrimaryButton extends StatelessWidget {
       onTap: isLoading ? null : onPressed,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        height: 56,
+        height: 54,
         decoration: BoxDecoration(
-          color: AuthColors.primaryContainer,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AuthColors.accentHover),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 2,
-              offset: const Offset(0, 1),
-            ),
-          ],
+          color: isLoading
+              ? AuthColors.primaryContainer.withValues(alpha: 0.7)
+              : AuthColors.primaryContainer,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Center(
           child: isLoading
               ? const SizedBox(
-                  width: 22,
-                  height: 22,
+                  width: 20,
+                  height: 20,
                   child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
+                    strokeWidth: 2,
                     color: AuthColors.onPrimaryContainer,
                   ),
                 )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          'CREATE ACCOUNT & START TRAINING',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            height: 22 / 16,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.4,
-                            color: AuthColors.onPrimaryContainer,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Icon(
-                      Icons.arrow_forward,
-                      size: 20,
-                      color: AuthColors.onPrimaryContainer,
-                    ),
-                  ],
+              : const Text(
+                  'Create account',
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: 22 / 16,
+                    fontWeight: FontWeight.w600,
+                    color: AuthColors.onPrimaryContainer,
+                  ),
                 ),
         ),
       ),
@@ -1146,18 +1080,10 @@ class _SocialButton extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        height: 48,
+        height: 50,
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AuthColors.border),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 2,
-              offset: const Offset(0, 1),
-            ),
-          ],
+          color: AuthColors.surfaceContainer,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -1176,10 +1102,9 @@ class _SocialButton extends StatelessWidget {
             Text(
               label,
               style: const TextStyle(
-                fontSize: 16,
-                height: 22 / 16,
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.16,
+                fontSize: 15,
+                height: 20 / 15,
+                fontWeight: FontWeight.w500,
                 color: AuthColors.onSurface,
               ),
             ),

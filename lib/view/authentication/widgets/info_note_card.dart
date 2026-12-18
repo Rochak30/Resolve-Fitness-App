@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:resolve/core/app_colors.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 
-/// Small bordered card with an icon, a short title and a message.
+/// Small soft card with an icon, a short title and a message.
 class InfoNoteCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -19,24 +19,24 @@ class InfoNoteCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.fieldFill,
-        borderRadius: BorderRadius.circular(15),
+        color: AuthColors.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 22, color: AppColors.primary),
+          Icon(icon, size: 20, color: AuthColors.primary),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title.toUpperCase(),
+                  title,
                   style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AuthColors.onSurface,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -44,8 +44,8 @@ class InfoNoteCard extends StatelessWidget {
                   message,
                   style: const TextStyle(
                     fontSize: 14,
-                    height: 1.4,
-                    color: AppColors.grey,
+                    height: 1.45,
+                    color: AuthColors.onSurfaceVariant,
                   ),
                 ),
               ],

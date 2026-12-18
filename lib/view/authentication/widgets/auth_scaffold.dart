@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:resolve/view/authentication/auth_colors.dart';
 import 'package:resolve/view/authentication/widgets/auth_header.dart';
 import 'package:resolve/view/authentication/widgets/ridge_banner.dart';
 
@@ -22,7 +23,7 @@ class AuthScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AuthColors.background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(

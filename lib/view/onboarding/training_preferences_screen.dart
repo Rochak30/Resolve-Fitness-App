@@ -21,17 +21,17 @@ class TrainingPreferencesScreen extends StatefulWidget {
 
 class _TrainingPreferencesScreenState
     extends State<TrainingPreferencesScreen> {
-  // ── Saved fields (US-1.6) ─────────────────────────────────────────────────
+
   final Set<TrainingType> _selectedTypes = {};
   FitnessLevel? _selectedLevel;
   FitnessGoal? _selectedGoal;
 
-  // ── Visual-only local fields (not saved to model) ─────────────────────────
+
   String? _workoutFrequency;
   String? _focusArea;
   String? _sessionDuration;
 
-  // ── PageView state ────────────────────────────────────────────────────────
+
   final PageController _pageController = PageController();
   int _currentPage = 0; // 0 = gym card slide, 1 = types + level + goal slide
 
@@ -40,7 +40,7 @@ class _TrainingPreferencesScreenState
           _selectedLevel != null &&
           _selectedGoal != null;
 
-  // ── Frequency options (visual only) ───────────────────────────────────────
+
   static const List<String> _frequencies = [
     '1-2 times/week',
     '3-5 times/week',
@@ -132,7 +132,7 @@ class _TrainingPreferencesScreenState
   }
 
   Future<void> _onSkip() async {
-    // Save sensible defaults so the user is never left with empty prefs.
+
     final vm = context.read<TrainingPreferencesViewModel>();
     final defaults = TrainingPreferences(
       trainingTypes: {TrainingType.weightTraining},
@@ -155,14 +155,14 @@ class _TrainingPreferencesScreenState
     );
   }
 
-  // ── Build ─────────────────────────────────────────────────────────────────
+
 
   @override
   Widget build(BuildContext context) {
     final isSaving =
         context.watch<TrainingPreferencesViewModel>().isSaving;
 
-    // isEditing mode: use the classic OnboardingScaffold (no layout change)
+
     if (widget.isEditing) {
       return OnboardingScaffold(
         title: 'Edit Training Preferences',
@@ -195,22 +195,22 @@ class _TrainingPreferencesScreenState
       );
     }
 
-    // ── New onboarding layout (2-page PageView) ────────────────────────────
+
     return Scaffold(
       backgroundColor: ProfileColors.background,
       body: Stack(
         children: [
-          // Faint decorative circles in the corners
+
           _DecorativeCircles(),
 
-          // Main content
+
           SafeArea(
             child: Column(
               children: [
-                // Top bar: Skip button
+
                 _TopBar(onSkip: _onSkip),
 
-                // Pages
+
                 Expanded(
                   child: PageView(
                     controller: _pageController,
@@ -223,7 +223,7 @@ class _TrainingPreferencesScreenState
                   ),
                 ),
 
-                // Bottom nav bar
+
                 _BottomNavBar(
                   currentPage: _currentPage,
                   totalPages: 2,
@@ -243,7 +243,7 @@ class _TrainingPreferencesScreenState
     );
   }
 
-  // ── Page 0: "Gym & Strength" card slide ───────────────────────────────────
+
 
   Widget _buildGymCardPage() {
     return LayoutBuilder(
@@ -255,9 +255,9 @@ class _TrainingPreferencesScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // ── Hero image ──────────────────────────────────────────────
+
               Padding(
-                // CHANGED: top 4 → 0 (less gap under the Skip bar)
+
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(24),
@@ -281,7 +281,7 @@ class _TrainingPreferencesScreenState
                 ),
               ),
 
-              // ── White prefs card ────────────────────────────────────────
+
               const SizedBox(height: 20),
               Transform.translate(
                 offset: const Offset(0, 0),
@@ -301,11 +301,11 @@ class _TrainingPreferencesScreenState
                             setState(() => _workoutFrequency = v),
                       ),
 
-                      // Intensity Level → connected to FitnessLevel
+
                       OnboardingDropdownField<FitnessLevel>(
                         icon: Icons.bar_chart_rounded,
                         label: 'Intensity Level',
-                        // CHANGED: 'Select level' so it doesn't look chosen
+
                         hint: _selectedLevel?.label ?? 'Select level',
                         items: FitnessLevel.values,
                         itemLabel: (l) => l.label,
@@ -314,7 +314,7 @@ class _TrainingPreferencesScreenState
                             setState(() => _selectedLevel = v),
                       ),
 
-                      // Focus Area (visual only)
+
                       OnboardingDropdownField<String>(
                         icon: Icons.track_changes_outlined,
                         label: 'Focus Area',
@@ -325,7 +325,7 @@ class _TrainingPreferencesScreenState
                         onChanged: (v) => setState(() => _focusArea = v),
                       ),
 
-                      // Session Duration (visual only)
+
                       OnboardingDropdownField<String>(
                         icon: Icons.timer_outlined,
                         label: 'Session Duration',
@@ -341,7 +341,7 @@ class _TrainingPreferencesScreenState
                 ),
               ),
 
-              // ── Title / subtitle / description ──────────────────────────
+
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                 child: Column(
@@ -391,7 +391,7 @@ class _TrainingPreferencesScreenState
     );
   }
 
-  // ── Page 1: Training types + level + goal ─────────────────────────────────
+
 
   Widget _buildTypesAndGoalPage(bool isSaving) {
     return SingleChildScrollView(
@@ -411,7 +411,7 @@ class _TrainingPreferencesScreenState
           ),
           const SizedBox(height: 20),
 
-          // Training Types
+
           const OnboardingSectionLabel(label: 'Training Types'),
           const OnboardingInfoNote(
             text: 'Select all types that apply — the app will show relevant '
@@ -421,18 +421,17 @@ class _TrainingPreferencesScreenState
           ..._buildTypeChips(),
           const SizedBox(height: 24),
 
-          // CHANGED: Fitness Level is now here too, so the Continue button
-          // can always be enabled from this page.
+
           const OnboardingSectionLabel(label: 'Fitness Level'),
           ..._buildLevelChips(),
           const SizedBox(height: 24),
 
-          // Main Goal
+
           const OnboardingSectionLabel(label: 'Main Goal'),
           ..._buildGoalChips(),
           const SizedBox(height: 24),
 
-          // Validation hint
+
           if (!_isValid)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -449,7 +448,7 @@ class _TrainingPreferencesScreenState
     );
   }
 
-  // ── Chip builders ─────────────────────────────────────────────────────────
+
 
   static const Map<TrainingType, IconData> _typeIcons = {
     TrainingType.weightTraining: Icons.fitness_center,
@@ -514,7 +513,7 @@ class _TrainingPreferencesScreenState
       .toList();
 }
 
-// ── Private helper widgets ────────────────────────────────────────────────────
+
 
 class _TopBar extends StatelessWidget {
   final VoidCallback onSkip;
@@ -523,7 +522,7 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      // CHANGED: top 12 → 4 (less gap above the image)
+
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -533,7 +532,7 @@ class _TopBar extends StatelessWidget {
             style: TextButton.styleFrom(
               foregroundColor: ProfileColors.dark,
               padding: EdgeInsets.zero,
-              // CHANGED: shorter button + shrinkWrap tap target
+
               minimumSize: const Size(44, 28),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
@@ -556,7 +555,7 @@ class _DecorativeCircles extends StatelessWidget {
     final circleColor = ProfileColors.accent.withAlpha(25);
     return Stack(
       children: [
-        // Top-left
+
         Positioned(
           top: -60,
           left: -60,
@@ -567,7 +566,7 @@ class _DecorativeCircles extends StatelessWidget {
             BoxDecoration(color: circleColor, shape: BoxShape.circle),
           ),
         ),
-        // Top-right
+
         Positioned(
           top: -40,
           right: -40,
@@ -578,7 +577,7 @@ class _DecorativeCircles extends StatelessWidget {
             BoxDecoration(color: circleColor, shape: BoxShape.circle),
           ),
         ),
-        // Bottom-left
+
         Positioned(
           bottom: -50,
           left: -50,
@@ -589,7 +588,7 @@ class _DecorativeCircles extends StatelessWidget {
             BoxDecoration(color: circleColor, shape: BoxShape.circle),
           ),
         ),
-        // Bottom-right
+
         Positioned(
           bottom: -70,
           right: -30,
@@ -637,14 +636,14 @@ class _BottomNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: isLastPage
-        // Last page: full-width "Continue to Gym Selection" button
+
             ? OnboardingContinueButton(
           label: nextLabel,
           enabled: isValid,
           isLoading: isSaving,
           onPressed: onNext,
         )
-        // CHANGED: simple dots + Next bar (replaces OnboardingPageDots)
+
             : _NextBar(
           total: totalPages,
           current: currentPage,
@@ -655,8 +654,7 @@ class _BottomNavBar extends StatelessWidget {
   }
 }
 
-/// Dots in the middle, "Next" + round arrow button on the right.
-/// The whole "Next + arrow" area is one tap target.
+
 class _NextBar extends StatelessWidget {
   final int total;
   final int current;
@@ -675,7 +673,7 @@ class _NextBar extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // dots in the middle
+
           Row(
             mainAxisSize: MainAxisSize.min,
             children: List.generate(total, (i) {
@@ -691,7 +689,7 @@ class _NextBar extends StatelessWidget {
               );
             }),
           ),
-          // Next + round arrow on the right
+
           Align(
             alignment: Alignment.centerRight,
             child: GestureDetector(

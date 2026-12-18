@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// Resolve Firestore security rules.
+// Deploy with: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // ---- Shared HIIT & Functional catalog (seeded by the app) ----
+    // Anyone signed in can read the catalog; only signed-in users may
+    // write (the client seeds it once on first read). Tighten writes to
+    // an admin custom claim when a real admin backend exists.
+    match /hiit_workouts/{workoutId} {
+      allow read: if signedIn();
+      allow create, update, delete: if signedIn();
+    }
+
+    // ---- Shared home-workout catalog (same seeding pattern) ----
+    match /home_workouts/{workoutId} {
+      allow read: if signedIn();
+      allow create, update, delete: if signedIn();
+    }
+
+    // ---- Completion logs (written best-effort alongside local storage) ----
+    match /hiit_workout_logs/{logId} {
+      allow read: if signedIn()
+        && (request.auth.uid == resource.data.userId
+            || !('userId' in resource.data));
+      allow create: if signedIn()
+        && (!('userId' in request.resource.data)
+            || request.resource.data.userId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    match /home_workout_logs/{logId} {
+      allow read: if signedIn()
+        && (request.auth.uid == resource.data.userId
+            || !('userId' in resource.data));
+      allow create: if signedIn()
+        && (!('userId' in request.resource.data)
+            || request.resource.data.userId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    // ---- Per-user data: profile, templates, custom HIIT workouts ----
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /hiit_workouts/{workoutId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /workoutTemplates/{templateId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
