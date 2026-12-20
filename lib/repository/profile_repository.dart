@@ -1,36 +1,39 @@
-import 'dart:convert';
-
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../model/user_profile.dart';
 
 class ProfileRepository {
-  static const String _profileKey = 'fitness_app_nepal_user_profile';
+  ProfileRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
+      : _firestore = firestore ?? FirebaseFirestore.instance,
+        _auth = auth ?? FirebaseAuth.instance;
 
-  /// Returns null if nothing has been saved yet.
-  /// Throws on read or decode errors so the ViewModel can show them.
-  Future<UserProfile?> loadProfile() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_profileKey);
+  final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
+  static const String _field = 'profile';
 
-    if (jsonString == null || jsonString.trim().isEmpty) return null;
-
-    return UserProfile.fromMap(json.decode(jsonString) as Map<String, dynamic>);
+  DocumentReference<Map<String, dynamic>> _userDoc() {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) {
+      throw Exception('You must be signed in to use your profile.');
+    }
+    return _firestore.collection('users').doc(uid);
   }
 
-  /// Throws if saving fails so the ViewModel can roll back.
-  Future<void> saveProfile(UserProfile profile) async {
-    final prefs = await SharedPreferences.getInstance();
-    final success =
-        await prefs.setString(_profileKey, json.encode(profile.toMap()));
 
-    if (!success) {
-      throw Exception('Failed to save profile to local storage.');
-    }
+  Future<UserProfile?> loadProfile() async {
+    final snap = await _userDoc().get();
+    final data = snap.data()?[_field];
+    if (data is! Map) return null;
+    return UserProfile.fromMap(Map<String, dynamic>.from(data));
+  }
+
+
+  Future<void> saveProfile(UserProfile profile) async {
+    await _userDoc().set({_field: profile.toMap()}, SetOptions(merge: true));
   }
 
   Future<void> clearProfile() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_profileKey);
+    await _userDoc().set({_field: FieldValue.delete()}, SetOptions(merge: true));
   }
 }

@@ -1,39 +1,39 @@
-// Handles local persistence for TrainingPreferences (US-1.6 & US-1.7).
-// Mirrors the pattern used in ProfileRepository.
-
-import 'dart:convert';
-
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../model/training_preferences.dart';
 
 class TrainingPreferencesRepository {
-  static const String _key = 'resolve_training_preferences';
+  TrainingPreferencesRepository({FirebaseFirestore? firestore, FirebaseAuth? auth})
+      : _firestore = firestore ?? FirebaseFirestore.instance,
+        _auth = auth ?? FirebaseAuth.instance;
 
-  /// Returns null if nothing has been saved yet.
-  Future<TrainingPreferences?> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_key);
-    if (raw == null || raw.trim().isEmpty) return null;
-    return TrainingPreferences.fromMap(
-      json.decode(raw) as Map<String, dynamic>,
-    );
+  final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
+  static const String _field = 'trainingPreferences';
+
+  DocumentReference<Map<String, dynamic>> _userDoc() {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) {
+      throw Exception('You must be signed in to use your training preferences.');
+    }
+    return _firestore.collection('users').doc(uid);
   }
 
-  /// Throws if saving fails.
+
+  Future<TrainingPreferences?> load() async {
+    final snap = await _userDoc().get();
+    final data = snap.data()?[_field];
+    if (data is! Map) return null;
+    return TrainingPreferences.fromMap(Map<String, dynamic>.from(data));
+  }
+
+
   Future<void> save(TrainingPreferences preferences) async {
-    final prefs = await SharedPreferences.getInstance();
-    final success = await prefs.setString(
-      _key,
-      json.encode(preferences.toMap()),
-    );
-    if (!success) {
-      throw Exception('Failed to save training preferences to local storage.');
-    }
+    await _userDoc().set({_field: preferences.toMap()}, SetOptions(merge: true));
   }
 
   Future<void> clear() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_key);
+    await _userDoc().set({_field: FieldValue.delete()}, SetOptions(merge: true));
   }
 }
