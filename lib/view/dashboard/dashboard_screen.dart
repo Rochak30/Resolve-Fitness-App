@@ -163,6 +163,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           const SizedBox(height: 40),
 
+
+
+          // ---------- Skill progressions ----------
+          SectionHeader(
+            title: 'Skill progressions',
+            actionText: 'Open',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.skillProgressions),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Work toward harder skills safely, one step at a time.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
+          const SizedBox(height: 40),
+
+
+
           // ---------- Today's meals ----------
           SectionHeader(
             title: "Today's Meals",

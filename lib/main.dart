@@ -23,6 +23,7 @@ import 'package:resolve/viewmodel/exercise_viewmodel.dart';
 import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
+import 'package:resolve/viewmodel/skill_progression_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_builder_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_template_viewmodel.dart';
@@ -92,6 +93,7 @@ class MyApp extends StatelessWidget {
           create: (_) =>
               HiitWorkoutViewModel(repository: HiitWorkoutRepositoryImpl()),
         ),
+        ChangeNotifierProvider(create: (_) => SkillProgressionViewModel()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
