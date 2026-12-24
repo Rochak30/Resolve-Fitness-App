@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../../core/app_routes.dart';
 import '../../core/app_text_styles.dart';
 import '../../viewmodel/auth_viewmodel.dart';
+import '../one_rep_max/one_rep_max_screen.dart';
 import '../onboarding/training_preferences_screen.dart';
 import '../profile/profile_colors.dart';
 
@@ -55,6 +56,15 @@ class SettingsScreen extends StatelessWidget {
             title: 'My Workout Templates',
             subtitle: 'Build your own workouts and repeat them',
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.workoutTemplates),
+          ),
+          const SizedBox(height: 12),
+          _SettingsTile(
+            icon: Icons.calculate_outlined,
+            title: 'One-Rep Max',
+            subtitle: 'Estimate your max and working weights',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const OneRepMaxScreen()),
+            ),
           ),
           const SizedBox(height: 12),
           _SettingsTile(
