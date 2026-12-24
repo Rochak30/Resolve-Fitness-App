@@ -9,11 +9,13 @@ import 'package:resolve/view/dashboard/widgets/dashboard_bottom_nav.dart';
 import 'package:resolve/view/dashboard/widgets/dashboard_header.dart';
 import 'package:resolve/view/dashboard/widgets/gym_attendance_row.dart';
 import 'package:resolve/view/dashboard/widgets/quick_stats_row.dart';
+import 'package:resolve/view/dashboard/widgets/rep_tracker_entry_row.dart';
 import 'package:resolve/view/dashboard/widgets/section_header.dart';
 import 'package:resolve/view/dashboard/widgets/todays_meals_card.dart';
 import 'package:resolve/view/dashboard/widgets/weekly_calories_chart.dart';
 import 'package:resolve/view/dashboard/widgets/workout_plan_card.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
+import 'package:resolve/viewmodel/rep_tracker_viewmodel.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -30,6 +32,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     // Waits for the first frame, so the screen is ready to be updated.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<DashboardViewModel>().load();
+      try {
+        context.read<RepTrackerViewModel>().load();
+      } on ProviderNotFoundException {
+        return;
+      }
     });
   }
 
@@ -160,6 +167,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const Text(
             'Intervals, functional training, calisthenics and CrossFit-style WODs.',
             style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
+          const SizedBox(height: 24),
+          SectionHeader(
+            title: 'Pull-up & push-up trackers',
+            actionText: 'Open',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.repTrackers),
+          ),
+          const SizedBox(height: 12),
+          RepTrackerEntryRow(
+            onOpen: () => Navigator.pushNamed(context, AppRoutes.repTrackers),
           ),
           const SizedBox(height: 40),
 

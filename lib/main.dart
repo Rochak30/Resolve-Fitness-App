@@ -14,7 +14,6 @@ import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/repository/workout_template_repository_impl.dart';
 import 'package:resolve/view/authentication/login_screen.dart';
 import 'package:resolve/view/dashboard/dashboard_screen.dart';
-import 'package:resolve/view/workout_history/workout_history_screen.dart';
 import 'package:resolve/viewmodel/auth_viewmodel.dart';
 import 'package:resolve/viewmodel/daily_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
@@ -28,7 +27,9 @@ import 'package:resolve/viewmodel/workout_builder_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_template_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_history_viewmodel.dart';
 import 'package:resolve/repository/hiit_workout_repository_impl.dart';
+import 'package:resolve/repository/rep_tracker_repository_impl.dart';
 import 'package:resolve/viewmodel/hiit_workout_viewmodel.dart';
+import 'package:resolve/viewmodel/rep_tracker_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 import 'package:resolve/repository/started_program_repository_impl.dart';
 import 'package:resolve/viewmodel/program_details_viewmodel.dart';
@@ -91,6 +92,10 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) =>
               HiitWorkoutViewModel(repository: HiitWorkoutRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              RepTrackerViewModel(repository: RepTrackerRepositoryImpl()),
         ),
       ],
       child: MaterialApp(

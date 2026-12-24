@@ -374,6 +374,11 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
                     onTap: () =>
                         Navigator.of(context).pushNamed(AppRoutes.hiitWorkouts),
                   ),
+                  const SizedBox(height: 10),
+                  _RepTrackersEntryCard(
+                    onTap: () =>
+                        Navigator.of(context).pushNamed(AppRoutes.repTrackers),
+                  ),
                   const SizedBox(height: 14),
                   SelectionSummaryCard(
                     dateLabel: preset.dateLabel,
@@ -499,6 +504,81 @@ class _HiitEntryCard extends StatelessWidget {
                 ),
               ),
               const Icon(Icons.chevron_right_rounded, color: Color(0xFFE85D26)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RepTrackersEntryCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _RepTrackersEntryCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: ProfileColors.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDCF2EE),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(
+                  Icons.sports_gymnastics,
+                  color: Color(0xFF1F7A70),
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'PULL-UP & PUSH-UP TRACKERS',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: ProfileColors.dark,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Count reps, rest between sets and beat your daily goal',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: ProfileColors.mid,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: Color(0xFF1F7A70),
+              ),
             ],
           ),
         ),
