@@ -10,6 +10,8 @@ import 'package:resolve/repository/exercise_guide_repository_impl.dart';
 import 'package:resolve/repository/home_workout_repository_impl.dart';
 import 'package:resolve/repository/program_repository_impl.dart';
 import 'package:resolve/repository/exercise_repository.dart';
+import 'package:resolve/repository/one_rep_max_repository.dart';
+import 'package:resolve/repository/one_rep_max_repository_impl.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/repository/workout_template_repository_impl.dart';
 import 'package:resolve/view/authentication/login_screen.dart';
@@ -20,6 +22,7 @@ import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 import 'package:resolve/viewmodel/exercise_guide_viewmodel.dart';
 import 'package:resolve/viewmodel/exercise_viewmodel.dart';
 import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
+import 'package:resolve/viewmodel/one_rep_max_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
@@ -89,6 +92,14 @@ class MyApp extends StatelessWidget {
           ),
         ),
         ChangeNotifierProvider(create: (_) => WorkoutHistoryViewModel()),
+        Provider<OneRepMaxRepository>(
+          create: (_) => OneRepMaxRepositoryImpl(),
+        ),
+        ChangeNotifierProvider<OneRepMaxViewModel>(
+          create: (context) => OneRepMaxViewModel(
+            repository: context.read<OneRepMaxRepository>(),
+          ),
+        ),
         ChangeNotifierProvider(
           create: (_) =>
               HiitWorkoutViewModel(repository: HiitWorkoutRepositoryImpl()),

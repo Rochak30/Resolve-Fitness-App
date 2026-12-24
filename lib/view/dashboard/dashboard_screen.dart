@@ -13,6 +13,7 @@ import 'package:resolve/view/dashboard/widgets/section_header.dart';
 import 'package:resolve/view/dashboard/widgets/todays_meals_card.dart';
 import 'package:resolve/view/dashboard/widgets/weekly_calories_chart.dart';
 import 'package:resolve/view/dashboard/widgets/workout_plan_card.dart';
+import 'package:resolve/view/one_rep_max/one_rep_max_screen.dart';
 import 'package:resolve/viewmodel/dashboard_viewmodel.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -145,6 +146,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 8),
           const Text(
             'Build your own workout and repeat it any time.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
+          const SizedBox(height: 24),
+
+          // ---------- One-rep max ----------
+          SectionHeader(
+            title: 'One-rep max estimator',
+            actionText: 'Open',
+            onActionTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const OneRepMaxScreen()),
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Find your max and the weights to train with.',
             style: TextStyle(fontSize: 13, color: AppColors.grey),
           ),
           const SizedBox(height: 24),

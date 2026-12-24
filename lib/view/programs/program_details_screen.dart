@@ -8,6 +8,7 @@ import 'package:resolve/model/workout_session.dart';
 import 'package:resolve/view/programs/widgets/program_day_card.dart';
 import 'package:resolve/view/programs/widgets/program_facts.dart';
 import 'package:resolve/view/programs/widgets/program_header.dart';
+import 'package:resolve/view/programs/widgets/program_phases.dart';
 import 'package:resolve/view/workout/workout_session_screen.dart';
 import 'package:resolve/viewmodel/program_details_viewmodel.dart';
 
@@ -88,6 +89,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         ProgramHeader(program: widget.program),
         const SizedBox(height: 16),
         ProgramFacts(program: widget.program),
+        ProgramPhases(program: widget.program),
         const SizedBox(height: 24),
 
         // ---------- Weekly plan ----------

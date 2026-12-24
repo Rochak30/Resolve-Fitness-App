@@ -66,7 +66,7 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // ---- Per-user data: profile, templates, custom HIIT workouts ----
+    // ---- Per-user data: profile, templates, one-rep maxes, calisthenics programs, custom HIIT workouts ----
     match /users/{userId} {
       allow read, write: if isOwner(userId);
 
@@ -79,6 +79,10 @@ service cloud.firestore {
       }
 
       match /workoutTemplates/{templateId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /oneRepMaxes/{liftId} {
         allow read, write: if isOwner(userId);
       }
     }

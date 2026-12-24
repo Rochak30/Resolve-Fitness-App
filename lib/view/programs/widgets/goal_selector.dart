@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/model/workout_program.dart';
 
-// Four boxes, one for each goal. The picked one is filled green.
+// Six boxes, one for each goal. The picked one is filled green.
 class GoalSelector extends StatelessWidget {
   final ProgramGoal selected;
   final ValueChanged<ProgramGoal> onSelected;
@@ -25,6 +25,10 @@ class GoalSelector extends StatelessWidget {
         return Icons.bolt;
       case ProgramGoal.endurance:
         return Icons.directions_run;
+      case ProgramGoal.powerlifting:
+        return Icons.emoji_events_outlined;
+      case ProgramGoal.bodybuilding:
+        return Icons.accessibility_new;
     }
   }
 
@@ -50,12 +54,18 @@ class GoalSelector extends StatelessWidget {
               Icon(_icon(goal), size: 20, color: color),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  goal.label,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                // Shrinks a long name on a narrow phone, so it is never
+                // broken in the middle of the word.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    goal.label,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
@@ -66,26 +76,31 @@ class GoalSelector extends StatelessWidget {
     );
   }
 
+  // ---------- One row ----------
+  // Both boxes are as tall as each other, even when one name is shrunk.
+  Widget _goalRow(ProgramGoal left, ProgramGoal right) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _goalBox(left),
+          const SizedBox(width: 12),
+          _goalBox(right),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Two rows of two boxes.
+    // Three rows of two boxes.
     return Column(
       children: [
-        Row(
-          children: [
-            _goalBox(ProgramGoal.fatLoss),
-            const SizedBox(width: 12),
-            _goalBox(ProgramGoal.muscleGain),
-          ],
-        ),
+        _goalRow(ProgramGoal.fatLoss, ProgramGoal.muscleGain),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            _goalBox(ProgramGoal.strength),
-            const SizedBox(width: 12),
-            _goalBox(ProgramGoal.endurance),
-          ],
-        ),
+        _goalRow(ProgramGoal.strength, ProgramGoal.endurance),
+        const SizedBox(height: 12),
+        _goalRow(ProgramGoal.powerlifting, ProgramGoal.bodybuilding),
       ],
     );
   }

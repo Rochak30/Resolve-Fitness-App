@@ -4,7 +4,8 @@ import 'package:resolve/model/workout_program.dart';
 import 'package:resolve/model/workout_session.dart';
 import 'package:resolve/repository/sample_workouts.dart';
 
-// Two sample programs for each goal.
+// Two sample programs for each goal. The strength, powerlifting and
+// bodybuilding ones also say how heavy to lift as the weeks go by.
 final List<WorkoutProgram> samplePrograms = [
   // ---------- Fat loss ----------
   WorkoutProgram(
@@ -81,6 +82,11 @@ final List<WorkoutProgram> samplePrograms = [
         'Five sets of five on the big lifts. Add a little weight each week.',
     imagePath: 'assets/images/exercise_ex024_1.jpg',
     week: _week(mon: basicsA, wed: basicsB, fri: basicsA),
+    phases: const [
+      ProgramPhase(firstWeek: 1, lastWeek: 4, title: 'Learn', percent: 70),
+      ProgramPhase(firstWeek: 5, lastWeek: 7, title: 'Load', percent: 75),
+      ProgramPhase(firstWeek: 8, lastWeek: 8, title: 'Deload', percent: 60),
+    ],
   ),
   WorkoutProgram(
     id: 'prog_strength_02',
@@ -97,6 +103,11 @@ final List<WorkoutProgram> samplePrograms = [
       thu: heavyPull,
       sat: heavySquat,
     ),
+    phases: const [
+      ProgramPhase(firstWeek: 1, lastWeek: 4, title: 'Build', percent: 75),
+      ProgramPhase(firstWeek: 5, lastWeek: 9, title: 'Heavy', percent: 80),
+      ProgramPhase(firstWeek: 10, lastWeek: 10, title: 'Deload', percent: 60),
+    ],
   ),
   // ---------- Endurance ----------
   WorkoutProgram(
@@ -127,6 +138,93 @@ final List<WorkoutProgram> samplePrograms = [
       fri: coreEndurance,
       sat: longCircuit,
     ),
+  ),
+  // ---------- Powerlifting ----------
+  WorkoutProgram(
+    id: 'prog_power_01',
+    name: 'Big Three Builder',
+    goal: ProgramGoal.powerlifting,
+    level: 'Intermediate',
+    weeks: 12,
+    minutes: 75,
+    description:
+        'Squat, bench press and deadlift days, plus a second lighter bench day.',
+    imagePath: 'assets/images/exercise_ex024_1.jpg',
+    week: _week(
+      mon: squatDay,
+      tue: benchDay,
+      thu: deadliftDay,
+      sat: volumeBenchDay,
+    ),
+    phases: const [
+      ProgramPhase(firstWeek: 1, lastWeek: 4, title: 'Build', percent: 70),
+      ProgramPhase(firstWeek: 5, lastWeek: 8, title: 'Load', percent: 75),
+      ProgramPhase(firstWeek: 9, lastWeek: 11, title: 'Heavy', percent: 80),
+      ProgramPhase(firstWeek: 12, lastWeek: 12, title: 'Deload', percent: 60),
+    ],
+  ),
+  WorkoutProgram(
+    id: 'prog_power_02',
+    name: 'Meet Peaking',
+    goal: ProgramGoal.powerlifting,
+    level: 'Advanced',
+    weeks: 8,
+    minutes: 75,
+    description:
+        'Heavy sets of three on the competition lifts, to be at your best on meet day.',
+    imagePath: 'assets/images/exercise_ex001_1.jpg',
+    week: _week(
+      mon: competitionSquat,
+      wed: competitionBench,
+      fri: competitionDeadlift,
+    ),
+    phases: const [
+      ProgramPhase(firstWeek: 1, lastWeek: 3, title: 'Volume', percent: 75),
+      ProgramPhase(firstWeek: 4, lastWeek: 5, title: 'Intensity', percent: 80),
+      ProgramPhase(firstWeek: 6, lastWeek: 7, title: 'Peak', percent: 85),
+      ProgramPhase(firstWeek: 8, lastWeek: 8, title: 'Taper', percent: 60),
+    ],
+  ),
+  // ---------- Bodybuilding ----------
+  WorkoutProgram(
+    id: 'prog_body_01',
+    name: 'Upper Lower Split',
+    goal: ProgramGoal.bodybuilding,
+    level: 'Intermediate',
+    weeks: 10,
+    minutes: 60,
+    description:
+        'Upper and lower body days, so every muscle is trained twice a week.',
+    imagePath: 'assets/images/exercise_ex007_1.jpg',
+    week: _week(mon: upperBody, tue: lowerBody, thu: upperBody, fri: lowerBody),
+    phases: const [
+      ProgramPhase(firstWeek: 1, lastWeek: 4, title: 'Build', percent: 65),
+      ProgramPhase(firstWeek: 5, lastWeek: 9, title: 'Load', percent: 70),
+      ProgramPhase(firstWeek: 10, lastWeek: 10, title: 'Deload', percent: 55),
+    ],
+  ),
+  WorkoutProgram(
+    id: 'prog_body_02',
+    name: 'Five Day Split',
+    goal: ProgramGoal.bodybuilding,
+    level: 'Advanced',
+    weeks: 12,
+    minutes: 70,
+    description: 'One muscle group a day with plenty of sets for each.',
+    imagePath: 'assets/images/exercise_ex019_1.jpg',
+    week: _week(
+      mon: chestDay,
+      tue: backDay,
+      wed: legDay,
+      thu: shoulderDay,
+      fri: armDay,
+    ),
+    phases: const [
+      ProgramPhase(firstWeek: 1, lastWeek: 4, title: 'Build', percent: 60),
+      ProgramPhase(firstWeek: 5, lastWeek: 8, title: 'Load', percent: 65),
+      ProgramPhase(firstWeek: 9, lastWeek: 11, title: 'Push', percent: 70),
+      ProgramPhase(firstWeek: 12, lastWeek: 12, title: 'Deload', percent: 55),
+    ],
   ),
 ];
 
