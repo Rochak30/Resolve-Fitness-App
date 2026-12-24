@@ -68,6 +68,13 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _SettingsTile(
+            icon: Icons.stairs_outlined,
+            title: 'Skill Progressions',
+            subtitle: 'Follow calisthenics and running skills step by step',
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.skillProgressions),
+          ),
+          const SizedBox(height: 12),
+          _SettingsTile(
             icon: Icons.history,
             title: 'Workout History',
             subtitle: 'Review your past sessions and repeat them',

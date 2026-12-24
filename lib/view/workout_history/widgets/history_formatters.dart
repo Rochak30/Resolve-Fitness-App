@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/model/training_preferences.dart';
 
-/// Formatting and visual mapping helpers for Workout History screens/widgets.
 class HistoryFormatters {
   HistoryFormatters._();
 
