@@ -7,7 +7,9 @@ enum ProgramGoal {
   fatLoss,
   muscleGain,
   strength,
-  endurance;
+  endurance,
+  powerlifting,
+  bodybuilding;
 
   String get label {
     switch (this) {
@@ -19,6 +21,10 @@ enum ProgramGoal {
         return 'Strength';
       case ProgramGoal.endurance:
         return 'Endurance';
+      case ProgramGoal.powerlifting:
+        return 'Powerlifting';
+      case ProgramGoal.bodybuilding:
+        return 'Bodybuilding';
     }
   }
 }
@@ -33,6 +39,27 @@ class ProgramDay {
   bool get isRestDay => workout == null;
 }
 
+// A few weeks of a program that use the same weights. The weight is given
+// as a share of the user's one-rep max.
+class ProgramPhase {
+  final int firstWeek;
+  final int lastWeek;
+  final String title; // "Build", "Deload" and so on.
+  final int percent;
+
+  const ProgramPhase({
+    required this.firstWeek,
+    required this.lastWeek,
+    required this.title,
+    required this.percent,
+  });
+
+  String get weeksLabel {
+    if (firstWeek == lastWeek) return 'Week $firstWeek';
+    return 'Weeks $firstWeek to $lastWeek';
+  }
+}
+
 // A ready-made plan, such as "Strong Basics".
 // Every week of the program follows the same seven days.
 class WorkoutProgram {
@@ -45,6 +72,7 @@ class WorkoutProgram {
   final String description;
   final String imagePath; // The photo shown for the program.
   final List<ProgramDay> week;
+  final List<ProgramPhase> phases; // Empty when the weights never change.
 
   const WorkoutProgram({
     required this.id,
@@ -56,6 +84,7 @@ class WorkoutProgram {
     required this.description,
     required this.imagePath,
     required this.week,
+    this.phases = const [],
   });
 
   int get daysPerWeek => week.where((day) => !day.isRestDay).length;
