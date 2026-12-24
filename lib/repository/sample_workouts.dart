@@ -152,6 +152,130 @@ final WorkoutSession coreEndurance = WorkoutSession(
   ],
 );
 
+// ---------- Powerlifting workouts ----------
+// Squat, bench press and deadlift are the three lifts done in competition.
+final WorkoutSession squatDay = WorkoutSession(
+  title: 'Squat Day',
+  exercises: [
+    _squat(sets: 5, reps: 5, kg: 70, rest: 180),
+    _legPress(sets: 3, reps: 8, kg: 100, rest: 120),
+    _russianTwist(sets: 3, reps: 16, kg: 10),
+  ],
+);
+
+final WorkoutSession benchDay = WorkoutSession(
+  title: 'Bench Day',
+  exercises: [
+    _benchPress(sets: 5, reps: 5, kg: 60, rest: 180),
+    _overheadPress(sets: 3, reps: 6, kg: 35, rest: 120),
+    _pushdown(sets: 3, reps: 10, kg: 25),
+  ],
+);
+
+final WorkoutSession deadliftDay = WorkoutSession(
+  title: 'Deadlift Day',
+  exercises: [
+    _deadlift(sets: 5, reps: 3, kg: 90, rest: 180),
+    _row(sets: 4, reps: 6, kg: 55, rest: 120),
+    _latPulldown(sets: 3, reps: 8, kg: 45, rest: 90),
+  ],
+);
+
+final WorkoutSession volumeBenchDay = WorkoutSession(
+  title: 'Volume Bench Day',
+  exercises: [
+    _benchPress(sets: 4, reps: 8, kg: 50, rest: 120),
+    _row(sets: 4, reps: 8, kg: 45, rest: 90),
+    _bicepCurl(sets: 3, reps: 10, kg: 20),
+  ],
+);
+
+final WorkoutSession competitionSquat = WorkoutSession(
+  title: 'Competition Squat',
+  exercises: [
+    _squat(sets: 5, reps: 3, kg: 90, rest: 210),
+    _legPress(sets: 2, reps: 6, kg: 120, rest: 120),
+  ],
+);
+
+final WorkoutSession competitionBench = WorkoutSession(
+  title: 'Competition Bench',
+  exercises: [
+    _benchPress(sets: 5, reps: 3, kg: 70, rest: 210),
+    _overheadPress(sets: 3, reps: 5, kg: 40, rest: 150),
+  ],
+);
+
+final WorkoutSession competitionDeadlift = WorkoutSession(
+  title: 'Competition Deadlift',
+  exercises: [
+    _deadlift(sets: 5, reps: 3, kg: 110, rest: 210),
+    _row(sets: 3, reps: 5, kg: 60, rest: 120),
+  ],
+);
+
+// ---------- Bodybuilding workouts ----------
+final WorkoutSession upperBody = WorkoutSession(
+  title: 'Upper Body',
+  exercises: [
+    _benchPress(sets: 4, reps: 8, kg: 50, rest: 90),
+    _row(sets: 4, reps: 8, kg: 45, rest: 90),
+    _overheadPress(sets: 3, reps: 10, kg: 25),
+    _latPulldown(sets: 3, reps: 10, kg: 40),
+    _bicepCurl(sets: 3, reps: 12, kg: 15),
+    _pushdown(sets: 3, reps: 12, kg: 20),
+  ],
+);
+
+final WorkoutSession lowerBody = WorkoutSession(
+  title: 'Lower Body',
+  exercises: [
+    _squat(sets: 4, reps: 8, kg: 60, rest: 120),
+    _deadlift(sets: 3, reps: 8, kg: 70, rest: 120),
+    _legPress(sets: 4, reps: 12, kg: 90, rest: 90),
+    _russianTwist(sets: 3, reps: 20, kg: 5),
+  ],
+);
+
+final WorkoutSession chestDay = WorkoutSession(
+  title: 'Chest Day',
+  exercises: [
+    _benchPress(sets: 4, reps: 10, kg: 45, rest: 90),
+    _pushUps(sets: 4, reps: 15),
+    _benchDips(sets: 3, reps: 12),
+    _pushdown(sets: 3, reps: 12, kg: 20),
+  ],
+);
+
+final WorkoutSession backDay = WorkoutSession(
+  title: 'Back Day',
+  exercises: [
+    _deadlift(sets: 4, reps: 6, kg: 80, rest: 150),
+    _row(sets: 4, reps: 10, kg: 40, rest: 90),
+    _latPulldown(sets: 4, reps: 12, kg: 35),
+  ],
+);
+
+final WorkoutSession shoulderDay = WorkoutSession(
+  title: 'Shoulder Day',
+  exercises: [
+    _overheadPress(sets: 4, reps: 10, kg: 25, rest: 90),
+    _lateralRaise(sets: 4, reps: 12, kg: 7.5),
+    _facePull(sets: 3, reps: 15, kg: 15),
+  ],
+);
+
+final WorkoutSession armDay = WorkoutSession(
+  title: 'Arm Day',
+  exercises: [
+    _bicepCurl(sets: 4, reps: 10, kg: 20),
+    _hammerCurl(sets: 3, reps: 12, kg: 10),
+    _preacherCurl(sets: 3, reps: 12, kg: 20),
+    _pushdown(sets: 4, reps: 12, kg: 20),
+    _tricepExtension(sets: 3, reps: 12, kg: 10),
+  ],
+);
+
 // ---------- Exercises ----------
 // Each one keeps the details that never change. A workout only has to
 // say the sets, reps and weight.
@@ -433,6 +557,173 @@ WorkoutExercise _climbers({
     cue: 'Keep your hips low and drive your knees to your chest.',
     tempo: '1-0-1-0',
     imagePath: 'assets/images/exercise_ex035_1.jpg',
+    sets: sets,
+    targetKg: 0,
+    targetReps: reps,
+    benchmarkKg: 0,
+    benchmarkReps: reps - 2,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _deadlift({
+  required int sets,
+  required int reps,
+  required double kg,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_038',
+    name: 'Barbell Deadlift',
+    category: 'Compound',
+    muscle: 'Back',
+    equipment: 'Barbell',
+    cue: 'Keep the bar close to your legs and your back flat.',
+    tempo: '2-0-1-0',
+    imagePath: '',
+    sets: sets,
+    targetKg: kg,
+    targetReps: reps,
+    benchmarkKg: kg - 2.5,
+    benchmarkReps: reps,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _lateralRaise({
+  required int sets,
+  required int reps,
+  required double kg,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_014',
+    name: 'Dumbbell Lateral Raise',
+    category: 'Isolation',
+    muscle: 'Shoulders',
+    equipment: 'Dumbbells',
+    cue: 'Lift out to the sides until your arms are level with your shoulders.',
+    tempo: '2-0-1-1',
+    imagePath: '',
+    sets: sets,
+    targetKg: kg,
+    targetReps: reps,
+    benchmarkKg: kg - 2.5,
+    benchmarkReps: reps,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _facePull({
+  required int sets,
+  required int reps,
+  required double kg,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_015',
+    name: 'Cable Face Pull',
+    category: 'Isolation',
+    muscle: 'Shoulders',
+    equipment: 'Cable machine',
+    cue: 'Pull the rope to your face with your elbows high.',
+    tempo: '2-0-1-1',
+    imagePath: '',
+    sets: sets,
+    targetKg: kg,
+    targetReps: reps,
+    benchmarkKg: kg - 2.5,
+    benchmarkReps: reps,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _hammerCurl({
+  required int sets,
+  required int reps,
+  required double kg,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_020',
+    name: 'Dumbbell Hammer Curl',
+    category: 'Isolation',
+    muscle: 'Biceps',
+    equipment: 'Dumbbells',
+    cue: 'Keep your palms facing each other and your elbows still.',
+    tempo: '2-0-1-1',
+    imagePath: 'assets/images/exercise_ex020_1.jpg',
+    sets: sets,
+    targetKg: kg,
+    targetReps: reps,
+    benchmarkKg: kg - 2.5,
+    benchmarkReps: reps,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _preacherCurl({
+  required int sets,
+  required int reps,
+  required double kg,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_022',
+    name: 'Preacher Curl Machine',
+    category: 'Isolation',
+    muscle: 'Biceps',
+    equipment: 'Machine',
+    cue: 'Keep the backs of your arms flat on the pad.',
+    tempo: '3-0-1-1',
+    imagePath: 'assets/images/exercise_ex022_1.jpg',
+    sets: sets,
+    targetKg: kg,
+    targetReps: reps,
+    benchmarkKg: kg - 2.5,
+    benchmarkReps: reps,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _tricepExtension({
+  required int sets,
+  required int reps,
+  required double kg,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_037',
+    name: 'Overhead Tricep Extension',
+    category: 'Isolation',
+    muscle: 'Triceps',
+    equipment: 'Dumbbell',
+    cue: 'Elbows point to the ceiling and stay close to your head.',
+    tempo: '3-0-1-0',
+    imagePath: 'assets/images/exercise_ex037_1.jpg',
+    sets: sets,
+    targetKg: kg,
+    targetReps: reps,
+    benchmarkKg: kg - 2.5,
+    benchmarkReps: reps,
+    restSeconds: rest,
+  );
+}
+
+WorkoutExercise _benchDips({
+  required int sets,
+  required int reps,
+  int rest = 60,
+}) {
+  return WorkoutExercise(
+    id: 'ex_023',
+    name: 'Tricep Bench Dips',
+    category: 'Finisher',
+    muscle: 'Triceps',
+    equipment: 'Bench',
+    cue: 'Keep your back close to the bench and shoulders down.',
+    tempo: '2-0-1-0',
+    imagePath: 'assets/images/exercise_ex023_1.jpg',
     sets: sets,
     targetKg: 0,
     targetReps: reps,
