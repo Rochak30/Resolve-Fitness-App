@@ -49,11 +49,32 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---- Shared calisthenics program catalog (same seeding pattern) ----
+    match /calisthenics_programs/{programId} {
+      allow read: if signedIn();
+      allow create, update, delete: if signedIn();
+    }
+
+    // ---- Calisthenics session logs (volume / overload input) ----
+    match /calisthenics_logs/{logId} {
+      allow read: if signedIn()
+        && (request.auth.uid == resource.data.userId
+            || !('userId' in resource.data));
+      allow create: if signedIn()
+        && (!('userId' in request.resource.data)
+            || request.resource.data.userId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
     // ---- Per-user data: profile, templates, custom HIIT workouts ----
     match /users/{userId} {
       allow read, write: if isOwner(userId);
 
       match /hiit_workouts/{workoutId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /calisthenics_programs/{programId} {
         allow read, write: if isOwner(userId);
       }
 

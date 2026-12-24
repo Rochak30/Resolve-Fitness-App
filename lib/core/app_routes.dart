@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:resolve/model/calisthenics_program.dart';
 import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_program.dart';
 import 'package:resolve/model/workout_session.dart';
 import 'package:resolve/view/authentication/forgot_password_screen.dart';
+import 'package:resolve/view/calisthenics/calisthenics_detail_screen.dart';
+import 'package:resolve/view/calisthenics/calisthenics_log_screen.dart';
+import 'package:resolve/view/calisthenics/calisthenics_screen.dart';
 import 'package:resolve/view/authentication/login_screen.dart';
 import 'package:resolve/view/authentication/otp_verify_screen.dart';
 import 'package:resolve/view/authentication/register_screen.dart';
@@ -60,6 +64,9 @@ class AppRoutes {
   static const String workoutHistory = '/workout-history';
   static const String hiitWorkouts = '/hiit-workouts';
   static const String hiitWorkoutDetail = '/hiit-workout-detail';
+  static const String calisthenicsPrograms = '/calisthenics-programs';
+  static const String calisthenicsDetail = '/calisthenics-detail';
+  static const String calisthenicsLog = '/calisthenics-log';
   static const String meals = '/meals';
   static const String notifications = '/notifications';
 
@@ -88,6 +95,7 @@ class AppRoutes {
     intervalTimer: (context) => const IntervalTimerScreen(),
     workoutHistory: (context) => const WorkoutHistoryScreen(),
     hiitWorkouts: (context) => const HiitWorkoutScreen(),
+    calisthenicsPrograms: (context) => const CalisthenicsScreen(),
   };
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -150,6 +158,34 @@ class AppRoutes {
           );
         }
         return _badArgs('HIIT workout details needs a workout.');
+      case calisthenicsDetail:
+        final program = settings.arguments;
+        if (program is CalisthenicsProgram) {
+          return MaterialPageRoute(
+            builder: (_) => CalisthenicsDetailScreen(program: program),
+            settings: settings,
+          );
+        }
+        return _badArgs('Calisthenics details needs a program.');
+      case calisthenicsLog:
+        final args = settings.arguments;
+        if (args is CalisthenicsLogArgs) {
+          return MaterialPageRoute(
+            builder: (_) => CalisthenicsLogScreen(
+              program: args.program,
+              dayIndex: args.dayIndex,
+              weekNumber: args.weekNumber,
+            ),
+            settings: settings,
+          );
+        }
+        if (args is CalisthenicsProgram) {
+          return MaterialPageRoute(
+            builder: (_) => CalisthenicsLogScreen(program: args, dayIndex: 0),
+            settings: settings,
+          );
+        }
+        return _badArgs('Calisthenics log needs log arguments.');
       case meals:
         return MaterialPageRoute(
           builder: (_) => _SimpleInfoScreen(

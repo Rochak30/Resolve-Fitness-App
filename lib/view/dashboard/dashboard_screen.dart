@@ -161,6 +161,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
             'Intervals, functional training, calisthenics and CrossFit-style WODs.',
             style: TextStyle(fontSize: 13, color: AppColors.grey),
           ),
+          const SizedBox(height: 24),
+
+          // ---------- Calisthenics programs ----------
+          SectionHeader(
+            title: 'Calisthenics programs',
+            actionText: 'Open',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.calisthenicsPrograms),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Bodyweight programs with volume tracking and progressive overload.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
           const SizedBox(height: 40),
 
           // ---------- Today's meals ----------

@@ -27,6 +27,8 @@ import 'package:resolve/viewmodel/workout_builder_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_template_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_history_viewmodel.dart';
 import 'package:resolve/repository/hiit_workout_repository_impl.dart';
+import 'package:resolve/repository/calisthenics_repository_impl.dart';
+import 'package:resolve/viewmodel/calisthenics_viewmodel.dart';
 import 'package:resolve/viewmodel/hiit_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 import 'package:resolve/repository/started_program_repository_impl.dart';
@@ -90,6 +92,11 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) =>
               HiitWorkoutViewModel(repository: HiitWorkoutRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CalisthenicsViewModel(
+            repository: CalisthenicsRepositoryImpl(),
+          ),
         ),
       ],
       child: MaterialApp(

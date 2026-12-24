@@ -1,0 +1,189 @@
+{
+  "cal_log_001": {
+    "programId": "cal_001",
+    "programTitle": "Beginner Foundations",
+    "dayTitle": "Full Body A",
+    "weekNumber": 1,
+    "completedAt": "2026-12-07T18:30:00.000",
+    "durationSeconds": 1800,
+    "bodyweightKg": 70.0,
+    "sets": [
+      {
+        "exerciseId": "cal_ex_incline_pushup",
+        "exerciseName": "Push-Up Progression",
+        "muscle": "Chest",
+        "levelIndex": 1,
+        "levelName": "Incline Push-Up",
+        "reps": 8,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 7
+      },
+      {
+        "exerciseId": "cal_ex_incline_pushup",
+        "exerciseName": "Push-Up Progression",
+        "muscle": "Chest",
+        "levelIndex": 1,
+        "levelName": "Incline Push-Up",
+        "reps": 8,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_incline_pushup",
+        "exerciseName": "Push-Up Progression",
+        "muscle": "Chest",
+        "levelIndex": 1,
+        "levelName": "Incline Push-Up",
+        "reps": 7,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_squat",
+        "exerciseName": "Squat Progression",
+        "muscle": "Quads",
+        "levelIndex": 1,
+        "levelName": "Air Squat",
+        "reps": 12,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 7
+      },
+      {
+        "exerciseId": "cal_ex_squat",
+        "exerciseName": "Squat Progression",
+        "muscle": "Quads",
+        "levelIndex": 1,
+        "levelName": "Air Squat",
+        "reps": 12,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_squat",
+        "exerciseName": "Squat Progression",
+        "muscle": "Quads",
+        "levelIndex": 1,
+        "levelName": "Air Squat",
+        "reps": 11,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_table_row",
+        "exerciseName": "Horizontal Row",
+        "muscle": "Back",
+        "levelIndex": 0,
+        "levelName": "Table Row (bent knees)",
+        "reps": 10,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 7
+      },
+      {
+        "exerciseId": "cal_ex_table_row",
+        "exerciseName": "Horizontal Row",
+        "muscle": "Back",
+        "levelIndex": 0,
+        "levelName": "Table Row (bent knees)",
+        "reps": 10,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_table_row",
+        "exerciseName": "Horizontal Row",
+        "muscle": "Back",
+        "levelIndex": 0,
+        "levelName": "Table Row (bent knees)",
+        "reps": 9,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      }
+    ]
+  },
+  "cal_log_002": {
+    "programId": "cal_001",
+    "programTitle": "Beginner Foundations",
+    "dayTitle": "Full Body A",
+    "weekNumber": 2,
+    "completedAt": "2026-12-14T18:30:00.000",
+    "durationSeconds": 1900,
+    "bodyweightKg": 70.0,
+    "sets": [
+      {
+        "exerciseId": "cal_ex_incline_pushup",
+        "exerciseName": "Push-Up Progression",
+        "muscle": "Chest",
+        "levelIndex": 1,
+        "levelName": "Incline Push-Up",
+        "reps": 12,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_incline_pushup",
+        "exerciseName": "Push-Up Progression",
+        "muscle": "Chest",
+        "levelIndex": 1,
+        "levelName": "Incline Push-Up",
+        "reps": 12,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_incline_pushup",
+        "exerciseName": "Push-Up Progression",
+        "muscle": "Chest",
+        "levelIndex": 1,
+        "levelName": "Incline Push-Up",
+        "reps": 12,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 9
+      },
+      {
+        "exerciseId": "cal_ex_squat",
+        "exerciseName": "Squat Progression",
+        "muscle": "Quads",
+        "levelIndex": 1,
+        "levelName": "Air Squat",
+        "reps": 15,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_squat",
+        "exerciseName": "Squat Progression",
+        "muscle": "Quads",
+        "levelIndex": 1,
+        "levelName": "Air Squat",
+        "reps": 15,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 8
+      },
+      {
+        "exerciseId": "cal_ex_squat",
+        "exerciseName": "Squat Progression",
+        "muscle": "Quads",
+        "levelIndex": 1,
+        "levelName": "Air Squat",
+        "reps": 14,
+        "holdSeconds": 0,
+        "addedKg": 0.0,
+        "rpe": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,2000 @@
+{
+  "cal_001": {
+    "title": "Beginner Foundations",
+    "subtitle": "Your first six weeks of bodyweight strength.",
+    "description": "A full-body starter program. Three short sessions a week with push, squat, row and core basics, plus a simple rule: add reps each week, then move to the harder variation.",
+    "durationMinutes": 35,
+    "weeks": 6,
+    "focus": "fullBody",
+    "goal": "strength",
+    "level": "beginner",
+    "equipment": [],
+    "recoveryTip": "Leave one or two reps in the tank. Calisthenics rewards clean reps over grinding to failure.",
+    "progressionNote": "Add 2 reps per set each week. When every set hits the top of the range at RPE 8 or below, move up one level.",
+    "repsPerWeek": 2,
+    "isCustom": false,
+    "week": [
+      {
+        "weekday": 1,
+        "title": "Full Body A",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_incline_pushup",
+            "name": "Push-Up Progression",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Body in one line. Lower chest to the surface, press the floor away.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 1,
+            "levels": [
+              {
+                "name": "Wall Push-Up",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Incline Push-Up",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Decline Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_squat",
+            "name": "Squat Progression",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Sit hips back and down, heels glued to the floor, knees track over toes.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 1,
+            "levels": [
+              {
+                "name": "Sit-to-Stand",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Air Squat",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 15,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Split Squat",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_table_row",
+            "name": "Horizontal Row",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Heels on the floor, body straight. Pull your chest to the table edge.",
+            "tempo": "2-1-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Table Row (bent knees)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Table Row (straight legs)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_plank",
+            "name": "Forearm Plank",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Ribs down, glutes squeezed. Breathe steadily through the hold.",
+            "tempo": "Hold",
+            "restSeconds": 45,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Knee Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Forearm Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              },
+              {
+                "name": "Plank Shoulder Taps",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "title": "Full Body B",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_incline_pushup",
+            "name": "Push-Up Progression",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Body in one line. Lower chest to the surface, press the floor away.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 1,
+            "levels": [
+              {
+                "name": "Wall Push-Up",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Incline Push-Up",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Decline Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_glute_bridge",
+            "name": "Glute Bridge",
+            "category": "Legs",
+            "muscle": "Glutes",
+            "cue": "Drive through your heels and squeeze for one second at the top.",
+            "tempo": "1-1-2-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Glute Bridge",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 15,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Single-Leg Bridge",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_dead_bug",
+            "name": "Dead Bug",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Press your lower back flat into the floor as opposite arm and leg extend.",
+            "tempo": "2-1-2-0",
+            "restSeconds": 45,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Dead Bug (small range)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Dead Bug (full range)",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 16,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "title": "Full Body C",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_squat",
+            "name": "Squat Progression",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Sit hips back and down, heels glued to the floor, knees track over toes.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 1,
+            "levels": [
+              {
+                "name": "Sit-to-Stand",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Air Squat",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 15,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Split Squat",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_table_row",
+            "name": "Horizontal Row",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Heels on the floor, body straight. Pull your chest to the table edge.",
+            "tempo": "2-1-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Table Row (bent knees)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Table Row (straight legs)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_plank",
+            "name": "Forearm Plank",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Ribs down, glutes squeezed. Breathe steadily through the hold.",
+            "tempo": "Hold",
+            "restSeconds": 45,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Knee Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Forearm Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              },
+              {
+                "name": "Plank Shoulder Taps",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 7,
+        "title": "Walk & Mobility",
+        "isRest": true,
+        "exercises": []
+      }
+    ]
+  },
+  "cal_002": {
+    "title": "Push Strength Foundations",
+    "subtitle": "Build a stronger, bigger push-up.",
+    "description": "Three push-focused days a week: horizontal press, overhead press and triceps. Volume climbs week to week until you own the hardest variation.",
+    "durationMinutes": 40,
+    "weeks": 8,
+    "focus": "push",
+    "goal": "muscleGain",
+    "level": "beginner",
+    "equipment": [
+      "Chair or sturdy bench"
+    ],
+    "recoveryTip": "Push muscles need 48 hours. Alternate hard push days with pull/legs days.",
+    "progressionNote": "Top out a variation at RPE 8 or below, then level up. Track weekly push reps — aim to beat last week by 5–10%.",
+    "repsPerWeek": 2,
+    "isCustom": false,
+    "week": [
+      {
+        "weekday": 1,
+        "title": "Push A — Press",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pushup",
+            "name": "Push-Up",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Elbows about 45 degrees from your torso. Full range, every rep.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Incline Push-Up",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Push-Up",
+                "sets": 4,
+                "minReps": 6,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Decline Push-Up",
+                "sets": 4,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Archer Push-Up",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_pike_pushup",
+            "name": "Pike Push-Up",
+            "category": "Push",
+            "muscle": "Shoulders",
+            "cue": "Hips high, head to the floor in front of your hands.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Elevated Pike Push-Up",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Pike Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Feet-Elevated Pike Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_dip",
+            "name": "Bench Dip",
+            "category": "Push",
+            "muscle": "Triceps",
+            "cue": "Back close to the bench, chest tall, shoulders away from your ears.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Bench Dip (knees bent)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bench Dip (legs straight)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bench Dip (feet elevated)",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "title": "Push B — Shoulders",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pike_pushup",
+            "name": "Pike Push-Up",
+            "category": "Push",
+            "muscle": "Shoulders",
+            "cue": "Hips high, head to the floor in front of your hands.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Elevated Pike Push-Up",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Pike Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Feet-Elevated Pike Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_pushup",
+            "name": "Push-Up",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Elbows about 45 degrees from your torso. Full range, every rep.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Incline Push-Up",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Push-Up",
+                "sets": 4,
+                "minReps": 6,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Decline Push-Up",
+                "sets": 4,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Archer Push-Up",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_diamond_pushup",
+            "name": "Diamond Push-Up",
+            "category": "Push",
+            "muscle": "Triceps",
+            "cue": "Thumbs and index fingers form a diamond under your sternum.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Close-Grip Push-Up",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Diamond Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "title": "Push C — Volume",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pushup",
+            "name": "Push-Up",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Elbows about 45 degrees from your torso. Full range, every rep.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Incline Push-Up",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Push-Up",
+                "sets": 4,
+                "minReps": 6,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Decline Push-Up",
+                "sets": 4,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Archer Push-Up",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_dip",
+            "name": "Bench Dip",
+            "category": "Push",
+            "muscle": "Triceps",
+            "cue": "Back close to the bench, chest tall, shoulders away from your ears.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Bench Dip (knees bent)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bench Dip (legs straight)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bench Dip (feet elevated)",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_wall_handstand",
+            "name": "Wall Handstand Hold",
+            "category": "Push",
+            "muscle": "Shoulders",
+            "cue": "Kick up gently, stack wrists under shoulders, look at the floor.",
+            "tempo": "Hold",
+            "restSeconds": 90,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Wall Plank Lean",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Wall Handstand Hold",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              },
+              {
+                "name": "Wall Handstand Shoulder Taps",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 7,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      }
+    ]
+  },
+  "cal_003": {
+    "title": "Pull & Posture",
+    "subtitle": "Rows, hangs and your first pull-up.",
+    "description": "Build the pulling strength most push-heavy routines miss: dead hangs, scapular pulls, rows and negatives marching toward your first strict pull-up.",
+    "durationMinutes": 40,
+    "weeks": 8,
+    "focus": "pull",
+    "goal": "strength",
+    "level": "intermediate",
+    "equipment": [
+      "Pull-up bar or sturdy doorframe",
+      "Table for rows"
+    ],
+    "recoveryTip": "Grip fatigues fast. Rest fully between pull sets and shake out your hands.",
+    "progressionNote": "Add reps to rows weekly. For pull-ups: negatives first (5s down), then half reps, then full reps.",
+    "repsPerWeek": 2,
+    "isCustom": false,
+    "week": [
+      {
+        "weekday": 1,
+        "title": "Pull A — Rows",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_row",
+            "name": "Australian Row",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Body straight like a plank. Pull the bar/table to your lower chest.",
+            "tempo": "2-1-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Table Row (bent knees)",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Table Row (straight legs)",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Feet-Elevated Row",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_dead_hang",
+            "name": "Dead Hang",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Hang fully relaxed, then gently engage lats without shrugging.",
+            "tempo": "Hold",
+            "restSeconds": 60,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Dead Hang",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Dead Hang",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              },
+              {
+                "name": "Scapular Pulls",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "title": "Pull B — Negatives",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pullup",
+            "name": "Pull-Up Progression",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Jump or step to the top, lower for a slow count of five.",
+            "tempo": "5-0-1-0",
+            "restSeconds": 120,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Scapular Pulls",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Negative Pull-Up",
+                "sets": 3,
+                "minReps": 3,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Half-Range Pull-Up",
+                "sets": 3,
+                "minReps": 3,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Pull-Up",
+                "sets": 3,
+                "minReps": 2,
+                "maxReps": 6,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_row",
+            "name": "Australian Row",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Body straight like a plank. Pull the bar/table to your lower chest.",
+            "tempo": "2-1-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Table Row (bent knees)",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Table Row (straight legs)",
+                "sets": 4,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Feet-Elevated Row",
+                "sets": 3,
+                "minReps": 6,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "title": "Pull C — Volume",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pullup",
+            "name": "Pull-Up Progression",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Jump or step to the top, lower for a slow count of five.",
+            "tempo": "5-0-1-0",
+            "restSeconds": 120,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Scapular Pulls",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Negative Pull-Up",
+                "sets": 3,
+                "minReps": 3,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Half-Range Pull-Up",
+                "sets": 3,
+                "minReps": 3,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Full Pull-Up",
+                "sets": 3,
+                "minReps": 2,
+                "maxReps": 6,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_dead_hang",
+            "name": "Dead Hang",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Hang fully relaxed, then gently engage lats without shrugging.",
+            "tempo": "Hold",
+            "restSeconds": 60,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Dead Hang",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Dead Hang",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              },
+              {
+                "name": "Scapular Pulls",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 7,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      }
+    ]
+  },
+  "cal_004": {
+    "title": "Legs & Balance",
+    "subtitle": "Strong quads, glutes and single-leg control.",
+    "description": "Two leg days and one balance day a week: squats, split squats, hinges and single-leg work that builds strength without any weights.",
+    "durationMinutes": 40,
+    "weeks": 6,
+    "focus": "legs",
+    "goal": "muscleGain",
+    "level": "beginner",
+    "equipment": [
+      "Chair or low step"
+    ],
+    "recoveryTip": "Walk for 5–10 minutes after leg day to flush out soreness.",
+    "progressionNote": "Add 2 reps per set weekly. Switch to the harder single-leg variation when form stays perfect at top reps.",
+    "repsPerWeek": 2,
+    "isCustom": false,
+    "week": [
+      {
+        "weekday": 1,
+        "title": "Legs A — Squat",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_squat",
+            "name": "Squat Progression",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Chest tall, knees track over toes, stand through the whole foot.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Sit-to-Stand",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Air Squat",
+                "sets": 3,
+                "minReps": 12,
+                "maxReps": 20,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Tempo Squat (3s down)",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 15,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_split_squat",
+            "name": "Split Squat",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Long stance, torso tall, drop straight down.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Split Squat (supported)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bulgarian Split Squat",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_calf_raise",
+            "name": "Calf Raises",
+            "category": "Legs",
+            "muscle": "Calves",
+            "cue": "Full stretch at the bottom, pause at the top.",
+            "tempo": "2-1-2-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Two-Leg Calf Raise",
+                "sets": 3,
+                "minReps": 12,
+                "maxReps": 20,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Single-Leg Calf Raise",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 15,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "title": "Balance & Hinge",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_sl_rdl",
+            "name": "Single-Leg Romanian Deadlift",
+            "category": "Legs",
+            "muscle": "Glutes",
+            "cue": "Hinge from the hips, reach back leg long, keep hips square.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Supported SL RDL",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Single-Leg RDL",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_glute_bridge",
+            "name": "Glute Bridge",
+            "category": "Legs",
+            "muscle": "Glutes",
+            "cue": "Drive through your heels and squeeze for one second at the top.",
+            "tempo": "1-1-2-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Glute Bridge",
+                "sets": 3,
+                "minReps": 12,
+                "maxReps": 20,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Single-Leg Bridge",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_wall_sit",
+            "name": "Wall Sit",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Thighs parallel to the floor, back flat on the wall.",
+            "tempo": "Hold",
+            "restSeconds": 60,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Wall Sit",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              },
+              {
+                "name": "Wall Sit + Calf Raises",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "title": "Legs B — Volume",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_squat",
+            "name": "Squat Progression",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Chest tall, knees track over toes, stand through the whole foot.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Sit-to-Stand",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Air Squat",
+                "sets": 3,
+                "minReps": 12,
+                "maxReps": 20,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Tempo Squat (3s down)",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 15,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_split_squat",
+            "name": "Split Squat",
+            "category": "Legs",
+            "muscle": "Quads",
+            "cue": "Long stance, torso tall, drop straight down.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Split Squat (supported)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bulgarian Split Squat",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_sl_rdl",
+            "name": "Single-Leg Romanian Deadlift",
+            "category": "Legs",
+            "muscle": "Glutes",
+            "cue": "Hinge from the hips, reach back leg long, keep hips square.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 60,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Supported SL RDL",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Single-Leg RDL",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 7,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      }
+    ]
+  },
+  "cal_005": {
+    "title": "Core Control",
+    "subtitle": "Anti-extension, anti-rotation, real midline strength.",
+    "description": "Three core days a week built on dead bugs, planks, hollow holds and carries of tension — no endless crunches, just control that transfers everywhere.",
+    "durationMinutes": 25,
+    "weeks": 6,
+    "focus": "core",
+    "goal": "endurance",
+    "level": "beginner",
+    "equipment": [],
+    "recoveryTip": "Breathe behind the brace. If you cannot breathe, the brace is too hard for this level.",
+    "progressionNote": "Add seconds to holds and reps to dead bugs weekly. Level up when every set is solid at RPE 8 or below.",
+    "repsPerWeek": 2,
+    "isCustom": false,
+    "week": [
+      {
+        "weekday": 1,
+        "title": "Core A — Stability",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_dead_bug",
+            "name": "Dead Bug",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Exhale fully as opposite arm and leg reach long.",
+            "tempo": "2-1-2-0",
+            "restSeconds": 45,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Dead Bug (small range)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Dead Bug (full range)",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 16,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_plank",
+            "name": "Forearm Plank",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Push the floor away, ribs down, glutes on.",
+            "tempo": "Hold",
+            "restSeconds": 45,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Knee Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Forearm Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              },
+              {
+                "name": "Long-Lever Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_shoulder_tap",
+            "name": "Plank Shoulder Taps",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Widen your feet slightly and keep hips completely still.",
+            "tempo": "1-1-1-0",
+            "restSeconds": 45,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Plank Shoulder Taps",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 20,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Plank to Pike Taps",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 14,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "title": "Core B — Hollow",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_hollow_hold",
+            "name": "Hollow Body Hold",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Lower back pinned to the floor, arms and legs long.",
+            "tempo": "Hold",
+            "restSeconds": 60,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Tuck Hollow Hold",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 15
+              },
+              {
+                "name": "Hollow Hold (one leg)",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 25
+              },
+              {
+                "name": "Full Hollow Hold",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 35
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_dead_bug",
+            "name": "Dead Bug",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Exhale fully as opposite arm and leg reach long.",
+            "tempo": "2-1-2-0",
+            "restSeconds": 45,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Dead Bug (small range)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Dead Bug (full range)",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 16,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "title": "Core C — Rotation",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_bicycle",
+            "name": "Bicycle Crunch",
+            "category": "Core",
+            "muscle": "Obliques",
+            "cue": "Rotate from your ribcage, extend the straight leg fully.",
+            "tempo": "2-0-2-0",
+            "restSeconds": 45,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Bicycle Crunch (slow)",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 16,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Bicycle Crunch + Pause",
+                "sets": 3,
+                "minReps": 10,
+                "maxReps": 16,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_plank",
+            "name": "Forearm Plank",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Push the floor away, ribs down, glutes on.",
+            "tempo": "Hold",
+            "restSeconds": 45,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Knee Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 20
+              },
+              {
+                "name": "Forearm Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 30
+              },
+              {
+                "name": "Long-Lever Plank",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 40
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_mountain_climber",
+            "name": "Mountain Climbers",
+            "category": "Core",
+            "muscle": "Core",
+            "cue": "Hips level, knees drive fast toward your chest.",
+            "tempo": "Fast",
+            "restSeconds": 45,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Slow Mountain Climbers",
+                "sets": 3,
+                "minReps": 16,
+                "maxReps": 24,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Fast Mountain Climbers",
+                "sets": 3,
+                "minReps": 20,
+                "maxReps": 30,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 7,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      }
+    ]
+  },
+  "cal_006": {
+    "title": "Muscle-Up Progression",
+    "subtitle": "Explosive pull, transition, straight-bar dip.",
+    "description": "Ten weeks from solid pull-ups to your first muscle-up: explosive high pulls, false-grip hangs, transition drills and straight-bar dips, with deloads built into the plan.",
+    "durationMinutes": 50,
+    "weeks": 10,
+    "focus": "fullBody",
+    "goal": "skill",
+    "level": "advanced",
+    "equipment": [
+      "Pull-up bar"
+    ],
+    "recoveryTip": "Skill work goes first while fresh. Never grind muscle-up attempts when fatigued.",
+    "progressionNote": "Add reps to explosive pulls weekly; add seconds to false-grip hangs. Only chase the full muscle-up every third week.",
+    "repsPerWeek": 1,
+    "isCustom": false,
+    "week": [
+      {
+        "weekday": 1,
+        "title": "Skill A — High Pull",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pullup",
+            "name": "Pull-Up Progression",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Pull explosively, chest to bar. Control every negative.",
+            "tempo": "1-0-3-0",
+            "restSeconds": 120,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Full Pull-Up",
+                "sets": 4,
+                "minReps": 3,
+                "maxReps": 6,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Chest-to-Bar Pull-Up",
+                "sets": 4,
+                "minReps": 2,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Explosive High Pull",
+                "sets": 3,
+                "minReps": 2,
+                "maxReps": 4,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_false_grip",
+            "name": "False Grip Hang",
+            "category": "Pull",
+            "muscle": "Forearms",
+            "cue": "Wrist bent over the bar, knuckles down, hang tall.",
+            "tempo": "Hold",
+            "restSeconds": 60,
+            "isHold": true,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "False Grip Hang",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 15
+              },
+              {
+                "name": "False Grip Hang",
+                "sets": 3,
+                "minReps": 0,
+                "maxReps": 0,
+                "holdSeconds": 25
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "title": "Strength B — Dip",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_straight_dip",
+            "name": "Straight-Bar Dip",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Support on the low bar, lean forward, lower to parallel.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Bench Dip (feet elevated)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Straight-Bar Dip (knees bent)",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Straight-Bar Dip",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_explosive_pushup",
+            "name": "Explosive Push-Up",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Press hard enough to leave the floor, land soft.",
+            "tempo": "Fast",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Clap Push-Up (from knees)",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Explosive Push-Up",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 3,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 4,
+        "title": "Skill B — Transition",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pullup",
+            "name": "Pull-Up Progression",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Pull explosively, chest to bar. Control every negative.",
+            "tempo": "1-0-3-0",
+            "restSeconds": 120,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Full Pull-Up",
+                "sets": 4,
+                "minReps": 3,
+                "maxReps": 6,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Chest-to-Bar Pull-Up",
+                "sets": 4,
+                "minReps": 2,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Explosive High Pull",
+                "sets": 3,
+                "minReps": 2,
+                "maxReps": 4,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_transition_drill",
+            "name": "Transition Drill",
+            "category": "Skill",
+            "muscle": "Back",
+            "cue": "Band or feet-assisted: pull high, roll chest over, press out.",
+            "tempo": "2-1-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Band-Assisted Transition",
+                "sets": 3,
+                "minReps": 3,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Feet-Assisted Muscle-Up",
+                "sets": 3,
+                "minReps": 2,
+                "maxReps": 4,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Strict Muscle-Up Attempts",
+                "sets": 3,
+                "minReps": 1,
+                "maxReps": 3,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 5,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "title": "Skill C — Full Attempts",
+        "isRest": false,
+        "exercises": [
+          {
+            "id": "cal_ex_pullup",
+            "name": "Pull-Up Progression",
+            "category": "Pull",
+            "muscle": "Back",
+            "cue": "Pull explosively, chest to bar. Control every negative.",
+            "tempo": "1-0-3-0",
+            "restSeconds": 120,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Full Pull-Up",
+                "sets": 4,
+                "minReps": 3,
+                "maxReps": 6,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Chest-to-Bar Pull-Up",
+                "sets": 4,
+                "minReps": 2,
+                "maxReps": 5,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Explosive High Pull",
+                "sets": 3,
+                "minReps": 2,
+                "maxReps": 4,
+                "holdSeconds": 0
+              }
+            ]
+          },
+          {
+            "id": "cal_ex_straight_dip",
+            "name": "Straight-Bar Dip",
+            "category": "Push",
+            "muscle": "Chest",
+            "cue": "Support on the low bar, lean forward, lower to parallel.",
+            "tempo": "2-0-1-0",
+            "restSeconds": 90,
+            "isHold": false,
+            "startLevelIndex": 0,
+            "levels": [
+              {
+                "name": "Bench Dip (feet elevated)",
+                "sets": 3,
+                "minReps": 8,
+                "maxReps": 12,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Straight-Bar Dip (knees bent)",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 8,
+                "holdSeconds": 0
+              },
+              {
+                "name": "Straight-Bar Dip",
+                "sets": 3,
+                "minReps": 5,
+                "maxReps": 10,
+                "holdSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekday": 7,
+        "title": "Rest & Mobility",
+        "isRest": true,
+        "exercises": []
+      }
+    ]
+  }
+}
