@@ -12,6 +12,11 @@ import 'package:resolve/view/authentication/otp_verify_screen.dart';
 import 'package:resolve/view/authentication/register_screen.dart';
 import 'package:resolve/view/authentication/reset_password_screen.dart';
 import 'package:resolve/view/dashboard/dashboard_screen.dart';
+import 'package:resolve/model/rep_tracker.dart';
+import 'package:resolve/view/trackers/rep_session_detail_screen.dart';
+import 'package:resolve/view/trackers/rep_tracker_detail_screen.dart';
+import 'package:resolve/view/trackers/rep_tracker_session_screen.dart';
+import 'package:resolve/view/trackers/rep_trackers_hub_screen.dart';
 import 'package:resolve/view/daily_workout/daily_workout_screen.dart';
 import 'package:resolve/view/exercise/exercise_library_screen.dart';
 import 'package:resolve/view/exercises/exercise_search_and_filters_screen.dart';
@@ -67,6 +72,10 @@ class AppRoutes {
   static const String calisthenicsPrograms = '/calisthenics-programs';
   static const String calisthenicsDetail = '/calisthenics-detail';
   static const String calisthenicsLog = '/calisthenics-log';
+  static const String repTrackers = '/rep-trackers';
+  static const String repTrackerDetail = '/rep-tracker-detail';
+  static const String repTrackerSession = '/rep-tracker-session';
+  static const String repSessionDetail = '/rep-session-detail';
   static const String meals = '/meals';
   static const String notifications = '/notifications';
 
@@ -96,6 +105,7 @@ class AppRoutes {
     workoutHistory: (context) => const WorkoutHistoryScreen(),
     hiitWorkouts: (context) => const HiitWorkoutScreen(),
     calisthenicsPrograms: (context) => const CalisthenicsScreen(),
+    repTrackers: (context) => const RepTrackersHubScreen(),
   };
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -186,6 +196,33 @@ class AppRoutes {
           );
         }
         return _badArgs('Calisthenics log needs log arguments.');
+      case repTrackerDetail:
+        final type = settings.arguments;
+        if (type is RepExerciseType) {
+          return MaterialPageRoute(
+            builder: (_) => RepTrackerDetailScreen(type: type),
+            settings: settings,
+          );
+        }
+        return _badArgs('Rep tracker details needs an exercise type.');
+      case repTrackerSession:
+        final type = settings.arguments;
+        if (type is RepExerciseType) {
+          return MaterialPageRoute(
+            builder: (_) => RepTrackerSessionScreen(type: type),
+            settings: settings,
+          );
+        }
+        return _badArgs('Rep tracker session needs an exercise type.');
+      case repSessionDetail:
+        final session = settings.arguments;
+        if (session is RepSession) {
+          return MaterialPageRoute(
+            builder: (_) => RepSessionDetailScreen(session: session),
+            settings: settings,
+          );
+        }
+        return _badArgs('Rep session details needs a saved session.');
       case meals:
         return MaterialPageRoute(
           builder: (_) => _SimpleInfoScreen(

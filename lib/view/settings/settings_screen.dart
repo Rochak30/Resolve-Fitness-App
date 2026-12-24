@@ -68,6 +68,20 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _SettingsTile(
+            icon: Icons.history,
+            title: 'Workout History',
+            subtitle: 'Review your past sessions and repeat them',
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.workoutHistory),
+          ),
+          const SizedBox(height: 12),
+          _SettingsTile(
+            icon: Icons.sports_gymnastics,
+            title: 'Rep Trackers',
+            subtitle: 'Pull-up and push-up daily goals',
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.repTrackers),
+          ),
+          const SizedBox(height: 12),
+          _SettingsTile(
             icon: Icons.place_outlined,
             title: 'Training Place',
             subtitle: 'Choose gym, home, or outdoor',

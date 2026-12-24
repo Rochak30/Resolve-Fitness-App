@@ -32,7 +32,9 @@ import 'package:resolve/viewmodel/workout_history_viewmodel.dart';
 import 'package:resolve/repository/hiit_workout_repository_impl.dart';
 import 'package:resolve/repository/calisthenics_repository_impl.dart';
 import 'package:resolve/viewmodel/calisthenics_viewmodel.dart';
+import 'package:resolve/repository/rep_tracker_repository_impl.dart';
 import 'package:resolve/viewmodel/hiit_workout_viewmodel.dart';
+import 'package:resolve/viewmodel/rep_tracker_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_viewmodel.dart';
 import 'package:resolve/repository/started_program_repository_impl.dart';
 import 'package:resolve/viewmodel/program_details_viewmodel.dart';
@@ -108,6 +110,10 @@ class MyApp extends StatelessWidget {
           create: (_) => CalisthenicsViewModel(
             repository: CalisthenicsRepositoryImpl(),
           ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              RepTrackerViewModel(repository: RepTrackerRepositoryImpl()),
         ),
       ],
       child: MaterialApp(

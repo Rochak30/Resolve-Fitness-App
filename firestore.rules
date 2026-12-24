@@ -85,6 +85,14 @@ service cloud.firestore {
       match /oneRepMaxes/{liftId} {
         allow read, write: if isOwner(userId);
       }
+
+      match /rep_sessions/{sessionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /rep_tracker_settings/{settingId} {
+        allow read, write: if isOwner(userId);
+      }
     }
 
     // Default deny everything else.
