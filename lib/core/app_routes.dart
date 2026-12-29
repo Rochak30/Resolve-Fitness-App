@@ -28,6 +28,7 @@ import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/programs/program_details_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
+import 'package:resolve/view/run/run_tracker_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
 import 'package:resolve/view/skills/skill_list_screen.dart';
 import 'package:resolve/view/templates/workout_templates_screen.dart';
@@ -69,6 +70,7 @@ class AppRoutes {
   static const String gymSelection = '/gym-selection';
   static const String workoutHistory = '/workout-history';
   static const String skillProgressions = '/skill-progressions';
+  static const String runTracker = '/run-tracker';
   static const String hiitWorkouts = '/hiit-workouts';
   static const String hiitWorkoutDetail = '/hiit-workout-detail';
   static const String calisthenicsPrograms = '/calisthenics-programs';
@@ -106,6 +108,7 @@ class AppRoutes {
     intervalTimer: (context) => const IntervalTimerScreen(),
     workoutHistory: (context) => const WorkoutHistoryScreen(),
     skillProgressions: (context) => const SkillListScreen(),
+    runTracker: (context) => const RunTrackerScreen(),
     hiitWorkouts: (context) => const HiitWorkoutScreen(),
     calisthenicsPrograms: (context) => const CalisthenicsScreen(),
     repTrackers: (context) => const RepTrackersHubScreen(),

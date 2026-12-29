@@ -10,8 +10,11 @@ import 'package:resolve/repository/exercise_guide_repository_impl.dart';
 import 'package:resolve/repository/home_workout_repository_impl.dart';
 import 'package:resolve/repository/program_repository_impl.dart';
 import 'package:resolve/repository/exercise_repository.dart';
+import 'package:resolve/repository/active_run_storage.dart';
+import 'package:resolve/repository/location_repository.dart';
 import 'package:resolve/repository/one_rep_max_repository.dart';
 import 'package:resolve/repository/one_rep_max_repository_impl.dart';
+import 'package:resolve/repository/run_repository.dart';
 import 'package:resolve/repository/workout_repository_impl.dart';
 import 'package:resolve/repository/workout_template_repository_impl.dart';
 import 'package:resolve/view/authentication/login_screen.dart';
@@ -25,6 +28,7 @@ import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/one_rep_max_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
+import 'package:resolve/viewmodel/run_tracker_viewmodel.dart';
 import 'package:resolve/viewmodel/skill_progression_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_builder_viewmodel.dart';
@@ -117,6 +121,13 @@ class MyApp extends StatelessWidget {
               RepTrackerViewModel(repository: RepTrackerRepositoryImpl()),
         ),
         ChangeNotifierProvider(create: (_) => SkillProgressionViewModel()),
+        ChangeNotifierProvider(
+          create: (_) => RunTrackerViewModel(
+            locationRepository: GeolocatorLocationRepository(),
+            runRepository: RunRepository(),
+            activeRunStorage: ActiveRunStorage(),
+          ),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
