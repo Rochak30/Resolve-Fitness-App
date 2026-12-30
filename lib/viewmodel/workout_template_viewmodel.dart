@@ -8,8 +8,7 @@ import 'package:resolve/repository/workout_template_repository.dart';
 class WorkoutTemplateViewModel extends ChangeNotifier {
   final WorkoutTemplateRepository _repository;
 
-  WorkoutTemplateViewModel({required WorkoutTemplateRepository repository})
-    : _repository = repository;
+  WorkoutTemplateViewModel({required this._repository});
 
   // ---------- State ----------
   List<WorkoutTemplate> _templates = [];

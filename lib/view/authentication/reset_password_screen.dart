@@ -58,6 +58,18 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return AuthScaffold(
       title: 'Set New Passcode',
       subtitle: 'Pick something strong. You’ll use it the next time you sign in.',
+      footer: [
+        PrimaryButton(
+          text: 'Update passcode',
+          onPressed: _canSubmit ? _submit : null,
+        ),
+        const SizedBox(height: 16),
+        AuthFooterLink(
+          prompt: 'Changed your mind?',
+          actionText: 'Back to Sign In',
+          onTap: _goToLogin,
+        ),
+      ],
       children: [
         // ---------- New passcode ----------
         FieldLabel(
@@ -96,18 +108,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           onChanged: _onChanged,
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.newPassword],
-        ),
-      ],
-      footer: [
-        PrimaryButton(
-          text: 'Update passcode',
-          onPressed: _canSubmit ? _submit : null,
-        ),
-        const SizedBox(height: 16),
-        AuthFooterLink(
-          prompt: 'Changed your mind?',
-          actionText: 'Back to Sign In',
-          onTap: _goToLogin,
         ),
       ],
     );

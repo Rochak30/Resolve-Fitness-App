@@ -8,8 +8,7 @@ import 'package:resolve/repository/program_repository.dart';
 class ProgramViewModel extends ChangeNotifier {
   final ProgramRepository _repository;
 
-  ProgramViewModel({required ProgramRepository repository})
-    : _repository = repository;
+  ProgramViewModel({required this._repository});
 
   // ---------- State ----------
   List<WorkoutProgram> _programs = [];

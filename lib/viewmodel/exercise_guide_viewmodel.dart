@@ -7,8 +7,7 @@ import 'package:resolve/repository/exercise_guide_repository.dart';
 class ExerciseGuideViewModel extends ChangeNotifier {
   final ExerciseGuideRepository _repository;
 
-  ExerciseGuideViewModel({required ExerciseGuideRepository repository})
-    : _repository = repository;
+  ExerciseGuideViewModel({required this._repository});
 
   ExerciseGuide? _guide;
   bool _isLoading = false;

@@ -1,4 +1,4 @@
-﻿// Owner: Aayusha
+// Owner: Aayusha
 
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_colors.dart';
@@ -55,7 +55,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: _muscles.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, i) {
                   final m = _muscles[i];
                   return ChoiceChip(

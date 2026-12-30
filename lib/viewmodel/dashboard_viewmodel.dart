@@ -8,8 +8,7 @@ import 'package:resolve/repository/dashboard_repository.dart';
 class DashboardViewModel extends ChangeNotifier {
   final DashboardRepository _repository;
 
-  DashboardViewModel({required DashboardRepository repository})
-    : _repository = repository;
+  DashboardViewModel({required this._repository});
 
   // ---------- State ----------
   DashboardSummary? _summary;

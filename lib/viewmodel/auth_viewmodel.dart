@@ -6,7 +6,7 @@ import 'package:resolve/repository/auth_repository.dart';
 class AuthViewModel extends ChangeNotifier {
   final AuthRepository _repository;
 
-  AuthViewModel({required AuthRepository repository}) : _repository = repository;
+  AuthViewModel({required this._repository});
 
   // ---------- State ----------
   bool _isLoading = false;

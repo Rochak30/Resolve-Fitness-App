@@ -7,8 +7,7 @@ import 'package:resolve/repository/started_program_repository.dart';
 class ProgramDetailsViewModel extends ChangeNotifier {
   final StartedProgramRepository _repository;
 
-  ProgramDetailsViewModel({required StartedProgramRepository repository})
-    : _repository = repository;
+  ProgramDetailsViewModel({required this._repository});
 
   // ---------- State ----------
   String? _startedProgramId;

@@ -61,6 +61,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       subtitle:
           'Enter the email tied to your athlete account. '
           'We’ll send a 6-digit code to get you back on the ridge.',
+      footer: [
+        PrimaryButton(
+          text: isLoading ? 'Sending...' : 'Send reset link',
+          onPressed: isLoading ? null : _sendCode,
+        ),
+        const SizedBox(height: 16),
+        AuthFooterLink(
+          prompt: 'Remembered it?',
+          actionText: 'Sign In',
+          onTap: () => Navigator.of(context).maybePop(),
+        ),
+      ],
       children: [
         const FieldLabel('Email address', trailing: 'Verified ID'),
         const SizedBox(height: 8),
@@ -81,18 +93,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           icon: Icons.schedule,
           title: 'Code window',
           message: 'Codes expire in 10 minutes. Check spam if nothing lands.',
-        ),
-      ],
-      footer: [
-        PrimaryButton(
-          text: isLoading ? 'Sending...' : 'Send reset link',
-          onPressed: isLoading ? null : _sendCode,
-        ),
-        const SizedBox(height: 16),
-        AuthFooterLink(
-          prompt: 'Remembered it?',
-          actionText: 'Sign In',
-          onTap: () => Navigator.of(context).maybePop(),
         ),
       ],
     );

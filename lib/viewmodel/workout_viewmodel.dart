@@ -9,8 +9,7 @@ import 'package:resolve/repository/workout_repository.dart';
 class WorkoutViewModel extends ChangeNotifier {
   final WorkoutRepository _repository;
 
-  WorkoutViewModel({required WorkoutRepository repository})
-    : _repository = repository;
+  WorkoutViewModel({required this._repository});
 
   // ---------- State ----------
   WorkoutSession? _session;

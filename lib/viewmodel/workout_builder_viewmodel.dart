@@ -12,10 +12,9 @@ class WorkoutBuilderViewModel extends ChangeNotifier {
   final ExerciseRepository _exerciseRepository;
 
   WorkoutBuilderViewModel({
-    required WorkoutTemplateRepository templateRepository,
-    required ExerciseRepository exerciseRepository,
-  }) : _templateRepository = templateRepository,
-       _exerciseRepository = exerciseRepository;
+    required this._templateRepository,
+    required this._exerciseRepository,
+  });
 
   // ---------- State of the workout being built ----------
   String _id = '';
