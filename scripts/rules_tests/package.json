@@ -1,0 +1,13 @@
+{
+  "name": "resolve-rules-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firestore security rules tests for Running Programs.",
+  "scripts": {
+    "test": "node running_rules_test.js"
+  },
+  "dependencies": {
+    "@firebase/rules-unit-testing": "3.0.4",
+    "firebase": "10.12.2"
+  }
+}

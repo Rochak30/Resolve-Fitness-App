@@ -55,6 +55,14 @@ service cloud.firestore {
       allow create, update, delete: if signedIn();
     }
 
+    // ---- Shared running program catalog (admin-seeded only) ----
+    // Seeded by scripts/seed_running_programs with admin credentials.
+    // Signed-in users can read it; all client writes are denied.
+    match /running_programs/{programId} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+
     // ---- Calisthenics session logs (volume / overload input) ----
     match /calisthenics_logs/{logId} {
       allow read: if signedIn()
@@ -92,6 +100,47 @@ service cloud.firestore {
 
       match /rep_tracker_settings/{settingId} {
         allow read, write: if isOwner(userId);
+      }
+
+      // Running progress is kept per program, even after leaving or switching.
+      // Deletes are denied so completed history cannot be erased by a client.
+      match /running_progress/{programId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'programId', 'startedAt', 'completedSessions', 'updatedAt'
+          ])
+          && request.resource.data.programId is string
+          && request.resource.data.programId.size() > 0
+          && request.resource.data.programId == programId
+          && request.resource.data.startedAt is timestamp
+          && request.resource.data.completedSessions is map
+          && request.resource.data.completedSessions.size() <= 400
+          && request.resource.data.updatedAt is timestamp;
+        allow update: if isOwner(userId)
+          && resource != null
+          && request.resource.data.keys().hasOnly([
+            'programId', 'startedAt', 'completedSessions', 'updatedAt'
+          ])
+          && request.resource.data.programId is string
+          && request.resource.data.programId == resource.data.programId
+          && request.resource.data.startedAt == resource.data.startedAt
+          && request.resource.data.completedSessions is map
+          && request.resource.data.completedSessions.size() <= 400
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if false;
+      }
+
+      // Single active program pointer per user: users/{uid}/running_active/current.
+      match /running_active/{docId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && docId == 'current'
+          && request.resource.data.keys().hasOnly(['programId', 'updatedAt'])
+          && request.resource.data.programId is string
+          && request.resource.data.programId.size() > 0
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if isOwner(userId) && docId == 'current';
       }
     }
 
