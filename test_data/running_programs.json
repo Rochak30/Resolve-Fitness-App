@@ -1,0 +1,2952 @@
+{
+  "run_c25k": {
+    "title": "Couch to 5K",
+    "subtitle": "From your first jog to 30 minutes non-stop.",
+    "description": "A gentle nine-week plan that alternates walking and jogging, then builds to a continuous 30-minute run. Three sessions a week with plenty of recovery days.",
+    "level": "beginner",
+    "weeks": 9,
+    "daysPerWeek": 3,
+    "distanceLabel": "5K",
+    "sortOrder": 1,
+    "schedule": [
+      {
+        "week": 1,
+        "focus": "Start moving",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Brisk 5 min walk to warm up, then 6 rounds of 1 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Brisk 5 min walk to warm up, then 6 rounds of 1 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Brisk 5 min walk to warm up, then 6 rounds of 1 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "focus": "Longer jog intervals",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 7 rounds of 1 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 31
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 7 rounds of 1 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 31
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 7 rounds of 1 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 31
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "focus": "Bigger jog blocks",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 6 rounds of 90s jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 31
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 6 rounds of 90s jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 31
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 6 rounds of 90s jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 31
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "focus": "Three-minute efforts",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 5 rounds of 3 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 5 rounds of 3 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 5 rounds of 3 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "focus": "Five-minute efforts",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 3 rounds of 5 min jog + 3 min walk. Cool down 5 min walk.",
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 3 rounds of 5 min jog + 3 min walk. Cool down 5 min walk.",
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "walkRun",
+            "title": "Run/walk intervals",
+            "details": "Warm up 5 min walk, then 3 rounds of 5 min jog + 3 min walk. Cool down 5 min walk.",
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "focus": "Longer blocks",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "walkRun",
+            "title": "Run/walk blocks",
+            "details": "Warm up 5 min walk, then 2 rounds of 10 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "walkRun",
+            "title": "Run/walk blocks",
+            "details": "Warm up 5 min walk, then 2 rounds of 10 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "walkRun",
+            "title": "Run/walk blocks",
+            "details": "Warm up 5 min walk, then 2 rounds of 10 min jog + 2 min walk. Cool down 5 min walk.",
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 7,
+        "focus": "Continuous running",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Continuous run",
+            "details": "Warm up 5 min walk, then run 25 minutes at an easy, conversational pace. Cool down 5 min walk.",
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Continuous run",
+            "details": "Warm up 5 min walk, then run 25 minutes at an easy, conversational pace. Cool down 5 min walk.",
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Continuous run",
+            "details": "Warm up 5 min walk, then run 25 minutes at an easy, conversational pace. Cool down 5 min walk.",
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "focus": "Almost there",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Continuous run",
+            "details": "Warm up 5 min walk, then run 28 minutes at an easy, conversational pace. Cool down 5 min walk.",
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Continuous run",
+            "details": "Warm up 5 min walk, then run 28 minutes at an easy, conversational pace. Cool down 5 min walk.",
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Continuous run",
+            "details": "Warm up 5 min walk, then run 28 minutes at an easy, conversational pace. Cool down 5 min walk.",
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      },
+      {
+        "week": 9,
+        "focus": "5K continuous run",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "5K continuous run",
+            "details": "Warm up 5 min walk, then run 30 minutes (about 5 km) at an easy pace. Cool down 5 min walk.",
+            "durationMinutes": 30,
+            "distanceKm": 5
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "5K continuous run",
+            "details": "Warm up 5 min walk, then run 30 minutes (about 5 km) at an easy pace. Cool down 5 min walk.",
+            "durationMinutes": 30,
+            "distanceKm": 5
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "5K continuous run",
+            "details": "Warm up 5 min walk, then run 30 minutes (about 5 km) at an easy pace. Cool down 5 min walk.",
+            "durationMinutes": 30,
+            "distanceKm": 5
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest or easy walk",
+            "details": "Rest and recover, or take a relaxed 20-30 minute walk if you feel good."
+          }
+        ]
+      }
+    ]
+  },
+  "run_5k": {
+    "title": "5K Builder",
+    "subtitle": "Turn a 20-minute jog into a confident 5K.",
+    "description": "Six weeks of intervals, easy runs and a weekend long run that finish with a 5K race-day effort. Ideal once you can run 20 minutes without stopping.",
+    "level": "beginner",
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "distanceLabel": "5K",
+    "sortOrder": 2,
+    "schedule": [
+      {
+        "week": 1,
+        "focus": "Find your pace",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Track intervals",
+            "details": "Warm up 10 min easy, then 6 x 400m at a controlled hard effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 3,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Easy conversational run. Focus on relaxed shoulders and quick, light steps.",
+            "distanceKm": 3,
+            "durationMinutes": 22
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 4,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "focus": "Add a little distance",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Track intervals",
+            "details": "Warm up 10 min easy, then 8 x 400m with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 4,
+            "durationMinutes": 36
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 3.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 5,
+            "durationMinutes": 37
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "focus": "Build endurance",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 5 x 800m at 5K effort with 2 min easy jog between. Cool down 5 min.",
+            "distanceKm": 4.5,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 3.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 5.5,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Relaxed intervals",
+            "details": "Warm up 10 min easy, then 6 x 400m at a steady effort with 200m walk-jog recovery. Cool down 5 min.",
+            "distanceKm": 3,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Very easy recovery run. Keep your breathing comfortable the whole way.",
+            "distanceKm": 3,
+            "durationMinutes": 22
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Comfortable distance at an easy pace — no need to push today.",
+            "distanceKm": 4.5,
+            "durationMinutes": 33
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "focus": "Peak week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 4 x 1 km at 5K effort with 2 min jog recovery. Cool down 5 min.",
+            "distanceKm": 4.5,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Longest run",
+            "details": "Your longest run of the plan. Stay relaxed, take water and keep the effort easy.",
+            "distanceKm": 7,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "focus": "Taper and race",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Sharpener intervals",
+            "details": "Warm up 10 min easy, then 4 x 400m at 5K effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 2.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Shakeout jog",
+            "details": "Very short easy jog to keep the legs fresh. Finish with 4 x 20s strides.",
+            "distanceKm": 2,
+            "durationMinutes": 15
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "5K race day",
+            "details": "Warm up 10-15 min easy with a few strides. Run 5K at a controlled hard effort you can hold to the finish.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      }
+    ]
+  },
+  "run_10k": {
+    "title": "10K Build",
+    "subtitle": "Four runs a week to your first fast 10K.",
+    "description": "Eight weeks mixing intervals, tempo work and a progressive long run. Cutback weeks keep you fresh before a taper into race day.",
+    "level": "intermediate",
+    "weeks": 8,
+    "daysPerWeek": 4,
+    "distanceLabel": "10K",
+    "sortOrder": 3,
+    "schedule": [
+      {
+        "week": 1,
+        "focus": "Settle into the rhythm",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Track intervals",
+            "details": "Warm up 10 min easy, then 5 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 2 km at a comfortably hard tempo pace. Cool down 10 min easy.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 6,
+            "durationMinutes": 42
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "focus": "Stronger efforts",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Track intervals",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4.5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 3 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 7,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "focus": "Build the engine",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 4 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 45
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 5.5,
+            "durationMinutes": 33
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 8,
+            "durationMinutes": 55
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Relaxed intervals",
+            "details": "Warm up 10 min easy, then 5 x 400m at a steady effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 3.5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 28
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Easy tempo",
+            "details": "Warm up 10 min easy, then 2 km at a comfortable tempo effort. Cool down 10 min easy.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Keep the effort easy and enjoy the shorter distance this week.",
+            "distanceKm": 6,
+            "durationMinutes": 42
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "focus": "Push the pace",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6.5,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4.5 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 36
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 9,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "focus": "Go longer",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 45
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5.5,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 5 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 6.5,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 10,
+            "durationMinutes": 66
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 7,
+        "focus": "Peak week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "intervals",
+            "title": "Cruise intervals",
+            "details": "Warm up 10 min easy, then 4 x 1 km at a controlled hard effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5,
+            "durationMinutes": 42
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5.5,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Peak long run",
+            "details": "Your last big run before race week. Keep it smooth and finish with energy in the tank.",
+            "distanceKm": 10,
+            "durationMinutes": 65
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "focus": "Taper and race",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy taper run",
+            "details": "Short and relaxed. Keep the legs turning over without any strain.",
+            "distanceKm": 3,
+            "durationMinutes": 20
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Race-week strides",
+            "details": "Warm up 10 min easy, then 4 x 400m at 10K effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 2.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "run",
+            "title": "Shakeout jog",
+            "details": "Easy shakeout with 4 x 20s strides to stay sharp.",
+            "distanceKm": 2,
+            "durationMinutes": 15
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "10K race day",
+            "details": "Warm up 10-15 min easy with a few strides. Run 10K at an even, controlled hard effort and finish strong.",
+            "distanceKm": 10,
+            "durationMinutes": 55
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      }
+    ]
+  },
+  "run_half": {
+    "title": "Half Marathon",
+    "subtitle": "Twelve weeks to 21.1 km with confidence.",
+    "description": "Five runs a week combining intervals, tempo work, easy mileage and a progressive long run. Includes cutback weeks and a two-week taper into race day.",
+    "level": "advanced",
+    "weeks": 12,
+    "daysPerWeek": 5,
+    "distanceLabel": "21.1K",
+    "sortOrder": 4,
+    "schedule": [
+      {
+        "week": 1,
+        "focus": "Base building",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Track intervals",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 3 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 8,
+            "durationMinutes": 52
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "focus": "Find your rhythm",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 4 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 10,
+            "durationMinutes": 64
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "focus": "Longer efforts",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 7,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 12,
+            "durationMinutes": 75
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Relaxed intervals",
+            "details": "Warm up 10 min easy, then 5 x 400m at a steady effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 3.5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Easy tempo",
+            "details": "Warm up 10 min easy, then 3 km at a comfortable tempo effort. Cool down 10 min easy.",
+            "distanceKm": 5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Shorter and easy — let the body adapt to the first block of training.",
+            "distanceKm": 8,
+            "durationMinutes": 52
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "focus": "Back to work",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 7,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 12,
+            "durationMinutes": 75
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "focus": "Strength block",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "1200m repeats",
+            "details": "Warm up 10 min easy, then 4 x 1200m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6.5,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 5 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 8,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 14,
+            "durationMinutes": 86
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 7,
+        "focus": "Climb the mileage",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 5 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 8,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 16,
+            "durationMinutes": 96
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Strides session",
+            "details": "Warm up 10 min easy, then 6 x 400m relaxed with 200m walk recovery. Cool down 5 min.",
+            "distanceKm": 4,
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Easy tempo",
+            "details": "Warm up 10 min easy, then 3 km at a comfortable tempo effort. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Keep it easy and smooth. Next week the mileage climbs again.",
+            "distanceKm": 10,
+            "durationMinutes": 64
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 9,
+        "focus": "Big weeks begin",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "1200m repeats",
+            "details": "Warm up 10 min easy, then 4 x 1200m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6.5,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 9,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 16,
+            "durationMinutes": 96
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 10,
+        "focus": "Peak week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 9,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Peak long run",
+            "details": "Your longest run before the race. Practise race-day fuelling and stay controlled.",
+            "distanceKm": 18,
+            "durationMinutes": 110
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "focus": "Taper begins",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Sharpener intervals",
+            "details": "Warm up 10 min easy, then 5 x 400m at 10K effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 3.5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Taper long run",
+            "details": "Shorter long run at an easy effort. Let the fitness settle in.",
+            "distanceKm": 12,
+            "durationMinutes": 75
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      },
+      {
+        "week": 12,
+        "focus": "Race week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy taper run",
+            "details": "Short, easy and relaxed. Resist the urge to run faster.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Race-week strides",
+            "details": "Warm up 10 min easy, then 4 x 400m at 10K effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 2.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "run",
+            "title": "Shakeout jog",
+            "details": "Easy shakeout with 4 x 20s strides to stay sharp.",
+            "distanceKm": 3,
+            "durationMinutes": 20
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "run",
+            "title": "Pre-race shakeout",
+            "details": "Very short and relaxed. Keep the legs fresh for tomorrow.",
+            "distanceKm": 2,
+            "durationMinutes": 15
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "longRun",
+            "title": "Half marathon race day",
+            "details": "Warm up 10-15 min easy with a few strides. Run 21.1 km at a controlled, even effort and finish strong.",
+            "distanceKm": 21.1,
+            "durationMinutes": 130
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          }
+        ]
+      }
+    ]
+  },
+  "run_marathon": {
+    "title": "Marathon",
+    "subtitle": "Sixteen weeks to 42.2 km.",
+    "description": "Six runs a week with intervals, tempo, easy mileage and a long run that builds to 32 km before a three-week taper into race day. Built for runners with a solid half-marathon base.",
+    "level": "advanced",
+    "weeks": 16,
+    "daysPerWeek": 6,
+    "distanceLabel": "42.2K",
+    "sortOrder": 5,
+    "schedule": [
+      {
+        "week": 1,
+        "focus": "Marathon base",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 5 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 5.5,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 3 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 12,
+            "durationMinutes": 75
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "focus": "Build the base",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 7,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 14,
+            "durationMinutes": 86
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "focus": "Steady progress",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 8,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 16,
+            "durationMinutes": 96
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Relaxed intervals",
+            "details": "Warm up 10 min easy, then 5 x 400m at a steady effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 3.5,
+            "durationMinutes": 30
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Easy tempo",
+            "details": "Warm up 10 min easy, then 3 km at a comfortable tempo effort. Cool down 10 min easy.",
+            "distanceKm": 6,
+            "durationMinutes": 35
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Shorter and easy. Absorb the first block of training and stay fresh.",
+            "distanceKm": 12,
+            "durationMinutes": 75
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "focus": "Back to building",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 5 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 9,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 18,
+            "durationMinutes": 105
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "focus": "Longer and stronger",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "1200m repeats",
+            "details": "Warm up 10 min easy, then 4 x 1200m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6.5,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 10,
+            "durationMinutes": 52
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 20,
+            "durationMinutes": 115
+          }
+        ]
+      },
+      {
+        "week": 7,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at a steady effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 9,
+            "durationMinutes": 55
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 10,
+            "durationMinutes": 52
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Easy effort and shorter distance. Recovery is the goal this week.",
+            "distanceKm": 16,
+            "durationMinutes": 96
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "focus": "Peak block begins",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 10,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 11,
+            "durationMinutes": 56
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 22,
+            "durationMinutes": 125
+          }
+        ]
+      },
+      {
+        "week": 9,
+        "focus": "High mileage",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "1200m repeats",
+            "details": "Warm up 10 min easy, then 4 x 1200m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6.5,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 10,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 12,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 24,
+            "durationMinutes": 135
+          }
+        ]
+      },
+      {
+        "week": 10,
+        "focus": "Recovery week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Strides session",
+            "details": "Warm up 10 min easy, then 5 x 400m relaxed with 200m walk recovery. Cool down 5 min.",
+            "distanceKm": 4,
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Easy tempo",
+            "details": "Warm up 10 min easy, then 4 km at a comfortable tempo effort. Cool down 10 min easy.",
+            "distanceKm": 8,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Relaxed long run",
+            "details": "Keep it easy and shorter than last week. The big weeks are coming.",
+            "distanceKm": 18,
+            "durationMinutes": 105
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "focus": "Big push",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 10,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 12,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 26,
+            "durationMinutes": 145
+          }
+        ]
+      },
+      {
+        "week": 12,
+        "focus": "Peak volume",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Kilometre repeats",
+            "details": "Warm up 10 min easy, then 5 x 1 km at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 10,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 6 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 12,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Long run",
+            "details": "Steady, comfortable effort. Start slower than you think you need to and finish strong. Practise drinking and fuelling on the run.",
+            "distanceKm": 28,
+            "durationMinutes": 155
+          }
+        ]
+      },
+      {
+        "week": 13,
+        "focus": "Peak long run",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "800m repeats",
+            "details": "Warm up 10 min easy, then 6 x 800m at 10K effort with 2 min easy jog recovery. Cool down 5 min.",
+            "distanceKm": 6,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 10,
+            "durationMinutes": 60
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 5 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 10,
+            "durationMinutes": 52
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Peak 32 km long run",
+            "details": "Your longest run of the plan. Practise race-day fuelling, pacing and gear at an easy effort.",
+            "distanceKm": 32,
+            "durationMinutes": 175
+          }
+        ]
+      },
+      {
+        "week": 14,
+        "focus": "Taper begins",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 7,
+            "durationMinutes": 44
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Relaxed intervals",
+            "details": "Warm up 10 min easy, then 5 x 400m at a steady effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 4,
+            "durationMinutes": 34
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 8,
+            "durationMinutes": 50
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 4 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 9,
+            "durationMinutes": 48
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Taper long run",
+            "details": "Shorter long run at an easy, controlled effort. Let the fitness settle in.",
+            "distanceKm": 20,
+            "durationMinutes": 115
+          }
+        ]
+      },
+      {
+        "week": 15,
+        "focus": "Taper and sharpen",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Sharpener intervals",
+            "details": "Warm up 10 min easy, then 4 x 400m at 10K effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 2.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy run",
+            "details": "Conversational pace — you should be able to speak in full sentences. Keep it relaxed and finish with 4 x 20s relaxed strides.",
+            "distanceKm": 6,
+            "durationMinutes": 38
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "tempo",
+            "title": "Tempo run",
+            "details": "Warm up 10 min easy, then 3 km at tempo pace. Cool down 10 min easy.",
+            "distanceKm": 7,
+            "durationMinutes": 40
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Relaxed, short run to add easy mileage. Keep it conversational.",
+            "distanceKm": 5,
+            "durationMinutes": 32
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Taper long run",
+            "details": "Last longer run before race day. Keep it comfortable and relaxed.",
+            "distanceKm": 12,
+            "durationMinutes": 75
+          }
+        ]
+      },
+      {
+        "week": 16,
+        "focus": "Marathon race week",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "type": "run",
+            "title": "Easy taper run",
+            "details": "Very easy and relaxed. Resist the urge to add extra miles.",
+            "distanceKm": 4,
+            "durationMinutes": 26
+          },
+          {
+            "dayOfWeek": 2,
+            "type": "intervals",
+            "title": "Race-week strides",
+            "details": "Warm up 10 min easy, then 4 x 400m at 10K effort with 200m easy jog recovery. Cool down 5 min.",
+            "distanceKm": 2.5,
+            "durationMinutes": 25
+          },
+          {
+            "dayOfWeek": 3,
+            "type": "run",
+            "title": "Easy shakeout",
+            "details": "Short, easy shakeout. Focus on good form and rest.",
+            "distanceKm": 3,
+            "durationMinutes": 20
+          },
+          {
+            "dayOfWeek": 4,
+            "type": "run",
+            "title": "Race-week shakeout",
+            "details": "Short and easy with 4 x 20s strides to stay sharp.",
+            "distanceKm": 3,
+            "durationMinutes": 20
+          },
+          {
+            "dayOfWeek": 5,
+            "type": "rest",
+            "title": "Rest day",
+            "details": "Rest, hydrate and let your legs absorb the training."
+          },
+          {
+            "dayOfWeek": 6,
+            "type": "run",
+            "title": "Pre-race shakeout",
+            "details": "Very short and relaxed the day before the marathon. Keep the legs fresh.",
+            "distanceKm": 3,
+            "durationMinutes": 20
+          },
+          {
+            "dayOfWeek": 7,
+            "type": "longRun",
+            "title": "Marathon race day",
+            "details": "Warm up 10-15 min easy with a few strides. Run 42.2 km at a controlled, even effort. Start slower than goal pace and fuel early.",
+            "distanceKm": 42.2,
+            "durationMinutes": 270
+          }
+        ]
+      }
+    ]
+  }
+}
