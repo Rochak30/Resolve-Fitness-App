@@ -1,0 +1,14 @@
+{
+  "name": "resolve-seed-running-programs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Admin seed for the shared running_programs Firestore catalog.",
+  "scripts": {
+    "generate": "node generate_seed.js",
+    "seed": "node seed_running_programs.js",
+    "dry-run": "node seed_running_programs.js --dry-run"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
