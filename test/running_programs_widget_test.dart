@@ -33,9 +33,8 @@ Widget _app({
       debugShowCheckedModeBanner: false,
       theme: ThemeData(fontFamily: 'PlusJakartaSans'),
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
       home: home,
@@ -64,11 +63,7 @@ Future<void> _pumpList(
 }) async {
   await _setSurface(tester, size);
   await tester.pumpWidget(
-    _app(
-      vm: vm,
-      initialRoute: AppRoutes.runningPrograms,
-      textScale: textScale,
-    ),
+    _app(vm: vm, initialRoute: AppRoutes.runningPrograms, textScale: textScale),
   );
   await tester.pumpAndSettle();
 }
@@ -99,11 +94,7 @@ Future<void> _pumpDetail(
 Finder _toggle(int week, int day) =>
     find.byKey(ValueKey('running-toggle-w$week-d$day'));
 
-Future<void> _tapToggle(
-  WidgetTester tester,
-  int week,
-  int day,
-) async {
+Future<void> _tapToggle(WidgetTester tester, int week, int day) async {
   final finder = _toggle(week, day);
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
@@ -191,7 +182,7 @@ void main() {
       expect(find.text('Refresh'), findsOneWidget);
     });
 
-    testWidgets('lists seeded programs with level filters', (tester) async {
+    testWidgets('lists bundled programs with level filters', (tester) async {
       final backend = InMemoryRunningProgramBackend(userId: 'user-1');
       final vm = _vmFor(backend);
       await _pumpList(tester, vm);
@@ -240,7 +231,7 @@ void main() {
     testWidgets('shows a friendly message when a level has no programs', (
       tester,
     ) async {
-      final beginnerOnly = loadSeedRunningPrograms()
+      final beginnerOnly = loadTestRunningPrograms()
           .where((p) => p.level.name == 'beginner')
           .toList();
       final backend = InMemoryRunningProgramBackend(
@@ -252,10 +243,7 @@ void main() {
 
       await tester.tap(find.text('Advanced'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('No advanced running programs yet.'),
-        findsOneWidget,
-      );
+      expect(find.text('No advanced running programs yet.'), findsOneWidget);
 
       await tester.tap(find.text('Show all levels'));
       await tester.pumpAndSettle();
@@ -276,7 +264,12 @@ void main() {
           RunningProgram.sessionKey(
             c25k.schedule[0].weekNumber,
             c25k.schedule[0].days.firstWhere((d) => !d.isRestDay).dayOfWeek,
-          ): DateTime(2026, 1, 1, 10),
+          ): DateTime(
+            2026,
+            1,
+            1,
+            10,
+          ),
         },
       );
       backend.progressFor('user-1')['run_5k'] = RunningProgress(
@@ -286,17 +279,19 @@ void main() {
           RunningProgram.sessionKey(
             fiveK.schedule[0].weekNumber,
             fiveK.schedule[0].days.firstWhere((d) => !d.isRestDay).dayOfWeek,
-          ): DateTime(2026, 1, 2, 10),
+          ): DateTime(
+            2026,
+            1,
+            2,
+            10,
+          ),
         },
       );
       final vm = _vmFor(backend);
       await _pumpList(tester, vm);
 
       expect(find.text('Active · 1 of 27 sessions'), findsOneWidget);
-      expect(
-        find.text('1 of 18 sessions saved · paused'),
-        findsOneWidget,
-      );
+      expect(find.text('1 of 18 sessions saved · paused'), findsOneWidget);
     });
   });
 
@@ -308,7 +303,10 @@ void main() {
       final vm = _vmFor(backend);
       await _setSurface(tester, const Size(390, 844));
       await tester.pumpWidget(
-        _app(vm: vm, home: const Scaffold(body: RunningProgramsCard())),
+        _app(
+          vm: vm,
+          home: const Scaffold(body: RunningProgramsCard()),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -342,158 +340,141 @@ void main() {
       expect(find.text('Live run tracking'), findsOneWidget);
     });
 
-    testWidgets(
-      'start, mark sessions, leave and resume keep progress saved',
-      (tester) async {
-        final backend = InMemoryRunningProgramBackend(userId: 'user-1');
-        final vm = _vmFor(backend);
-        final program = backend.catalog.firstWhere(
-          (p) => p.id == 'run_c25k',
-        );
-        final firstDay = program.schedule.first.days.firstWhere(
-          (d) => !d.isRestDay,
-        );
-        final restDay = program.schedule.first.days.firstWhere(
-          (d) => d.isRestDay,
-        );
-        await _pumpDetail(tester, vm, program);
+    testWidgets('start, mark sessions, leave and resume keep progress saved', (
+      tester,
+    ) async {
+      final backend = InMemoryRunningProgramBackend(userId: 'user-1');
+      final vm = _vmFor(backend);
+      final program = backend.catalog.firstWhere((p) => p.id == 'run_c25k');
+      final firstDay = program.schedule.first.days.firstWhere(
+        (d) => !d.isRestDay,
+      );
+      final restDay = program.schedule.first.days.firstWhere(
+        (d) => d.isRestDay,
+      );
+      await _pumpDetail(tester, vm, program);
 
-        expect(find.text('Not started'), findsOneWidget);
-        expect(find.text('Start program'), findsOneWidget);
-        expect(find.text('0 of 27 sessions completed'), findsOneWidget);
-        expect(find.text('Week 1'), findsOneWidget);
-        expect(find.text(firstDay.title), findsWidgets);
+      expect(find.text('Not started'), findsOneWidget);
+      expect(find.text('Start program'), findsOneWidget);
+      expect(find.text('0 of 27 sessions completed'), findsOneWidget);
+      expect(find.text('Week 1'), findsOneWidget);
+      expect(find.text(firstDay.title), findsWidgets);
 
-        // Starting a fresh program needs no confirmation dialog.
-        await tester.tap(find.byKey(const Key('start-program-button')));
-        await tester.pumpAndSettle();
-        expect(find.text('Started Couch to 5K.'), findsOneWidget);
-        expect(find.text('Active'), findsOneWidget);
-        expect(find.byKey(const Key('leave-program-button')), findsOneWidget);
-        expect(backend.activeFor('user-1'), 'run_c25k');
-        expect(backend.progressFor('user-1')['run_c25k'], isNotNull);
+      // Starting a fresh program needs no confirmation dialog.
+      await tester.tap(find.byKey(const Key('start-program-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Started Couch to 5K.'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
+      expect(find.byKey(const Key('leave-program-button')), findsOneWidget);
+      expect(backend.activeFor('user-1'), 'run_c25k');
+      expect(backend.progressFor('user-1')['run_c25k'], isNotNull);
 
-        // Rest days cannot be toggled.
-        expect(_toggle(1, restDay.dayOfWeek), findsNothing);
+      // Rest days cannot be toggled.
+      expect(_toggle(1, restDay.dayOfWeek), findsNothing);
 
-        // Mark the first training day complete.
-        final firstToggle = _toggle(1, firstDay.dayOfWeek);
-        await tester.ensureVisible(firstToggle);
-        await tester.pumpAndSettle();
-        expect(
-          find.descendant(
-            of: firstToggle,
-            matching: find.byIcon(Icons.radio_button_unchecked_rounded),
-          ),
-          findsOneWidget,
-        );
-        await _tapToggle(tester, 1, firstDay.dayOfWeek);
+      // Mark the first training day complete.
+      final firstToggle = _toggle(1, firstDay.dayOfWeek);
+      await tester.ensureVisible(firstToggle);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: firstToggle,
+          matching: find.byIcon(Icons.radio_button_unchecked_rounded),
+        ),
+        findsOneWidget,
+      );
+      await _tapToggle(tester, 1, firstDay.dayOfWeek);
 
-        await _scrollToText(tester, '1 of 27 sessions completed');
-        expect(find.text('1 of 27 sessions completed'), findsOneWidget);
-        expect(find.textContaining('Next up: Week 1'), findsOneWidget);
-        expect(vm.isCompleted('run_c25k', 'w1d1'), isTrue);
-        expect(
-          backend
-              .progressFor('user-1')['run_c25k']!
-              .completedCount,
-          1,
-        );
-        expect(
-          find.descendant(
-            of: _toggle(1, firstDay.dayOfWeek),
-            matching: find.byIcon(Icons.check_circle_rounded),
-          ),
-          findsOneWidget,
-        );
+      await _scrollToText(tester, '1 of 27 sessions completed');
+      expect(find.text('1 of 27 sessions completed'), findsOneWidget);
+      expect(find.textContaining('Next up: Week 1'), findsOneWidget);
+      expect(vm.isCompleted('run_c25k', 'w1d1'), isTrue);
+      expect(backend.progressFor('user-1')['run_c25k']!.completedCount, 1);
+      expect(
+        find.descendant(
+          of: _toggle(1, firstDay.dayOfWeek),
+          matching: find.byIcon(Icons.check_circle_rounded),
+        ),
+        findsOneWidget,
+      );
 
-        // Toggle back off and on again.
-        await _tapToggle(tester, 1, firstDay.dayOfWeek);
-        await _scrollToText(tester, '0 of 27 sessions completed');
-        expect(find.text('0 of 27 sessions completed'), findsOneWidget);
-        expect(backend.progressFor('user-1')['run_c25k']!.completedCount, 0);
+      // Toggle back off and on again.
+      await _tapToggle(tester, 1, firstDay.dayOfWeek);
+      await _scrollToText(tester, '0 of 27 sessions completed');
+      expect(find.text('0 of 27 sessions completed'), findsOneWidget);
+      expect(backend.progressFor('user-1')['run_c25k']!.completedCount, 0);
 
-        await _tapToggle(tester, 1, firstDay.dayOfWeek);
-        await _scrollToText(tester, '1 of 27 sessions completed');
-        expect(find.text('1 of 27 sessions completed'), findsOneWidget);
+      await _tapToggle(tester, 1, firstDay.dayOfWeek);
+      await _scrollToText(tester, '1 of 27 sessions completed');
+      expect(find.text('1 of 27 sessions completed'), findsOneWidget);
 
-        // Leaving warns first; cancel keeps the program active.
-        await tester.tap(find.byKey(const Key('leave-program-button')));
-        await tester.pumpAndSettle();
-        expect(find.text('Leave Couch to 5K?'), findsOneWidget);
-        expect(
-          find.textContaining('Your progress is saved'),
-          findsOneWidget,
-        );
-        await tester.tap(find.text('Cancel'));
-        await tester.pumpAndSettle();
-        expect(find.text('Leave Couch to 5K?'), findsNothing);
-        expect(backend.activeFor('user-1'), 'run_c25k');
+      // Leaving warns first; cancel keeps the program active.
+      await tester.tap(find.byKey(const Key('leave-program-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave Couch to 5K?'), findsOneWidget);
+      expect(find.textContaining('Your progress is saved'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave Couch to 5K?'), findsNothing);
+      expect(backend.activeFor('user-1'), 'run_c25k');
 
-        // Confirming leave clears only the active pointer.
-        await tester.tap(find.byKey(const Key('leave-program-button')));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Leave'));
-        await tester.pumpAndSettle();
-        expect(
-          find.text('Left Couch to 5K. Your progress is saved.'),
-          findsOneWidget,
-        );
-        await _scrollToText(tester, '1 of 27 sessions completed');
-        expect(find.text('Paused'), findsOneWidget);
-        expect(find.text('1 of 27 sessions completed'), findsOneWidget);
-        expect(find.text('Resume program'), findsOneWidget);
-        expect(backend.activeFor('user-1'), isNull);
-        expect(
-          backend.progressFor('user-1')['run_c25k']!.completedCount,
-          1,
-        );
-        // Sessions are read-only while the program is paused.
-        expect(_toggle(1, firstDay.dayOfWeek), findsNothing);
+      // Confirming leave clears only the active pointer.
+      await tester.tap(find.byKey(const Key('leave-program-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Leave'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Left Couch to 5K. Your progress is saved.'),
+        findsOneWidget,
+      );
+      await _scrollToText(tester, '1 of 27 sessions completed');
+      expect(find.text('Paused'), findsOneWidget);
+      expect(find.text('1 of 27 sessions completed'), findsOneWidget);
+      expect(find.text('Resume program'), findsOneWidget);
+      expect(backend.activeFor('user-1'), isNull);
+      expect(backend.progressFor('user-1')['run_c25k']!.completedCount, 1);
+      // Sessions are read-only while the program is paused.
+      expect(_toggle(1, firstDay.dayOfWeek), findsNothing);
 
-        // Resuming warns first; cancel keeps it paused.
-        await tester.tap(find.byKey(const Key('start-program-button')));
-        await tester.pumpAndSettle();
-        expect(find.text('Resume Couch to 5K?'), findsOneWidget);
-        expect(
-          find.textContaining('You have completed 1 of 27 sessions.'),
-          findsOneWidget,
-        );
-        await tester.tap(find.text('Cancel'));
-        await tester.pumpAndSettle();
-        expect(backend.activeFor('user-1'), isNull);
+      // Resuming warns first; cancel keeps it paused.
+      await tester.tap(find.byKey(const Key('start-program-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Resume Couch to 5K?'), findsOneWidget);
+      expect(
+        find.textContaining('You have completed 1 of 27 sessions.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(backend.activeFor('user-1'), isNull);
 
-        // Confirm resume; saved progress is untouched.
-        await tester.tap(find.byKey(const Key('start-program-button')));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Resume'));
-        await tester.pumpAndSettle();
-        expect(find.text('Resumed Couch to 5K.'), findsOneWidget);
-        expect(find.text('Active'), findsOneWidget);
-        await _scrollToText(tester, '1 of 27 sessions completed');
-        expect(find.text('1 of 27 sessions completed'), findsOneWidget);
-        expect(backend.activeFor('user-1'), 'run_c25k');
-        expect(
-          backend.progressFor('user-1')['run_c25k']!.completedCount,
-          1,
-        );
+      // Confirm resume; saved progress is untouched.
+      await tester.tap(find.byKey(const Key('start-program-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resume'));
+      await tester.pumpAndSettle();
+      expect(find.text('Resumed Couch to 5K.'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
+      await _scrollToText(tester, '1 of 27 sessions completed');
+      expect(find.text('1 of 27 sessions completed'), findsOneWidget);
+      expect(backend.activeFor('user-1'), 'run_c25k');
+      expect(backend.progressFor('user-1')['run_c25k']!.completedCount, 1);
 
-        // The tracking placeholder is visible and clearly disabled.
-        final trackButton = find.widgetWithText(
-          OutlinedButton,
-          'Track run (coming soon)',
-        );
-        await tester.scrollUntilVisible(
-          trackButton,
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.pumpAndSettle();
-        expect(trackButton, findsOneWidget);
-        expect(tester.widget<OutlinedButton>(trackButton).onPressed, isNull);
-        expect(find.textContaining('coming soon'), findsWidgets);
-      },
-    );
+      // The tracking placeholder is visible and clearly disabled.
+      final trackButton = find.widgetWithText(
+        OutlinedButton,
+        'Track run (coming soon)',
+      );
+      await tester.scrollUntilVisible(
+        trackButton,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(trackButton, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(trackButton).onPressed, isNull);
+      expect(find.textContaining('coming soon'), findsWidgets);
+    });
 
     testWidgets(
       'starting another program asks to switch and pauses the old one',
@@ -594,57 +575,56 @@ void main() {
     ];
 
     for (final size in sizes) {
-      testWidgets('list and detail fit at ${size.width.toInt()}x${size.height.toInt()}', (
-        tester,
-      ) async {
-        final backend = InMemoryRunningProgramBackend(userId: 'user-1');
-        backend.activeByUser['user-1'] = 'run_c25k';
-        backend.progressFor('user-1')['run_c25k'] = RunningProgress(
-          programId: 'run_c25k',
-          startedAt: DateTime(2026, 1, 1),
-          completedSessions: {'w1d1': DateTime(2026, 1, 1, 9)},
-        );
-        final vm = _vmFor(backend);
+      testWidgets(
+        'list and detail fit at ${size.width.toInt()}x${size.height.toInt()}',
+        (tester) async {
+          final backend = InMemoryRunningProgramBackend(userId: 'user-1');
+          backend.activeByUser['user-1'] = 'run_c25k';
+          backend.progressFor('user-1')['run_c25k'] = RunningProgress(
+            programId: 'run_c25k',
+            startedAt: DateTime(2026, 1, 1),
+            completedSessions: {'w1d1': DateTime(2026, 1, 1, 9)},
+          );
+          final vm = _vmFor(backend);
 
-        await _pumpList(tester, vm, size: size);
-        expect(tester.takeException(), isNull);
-        expect(find.text('Couch to 5K'), findsOneWidget);
+          await _pumpList(tester, vm, size: size);
+          expect(tester.takeException(), isNull);
+          expect(find.text('Couch to 5K'), findsOneWidget);
 
-        await tester.scrollUntilVisible(
-          find.text('Marathon'),
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        expect(find.text('Marathon'), findsOneWidget);
+          await tester.scrollUntilVisible(
+            find.text('Marathon'),
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.text('Marathon'), findsOneWidget);
 
-        final program = backend.catalog.firstWhere(
-          (p) => p.id == 'run_c25k',
-        );
-        await _pumpDetail(tester, vm, program, size: size);
-        expect(tester.takeException(), isNull);
-        expect(find.text('Couch to 5K'), findsOneWidget);
+          final program = backend.catalog.firstWhere((p) => p.id == 'run_c25k');
+          await _pumpDetail(tester, vm, program, size: size);
+          expect(tester.takeException(), isNull);
+          expect(find.text('Couch to 5K'), findsOneWidget);
 
-        await tester.scrollUntilVisible(
-          find.text('1 of 27 sessions completed'),
-          150,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        expect(find.text('1 of 27 sessions completed'), findsOneWidget);
+          await tester.scrollUntilVisible(
+            find.text('1 of 27 sessions completed'),
+            150,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.text('1 of 27 sessions completed'), findsOneWidget);
 
-        await tester.scrollUntilVisible(
-          find.text('Week 9'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        expect(find.text('Week 9'), findsOneWidget);
-        expect(find.byKey(const Key('leave-program-button')), findsOneWidget);
-      });
+          await tester.scrollUntilVisible(
+            find.text('Week 9'),
+            250,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.text('Week 9'), findsOneWidget);
+          expect(find.byKey(const Key('leave-program-button')), findsOneWidget);
+        },
+      );
     }
 
     testWidgets('detail fits at 320x568 with large text', (tester) async {

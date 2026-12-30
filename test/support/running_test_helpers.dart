@@ -1,30 +1,16 @@
-﻿import 'dart:convert';
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:resolve/model/running_program.dart';
 import 'package:resolve/model/running_progress.dart';
+import 'package:resolve/repository/bundled_running_program_catalog.dart';
 import 'package:resolve/repository/running_program_backend.dart';
 
-List<RunningProgram> loadSeedRunningPrograms() {
+List<RunningProgram> loadTestRunningPrograms() {
   final raw = File('test_data/running_programs.json').readAsStringSync();
-  final decoded = json.decode(raw) as Map<String, dynamic>;
-  final programs = <RunningProgram>[];
-  for (final entry in decoded.entries) {
-    programs.add(
-      RunningProgram.fromMap(
-        entry.key,
-        Map<String, dynamic>.from(entry.value as Map),
-      ),
-    );
-  }
-  programs.sort((a, b) {
-    final order = a.sortOrder.compareTo(b.sortOrder);
-    return order != 0 ? order : a.title.compareTo(b.title);
-  });
-  return programs;
+  return parseRunningProgramsCatalog(raw);
 }
 
-/// In-memory [RunningProgramBackend] mirroring the Firestore layout per user.
+/// In-memory [RunningProgramBackend] mirroring the per-user data layout.
 class InMemoryRunningProgramBackend implements RunningProgramBackend {
   @override
   String? userId;
@@ -44,7 +30,7 @@ class InMemoryRunningProgramBackend implements RunningProgramBackend {
   InMemoryRunningProgramBackend({
     this.userId = 'user-1',
     List<RunningProgram>? catalog,
-  }) : catalog = catalog ?? loadSeedRunningPrograms();
+  }) : catalog = catalog ?? loadTestRunningPrograms();
 
   Map<String, RunningProgress> progressFor(String uid) =>
       _progressByUser.putIfAbsent(uid, () => {});

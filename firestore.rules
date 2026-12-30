@@ -55,14 +55,6 @@ service cloud.firestore {
       allow create, update, delete: if signedIn();
     }
 
-    // ---- Shared running program catalog (admin-seeded only) ----
-    // Seeded by scripts/seed_running_programs with admin credentials.
-    // Signed-in users can read it; all client writes are denied.
-    match /running_programs/{programId} {
-      allow read: if signedIn();
-      allow create, update, delete: if false;
-    }
-
     // ---- Calisthenics session logs (volume / overload input) ----
     match /calisthenics_logs/{logId} {
       allow read: if signedIn()

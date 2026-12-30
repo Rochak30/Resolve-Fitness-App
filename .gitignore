@@ -48,10 +48,11 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Admin credentials and script dependencies (never commit service account keys)
+# Credentials (never commit service account keys)
 serviceAccount*.json
 service-account*.json
 *-firebase-adminsdk-*.json
 .env
-scripts/seed_running_programs/node_modules/
+
+# Rules test script dependencies
 scripts/rules_tests/node_modules/

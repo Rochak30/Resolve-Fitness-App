@@ -67,6 +67,7 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - test_data/running_programs.json
 
   # ---------- Fonts ----------
   fonts:

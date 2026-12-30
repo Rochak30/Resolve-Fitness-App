@@ -72,8 +72,6 @@ async function main() {
   const bob = env.authenticatedContext('bob').firestore();
   const anon = env.unauthenticatedContext().firestore();
 
-  const catalogDoc = (db, id = 'run_c25k') =>
-    doc(db, 'running_programs', id);
   const progressDoc = (db, uid, programId = 'run_c25k') =>
     doc(db, 'users', uid, 'running_progress', programId);
   const activeDoc = (db, uid, docId = 'current') =>
@@ -93,40 +91,6 @@ async function main() {
 
   try {
     await env.clearFirestore();
-
-    // Seed the catalog the way the admin script does (rules bypassed).
-    await env.withSecurityRulesDisabled(async (context) => {
-      await setDoc(catalogDoc(context.firestore()), {
-        title: 'Couch to 5K',
-        level: 'beginner',
-        weeks: 9,
-        daysPerWeek: 3,
-        schedule: [],
-      });
-    });
-
-    console.log('running_programs catalog');
-    await check('signed-in user can read a catalog program', () =>
-      assertSucceeds(getDoc(catalogDoc(alice))),
-    );
-    await check('signed-in user can list the catalog', () =>
-      assertSucceeds(getDocs(collection(alice, 'running_programs'))),
-    );
-    await check('signed-out user cannot read the catalog', () =>
-      assertFails(getDoc(catalogDoc(anon))),
-    );
-    await check('signed-out user cannot list the catalog', () =>
-      assertFails(getDocs(collection(anon, 'running_programs'))),
-    );
-    await check('signed-in user cannot create a catalog program', () =>
-      assertFails(setDoc(catalogDoc(alice, 'run_new'), { title: 'Injected' })),
-    );
-    await check('signed-in user cannot update a catalog program', () =>
-      assertFails(setDoc(catalogDoc(alice), { title: 'Tampered' })),
-    );
-    await check('signed-in user cannot delete a catalog program', () =>
-      assertFails(deleteDoc(catalogDoc(alice))),
-    );
 
     console.log('users/{uid}/running_progress');
     await check('owner can create own progress', () =>

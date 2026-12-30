@@ -3,16 +3,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:resolve/model/running_program.dart';
 import 'package:resolve/model/running_progress.dart';
+import 'package:resolve/repository/bundled_running_program_catalog.dart';
 import 'package:resolve/repository/running_program_backend.dart';
 
-/// Firestore layout for Running Programs:
-/// - `running_programs/{programId}` — shared catalog seeded by an admin
-///   script. Clients can only read it; rules deny all client writes.
+/// Storage for Running Programs:
+/// - The program catalog is bundled with the app as an asset.
 /// - `users/{uid}/running_progress/{programId}` — per-program progress.
 ///   Kept when leaving or switching programs.
 /// - `users/{uid}/running_active/current` — the single active program id.
 class FirestoreRunningProgramBackend implements RunningProgramBackend {
-  static const String catalogCollection = 'running_programs';
   static const String progressCollection = 'running_progress';
   static const String activeCollection = 'running_active';
   static const String activeDocId = 'current';
@@ -81,24 +80,7 @@ class FirestoreRunningProgramBackend implements RunningProgramBackend {
   }
 
   @override
-  Future<List<RunningProgram>> fetchCatalog() async {
-    final db = _requireDb();
-    final snapshot = await db.collection(catalogCollection).get();
-    final programs = <RunningProgram>[];
-    for (final doc in snapshot.docs) {
-      try {
-        programs.add(RunningProgram.fromMap(doc.id, doc.data()));
-      } on FormatException {
-        // Skip malformed catalog documents instead of failing the list.
-      }
-    }
-    programs.sort((a, b) {
-      final order = a.sortOrder.compareTo(b.sortOrder);
-      if (order != 0) return order;
-      return a.title.compareTo(b.title);
-    });
-    return List.unmodifiable(programs);
-  }
+  Future<List<RunningProgram>> fetchCatalog() => loadBundledRunningPrograms();
 
   @override
   Future<Map<String, RunningProgress>> fetchAllProgress() async {
