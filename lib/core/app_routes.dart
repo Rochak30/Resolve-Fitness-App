@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/model/calisthenics_program.dart';
 import 'package:resolve/model/home_workout.dart';
+import 'package:resolve/model/running_program.dart';
 import 'package:resolve/model/workout_program.dart';
 import 'package:resolve/model/workout_session.dart';
 import 'package:resolve/view/authentication/forgot_password_screen.dart';
@@ -28,6 +29,8 @@ import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/programs/program_details_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
+import 'package:resolve/view/running/running_program_detail_screen.dart';
+import 'package:resolve/view/running/running_programs_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
 import 'package:resolve/view/skills/skill_list_screen.dart';
 import 'package:resolve/view/templates/workout_templates_screen.dart';
@@ -71,6 +74,8 @@ class AppRoutes {
   static const String skillProgressions = '/skill-progressions';
   static const String hiitWorkouts = '/hiit-workouts';
   static const String hiitWorkoutDetail = '/hiit-workout-detail';
+  static const String runningPrograms = '/running-programs';
+  static const String runningProgramDetail = '/running-program-detail';
   static const String calisthenicsPrograms = '/calisthenics-programs';
   static const String calisthenicsDetail = '/calisthenics-detail';
   static const String calisthenicsLog = '/calisthenics-log';
@@ -107,6 +112,7 @@ class AppRoutes {
     workoutHistory: (context) => const WorkoutHistoryScreen(),
     skillProgressions: (context) => const SkillListScreen(),
     hiitWorkouts: (context) => const HiitWorkoutScreen(),
+    runningPrograms: (context) => const RunningProgramsScreen(),
     calisthenicsPrograms: (context) => const CalisthenicsScreen(),
     repTrackers: (context) => const RepTrackersHubScreen(),
   };
@@ -171,6 +177,15 @@ class AppRoutes {
           );
         }
         return _badArgs('HIIT workout details needs a workout.');
+      case runningProgramDetail:
+        final runningProgram = settings.arguments;
+        if (runningProgram is RunningProgram) {
+          return MaterialPageRoute(
+            builder: (_) => RunningProgramDetailScreen(program: runningProgram),
+            settings: settings,
+          );
+        }
+        return _badArgs('Running program details needs a program.');
       case calisthenicsDetail:
         final program = settings.arguments;
         if (program is CalisthenicsProgram) {

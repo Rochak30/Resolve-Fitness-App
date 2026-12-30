@@ -9,6 +9,7 @@ import 'package:resolve/repository/dashboard_repository_impl.dart';
 import 'package:resolve/repository/exercise_guide_repository_impl.dart';
 import 'package:resolve/repository/home_workout_repository_impl.dart';
 import 'package:resolve/repository/program_repository_impl.dart';
+import 'package:resolve/repository/running_program_repository_impl.dart';
 import 'package:resolve/repository/exercise_repository.dart';
 import 'package:resolve/repository/one_rep_max_repository.dart';
 import 'package:resolve/repository/one_rep_max_repository_impl.dart';
@@ -25,6 +26,7 @@ import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/one_rep_max_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
+import 'package:resolve/viewmodel/running_programs_viewmodel.dart';
 import 'package:resolve/viewmodel/skill_progression_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
 import 'package:resolve/viewmodel/workout_builder_viewmodel.dart';
@@ -115,6 +117,11 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) =>
               RepTrackerViewModel(repository: RepTrackerRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => RunningProgramsViewModel(
+            repository: RunningProgramRepositoryImpl(),
+          ),
         ),
         ChangeNotifierProvider(create: (_) => SkillProgressionViewModel()),
       ],

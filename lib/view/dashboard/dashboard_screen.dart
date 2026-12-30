@@ -10,6 +10,7 @@ import 'package:resolve/view/dashboard/widgets/dashboard_header.dart';
 import 'package:resolve/view/dashboard/widgets/gym_attendance_row.dart';
 import 'package:resolve/view/dashboard/widgets/quick_stats_row.dart';
 import 'package:resolve/view/dashboard/widgets/rep_tracker_entry_row.dart';
+import 'package:resolve/view/dashboard/widgets/running_programs_card.dart';
 import 'package:resolve/view/dashboard/widgets/section_header.dart';
 import 'package:resolve/view/dashboard/widgets/todays_meals_card.dart';
 import 'package:resolve/view/dashboard/widgets/weekly_calories_chart.dart';
@@ -141,6 +142,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             'Pick a goal and follow a weekly plan.',
             style: TextStyle(fontSize: 13, color: AppColors.grey),
           ),
+          const SizedBox(height: 12),
+          const RunningProgramsCard(),
           const SizedBox(height: 24),
 
           // ---------- My workout templates ----------
