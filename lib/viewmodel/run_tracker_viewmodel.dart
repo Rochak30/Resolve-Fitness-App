@@ -33,21 +33,27 @@ class RunTrackerViewModel extends ChangeNotifier {
   static const double minSaveDistanceMeters = 100.0;
   static const int minSaveDurationSeconds = 30;
   static const int _autosaveIntervalSeconds = 10;
+  static const int _rebaselineThreshold = 5;
+  static const Duration _stalePreStartGrace = Duration(seconds: 2);
+  static const Duration _staleMaxAge = Duration(seconds: 10);
 
   final LocationRepository _locationRepository;
   final RunRepository _runRepository;
   final ActiveRunStorage _activeRunStorage;
   final String? Function() _currentUserIdProvider;
+  final DateTime Function() _clock;
 
   RunTrackerViewModel({
     required this._locationRepository,
     required this._runRepository,
     required this._activeRunStorage,
     String? Function()? currentUserIdProvider,
+    DateTime Function()? clock,
   }) : _currentUserIdProvider =
-            currentUserIdProvider ?? (() => FirebaseAuth.instance.currentUser?.uid);
+            currentUserIdProvider ?? (() => FirebaseAuth.instance.currentUser?.uid),
+       _clock = clock ?? DateTime.now;
 
-  // ── State ──────────────────────────────────────────────────────────────────
+  // ── State ────
 
   RunTrackerState _state = RunTrackerState.idle;
   String? _errorMessage;
@@ -56,13 +62,14 @@ class RunTrackerViewModel extends ChangeNotifier {
   double _distanceMeters = 0.0;
   GpsQuality _gpsQuality = GpsQuality.none;
   List<RoutePoint> _points = [];
+  final List<({GpsFix fix, int movingSeconds})> _speedRejectBuffer = [];
   ActiveRunSnapshot? _recoverableRun;
   CompletedRun? _lastSavedRun;
 
   Timer? _movingTimer;
   StreamSubscription<GpsFix>? _positionSubscription;
 
-  // ── Getters ────────────────────────────────────────────────────────────────
+  // ── Getters ─────
 
   RunTrackerState get state => _state;
   String? get errorMessage => _errorMessage;
@@ -81,7 +88,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     return _movingSeconds / (_distanceMeters / 1000.0);
   }
 
-  /// Rolling pace over the last 30 seconds or 100 meters of recorded route.
+
   double get currentPaceSecPerKm {
     if (_points.length < 2) return 0.0;
 
@@ -104,7 +111,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     return dSeconds / (dMeters / 1000.0);
   }
 
-  // ── Actions ────────────────────────────────────────────────────────────────
+  // ── Actions ─────
 
   Future<void> prepare() async {
     _errorMessage = null;
@@ -196,11 +203,12 @@ class RunTrackerViewModel extends ChangeNotifier {
     if (_state == RunTrackerState.tracking) return;
 
     _stopTrackingSensors();
-    _startedAt = DateTime.now();
+    _startedAt = _clock();
     _movingSeconds = 0;
     _distanceMeters = 0.0;
     _gpsQuality = GpsQuality.none;
     _points = [];
+    _speedRejectBuffer.clear();
     _recoverableRun = null;
     _lastSavedRun = null;
     _errorMessage = null;
@@ -215,6 +223,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     if (_state != RunTrackerState.tracking) return;
 
     _stopTrackingSensors();
+    _speedRejectBuffer.clear();
     _state = RunTrackerState.paused;
     notifyListeners();
 
@@ -225,6 +234,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     if (_state != RunTrackerState.paused) return;
 
     _errorMessage = null;
+    _speedRejectBuffer.clear();
     _state = RunTrackerState.tracking;
     _startMovingTimer();
     _subscribeToPositions();
@@ -291,6 +301,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     _distanceMeters = 0.0;
     _gpsQuality = GpsQuality.none;
     _points = [];
+    _speedRejectBuffer.clear();
     _recoverableRun = null;
     _errorMessage = null;
 
@@ -313,6 +324,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     _points = RunCalculator.addCumulativeDistance(snapshot.points);
     _distanceMeters = _points.isEmpty ? 0.0 : _points.last.cumulativeMeters;
     _gpsQuality = GpsQuality.none;
+    _speedRejectBuffer.clear();
     _recoverableRun = null;
     _errorMessage = null;
     _state = RunTrackerState.paused;
@@ -337,7 +349,7 @@ class RunTrackerViewModel extends ChangeNotifier {
     super.dispose();
   }
 
-  // ── Internal helpers ───────────────────────────────────────────────────────
+  // ── Internal helpers ─────
 
   Future<void> _checkForRecoverableRun() async {
     final snapshot = await _activeRunStorage.load();
@@ -365,18 +377,70 @@ class RunTrackerViewModel extends ChangeNotifier {
     _positionSubscription?.cancel();
     _positionSubscription = _locationRepository.positions().listen(
       _onGpsFix,
-      onError: (_) {
+      onError: (Object error) {
         _gpsQuality = GpsQuality.none;
+        // TEMPORARY debug logging
+        if (kDebugMode) {
+          debugPrint(
+            '[RunTrackerViewModel] position stream error: $error | '
+            'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+          );
+        }
         notifyListeners();
       },
     );
   }
 
   void _onGpsFix(GpsFix fix) {
-    if (_state != RunTrackerState.tracking) return;
+    // TEMPORARY debug logging
+    if (kDebugMode) {
+      debugPrint(
+        '[RunTrackerViewModel] fix received: '
+        'lat=${fix.lat}, lng=${fix.lng}, '
+        'accuracy=${fix.accuracyMeters}, speed=${fix.speed} | '
+        'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+      );
+    }
+
+    if (_state != RunTrackerState.tracking) {
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        debugPrint(
+          '[RunTrackerViewModel] fix rejected: state=$_state (not tracking) | '
+          'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+        );
+      }
+      return;
+    }
+
+    final now = _clock();
+    final startedAt = _startedAt;
+    final isBeforeStart = startedAt != null &&
+        fix.time.isBefore(startedAt.subtract(_stalePreStartGrace));
+    final isTooOld = now.difference(fix.time) > _staleMaxAge;
+    if (isBeforeStart || isTooOld) {
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        debugPrint(
+          '[RunTrackerViewModel] fix rejected: stale fix '
+          '(fixTime=${fix.time.toIso8601String()}, now=${now.toIso8601String()}, '
+          'startedAt=${startedAt?.toIso8601String()}) | '
+          'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+        );
+      }
+      return;
+    }
 
     if (fix.accuracyMeters > RunCalculator.maxAccuracyMeters) {
       _gpsQuality = GpsQuality.weak;
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        debugPrint(
+          '[RunTrackerViewModel] fix rejected: accuracy ${fix.accuracyMeters} m > '
+          '${RunCalculator.maxAccuracyMeters} m | '
+          'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+        );
+      }
       notifyListeners();
       return;
     }
@@ -385,6 +449,7 @@ class RunTrackerViewModel extends ChangeNotifier {
         fix.accuracyMeters <= 12.0 ? GpsQuality.good : GpsQuality.weak;
 
     if (_points.isEmpty) {
+      _speedRejectBuffer.clear();
       _points = [
         RoutePoint(
           lat: fix.lat,
@@ -396,6 +461,13 @@ class RunTrackerViewModel extends ChangeNotifier {
         ),
       ];
       _gpsQuality = quality;
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        debugPrint(
+          '[RunTrackerViewModel] first fix accepted | '
+          'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+        );
+      }
       notifyListeners();
       return;
     }
@@ -413,13 +485,42 @@ class RunTrackerViewModel extends ChangeNotifier {
     final effectiveDt = movingDt > 0 ? movingDt.toDouble() : wallDt;
 
     if (effectiveDt <= 0 && segDist > 0.5) {
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        debugPrint(
+          '[RunTrackerViewModel] fix rejected: effectiveDt=$effectiveDt <= 0 '
+          'with segDist=${segDist.toStringAsFixed(2)} m | '
+          'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+        );
+      }
       return;
     }
     if (effectiveDt > 0 &&
         (segDist / effectiveDt) > RunCalculator.maxSpeedMetersPerSec) {
+      _speedRejectBuffer.add((fix: fix, movingSeconds: _movingSeconds));
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        final impliedSpeed = segDist / effectiveDt;
+        debugPrint(
+          '[RunTrackerViewModel] fix rejected: speed ${impliedSpeed.toStringAsFixed(2)} m/s > '
+          '${RunCalculator.maxSpeedMetersPerSec} m/s '
+          '(segDist=${segDist.toStringAsFixed(2)} m, effectiveDt=${effectiveDt.toStringAsFixed(2)} s, '
+          'consecutiveSpeedRejects=${_speedRejectBuffer.length}) | '
+          'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+        );
+      }
+      if (_speedRejectBuffer.length >= _rebaselineThreshold) {
+        final candidate = _speedRejectBuffer.sublist(
+          _speedRejectBuffer.length - _rebaselineThreshold,
+        );
+        if (_areRejectedFixesConsistent(candidate)) {
+          _applyRebaseline(candidate);
+        }
+      }
       return;
     }
 
+    _speedRejectBuffer.clear();
     _distanceMeters += segDist;
     _points = [
       ..._points,
@@ -433,6 +534,114 @@ class RunTrackerViewModel extends ChangeNotifier {
       ),
     ];
     _gpsQuality = quality;
+    // TEMPORARY debug logging
+    if (kDebugMode) {
+      debugPrint(
+        '[RunTrackerViewModel] fix accepted (+${segDist.toStringAsFixed(2)} m) | '
+        'gpsQuality=$_gpsQuality, acceptedPoints=${_points.length}',
+      );
+    }
+    notifyListeners();
+  }
+
+  bool _areRejectedFixesConsistent(
+    List<({GpsFix fix, int movingSeconds})> group,
+  ) {
+    for (var i = 1; i < group.length; i++) {
+      final prev = group[i - 1];
+      final curr = group[i];
+      final dist = RunCalculator.distanceMeters(
+        prev.fix.lat,
+        prev.fix.lng,
+        curr.fix.lat,
+        curr.fix.lng,
+      );
+      final movingDt = curr.movingSeconds - prev.movingSeconds;
+      final wallDt =
+          curr.fix.time.difference(prev.fix.time).inMilliseconds / 1000.0;
+      final effectiveDt = movingDt > 0 ? movingDt.toDouble() : wallDt;
+
+      if (effectiveDt <= 0 && dist > 0.5) return false;
+      if (effectiveDt > 0 &&
+          (dist / effectiveDt) > RunCalculator.maxSpeedMetersPerSec) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  void _applyRebaseline(List<({GpsFix fix, int movingSeconds})> group) {
+    if (_distanceMeters < minSaveDistanceMeters) {
+      // Initial baseline was bad (accepted distance < 100 m): restart from the
+      // first fix of the consistent group.
+      final rebuilt = <RoutePoint>[];
+      var cumulative = 0.0;
+      for (var i = 0; i < group.length; i++) {
+        final item = group[i];
+        if (i > 0) {
+          final prev = group[i - 1];
+          cumulative += RunCalculator.distanceMeters(
+            prev.fix.lat,
+            prev.fix.lng,
+            item.fix.lat,
+            item.fix.lng,
+          );
+        }
+        rebuilt.add(
+          RoutePoint(
+            lat: item.fix.lat,
+            lng: item.fix.lng,
+            elapsedSeconds: item.movingSeconds,
+            time: item.fix.time,
+            accuracyMeters: item.fix.accuracyMeters,
+            cumulativeMeters: cumulative,
+          ),
+        );
+      }
+      _points = rebuilt;
+      _distanceMeters = cumulative;
+      _gpsQuality = group.last.fix.accuracyMeters <= 12.0
+          ? GpsQuality.good
+          : GpsQuality.weak;
+      _speedRejectBuffer.clear();
+      // TEMPORARY debug logging
+      if (kDebugMode) {
+        debugPrint(
+          '[RunTrackerViewModel] re-baselined initial fix from consistent group '
+          '(distance=${_distanceMeters.toStringAsFixed(2)} m, '
+          'acceptedPoints=${_points.length})',
+        );
+      }
+      notifyListeners();
+      return;
+    }
+
+    // Mid-run jump (>= 100 m already accepted): accept the latest fix as the
+    // new baseline without adding the jump distance.
+    final latest = group.last;
+    _points = [
+      ..._points,
+      RoutePoint(
+        lat: latest.fix.lat,
+        lng: latest.fix.lng,
+        elapsedSeconds: latest.movingSeconds,
+        time: latest.fix.time,
+        accuracyMeters: latest.fix.accuracyMeters,
+        cumulativeMeters: _distanceMeters,
+      ),
+    ];
+    _gpsQuality = latest.fix.accuracyMeters <= 12.0
+        ? GpsQuality.good
+        : GpsQuality.weak;
+    _speedRejectBuffer.clear();
+    // TEMPORARY debug logging
+    if (kDebugMode) {
+      debugPrint(
+        '[RunTrackerViewModel] re-baselined mid-run without adding jump distance '
+        '(distance=${_distanceMeters.toStringAsFixed(2)} m, '
+        'acceptedPoints=${_points.length})',
+      );
+    }
     notifyListeners();
   }
 

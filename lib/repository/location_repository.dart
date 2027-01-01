@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
-/// A single GPS position fix emitted during run tracking.
+
 class GpsFix {
   final double lat;
   final double lng;
@@ -18,7 +20,7 @@ class GpsFix {
   });
 }
 
-/// Abstraction over platform location permissions, services, and GPS stream.
+
 abstract class LocationRepository {
   Future<LocationPermission> checkPermission();
   Future<LocationPermission> requestPermission();
@@ -28,7 +30,7 @@ abstract class LocationRepository {
   Stream<GpsFix> positions();
 }
 
-/// Production [LocationRepository] backed by the `geolocator` plugin.
+
 class GeolocatorLocationRepository implements LocationRepository {
   @override
   Future<LocationPermission> checkPermission() {
@@ -87,13 +89,34 @@ class GeolocatorLocationRepository implements LocationRepository {
       );
     }
 
-    return Geolocator.getPositionStream(locationSettings: settings).map(
-      (position) => GpsFix(
-        lat: position.latitude,
-        lng: position.longitude,
-        accuracyMeters: position.accuracy,
-        time: position.timestamp,
-        speed: position.speed,
+    return Geolocator.getPositionStream(locationSettings: settings).transform(
+      StreamTransformer<Position, GpsFix>.fromHandlers(
+        handleData: (position, sink) {
+          // TEMPORARY debug logging
+          if (kDebugMode) {
+            debugPrint(
+              '[LocationRepository] position received: '
+              'lat=${position.latitude}, lng=${position.longitude}, '
+              'accuracy=${position.accuracy}, speed=${position.speed}',
+            );
+          }
+          sink.add(
+            GpsFix(
+              lat: position.latitude,
+              lng: position.longitude,
+              accuracyMeters: position.accuracy,
+              time: position.timestamp,
+              speed: position.speed,
+            ),
+          );
+        },
+        handleError: (error, stackTrace, sink) {
+          // TEMPORARY debug logging
+          if (kDebugMode) {
+            debugPrint('[LocationRepository] stream error: $error');
+          }
+          sink.addError(error, stackTrace);
+        },
       ),
     );
   }

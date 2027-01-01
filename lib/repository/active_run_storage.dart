@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:resolve/model/completed_run.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Snapshot of an in-progress run persisted locally for crash recovery.
+
 class ActiveRunSnapshot {
   final DateTime startedAt;
   final String state;
@@ -60,7 +60,7 @@ class ActiveRunSnapshot {
   }
 }
 
-/// Crash-recovery persistence for an active run using `shared_preferences`.
+
 class ActiveRunStorage {
   static const String _storageKey = 'resolve_active_run_snapshot';
 

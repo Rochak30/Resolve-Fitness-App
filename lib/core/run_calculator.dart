@@ -37,12 +37,14 @@ class RunCalculator {
     if (points.length < 2) return 0.0;
     double total = 0.0;
     for (int i = 1; i < points.length; i++) {
-      total += distanceMeters(
+      final d = distanceMeters(
         points[i - 1].lat,
         points[i - 1].lng,
         points[i].lat,
         points[i].lng,
       );
+      if (_isJumpSegment(points[i - 1], points[i], d)) continue;
+      total += d;
     }
     return total;
   }
@@ -57,6 +59,9 @@ class RunCalculator {
     if (accurate.isEmpty) return [];
 
     final List<RoutePoint> kept = [accurate.first];
+    double acceptedDistance = 0.0;
+    final List<RoutePoint> speedRejectBuffer = [];
+
     for (int i = 1; i < accurate.length; i++) {
       final prev = kept.last;
       final candidate = accurate[i];
@@ -66,18 +71,46 @@ class RunCalculator {
         candidate.lat,
         candidate.lng,
       );
-      final dt = candidate.elapsedSeconds - prev.elapsedSeconds;
+      final dt = _effectiveDtSeconds(prev, candidate);
 
       if (dt <= 0) {
-       
         if (dist > 0.5) continue;
+        speedRejectBuffer.clear();
         kept.add(candidate);
         continue;
       }
 
       final speed = dist / dt;
       if (speed <= maxSpeedMetersPerSec) {
+        speedRejectBuffer.clear();
+        acceptedDistance += dist;
         kept.add(candidate);
+        continue;
+      }
+
+      speedRejectBuffer.add(candidate);
+      if (speedRejectBuffer.length >= 5) {
+        final tail = speedRejectBuffer.sublist(speedRejectBuffer.length - 5);
+        if (_arePointsSpeedConsistent(tail)) {
+          if (acceptedDistance < 100.0) {
+            kept
+              ..clear()
+              ..add(tail.first);
+            acceptedDistance = 0.0;
+            for (final p in tail.skip(1)) {
+              acceptedDistance += distanceMeters(
+                kept.last.lat,
+                kept.last.lng,
+                p.lat,
+                p.lng,
+              );
+              kept.add(p);
+            }
+          } else {
+            kept.add(tail.last);
+          }
+          speedRejectBuffer.clear();
+        }
       }
     }
 
@@ -93,15 +126,41 @@ class RunCalculator {
     ];
     double cumulative = 0.0;
     for (int i = 1; i < points.length; i++) {
-      cumulative += distanceMeters(
+      final d = distanceMeters(
         points[i - 1].lat,
         points[i - 1].lng,
         points[i].lat,
         points[i].lng,
       );
+      if (!_isJumpSegment(points[i - 1], points[i], d)) {
+        cumulative += d;
+      }
       result.add(points[i].copyWith(cumulativeMeters: cumulative));
     }
     return result;
+  }
+
+  static double _effectiveDtSeconds(RoutePoint a, RoutePoint b) {
+    final movingDt = b.elapsedSeconds - a.elapsedSeconds;
+    if (movingDt > 0) return movingDt.toDouble();
+    return b.time.difference(a.time).inMilliseconds / 1000.0;
+  }
+
+  static bool _isJumpSegment(RoutePoint prev, RoutePoint curr, double dist) {
+    final dt = _effectiveDtSeconds(prev, curr);
+    return dt > 0 && (dist / dt) > maxSpeedMetersPerSec;
+  }
+
+  static bool _arePointsSpeedConsistent(List<RoutePoint> group) {
+    for (int i = 1; i < group.length; i++) {
+      final prev = group[i - 1];
+      final curr = group[i];
+      final dist = distanceMeters(prev.lat, prev.lng, curr.lat, curr.lng);
+      final dt = _effectiveDtSeconds(prev, curr);
+      if (dt <= 0 && dist > 0.5) return false;
+      if (dt > 0 && (dist / dt) > maxSpeedMetersPerSec) return false;
+    }
+    return true;
   }
 
   

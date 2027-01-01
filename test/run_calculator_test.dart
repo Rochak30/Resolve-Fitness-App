@@ -412,5 +412,132 @@ void main() {
         );
       });
     });
+
+    group('re-baseline protection', () {
+      test(
+          'bad first point far away followed by 20 good points keeps only good points',
+          () {
+        final t0 = DateTime(2026, 12, 29, 7, 0, 0);
+        final raw = <RoutePoint>[
+          RoutePoint(
+            lat: _latAfterMeters(5000),
+            lng: _startLng,
+            elapsedSeconds: 0,
+            time: t0,
+            accuracyMeters: 5.0,
+          ),
+          for (var i = 0; i < 20; i++)
+            RoutePoint(
+              lat: _latAfterMeters(i * 10.0),
+              lng: _startLng,
+              elapsedSeconds: (i + 1) * 3,
+              time: t0.add(Duration(seconds: (i + 1) * 3)),
+              accuracyMeters: 5.0,
+            ),
+        ];
+
+        final filtered = RunCalculator.filterPoints(raw);
+        final cumulated = RunCalculator.addCumulativeDistance(filtered);
+
+        expect(filtered.length, 20);
+        expect(cumulated.last.cumulativeMeters, closeTo(190.0, 1.5));
+        expect(
+          RunCalculator.totalDistanceMeters(filtered),
+          closeTo(190.0, 1.5),
+        );
+      });
+
+      test(
+          '2 km jump in the middle followed by 10 good points adds no jump distance',
+          () {
+        final t0 = DateTime(2026, 12, 29, 7, 0, 0);
+        final raw = <RoutePoint>[
+          for (var i = 0; i < 5; i++)
+            RoutePoint(
+              lat: _latAfterMeters(i * 30.0),
+              lng: _startLng,
+              elapsedSeconds: i * 10,
+              time: t0.add(Duration(seconds: i * 10)),
+              accuracyMeters: 5.0,
+            ),
+          for (var i = 0; i < 10; i++)
+            RoutePoint(
+              lat: _latAfterMeters(2120.0 + i * 15.0),
+              lng: _startLng,
+              elapsedSeconds: 40 + (i + 1) * 5,
+              time: t0.add(Duration(seconds: 40 + (i + 1) * 5)),
+              accuracyMeters: 5.0,
+            ),
+        ];
+
+        final filtered = RunCalculator.filterPoints(raw);
+        final cumulated = RunCalculator.addCumulativeDistance(filtered);
+        final splits = RunCalculator.computeSplits(cumulated);
+
+        // 120 m before jump + 5 * 15 m after re-baseline = 195 m (no 2 km jump).
+        expect(filtered.length, 11);
+        expect(cumulated.last.cumulativeMeters, closeTo(195.0, 1.5));
+        expect(
+          RunCalculator.totalDistanceMeters(filtered),
+          closeTo(195.0, 1.5),
+        );
+        expect(splits.length, 1);
+        expect(splits.first.isPartial, isTrue);
+        expect(splits.first.distanceMeters, closeTo(195.0, 1.5));
+      });
+
+      test(
+          'poor accuracy points do not count toward filterPoints re-baseline counter',
+          () {
+        final t0 = DateTime(2026, 12, 29, 7, 0, 0);
+        final raw = <RoutePoint>[
+          RoutePoint(
+            lat: _latAfterMeters(5000),
+            lng: _startLng,
+            elapsedSeconds: 0,
+            time: t0,
+            accuracyMeters: 5.0,
+          ),
+          // 4 good-accuracy consistent points + 3 poor-accuracy points -> no re-baseline yet.
+          for (var i = 0; i < 4; i++) ...[
+            RoutePoint(
+              lat: _latAfterMeters(i * 10.0),
+              lng: _startLng,
+              elapsedSeconds: i * 4 + 3,
+              time: t0.add(Duration(seconds: i * 4 + 3)),
+              accuracyMeters: 5.0,
+            ),
+            if (i < 3)
+              RoutePoint(
+                lat: _latAfterMeters(i * 10.0 + 3.0),
+                lng: _startLng,
+                elapsedSeconds: i * 4 + 4,
+                time: t0.add(Duration(seconds: i * 4 + 4)),
+                accuracyMeters: 45.0,
+              ),
+          ],
+        ];
+
+        final beforeFifth = RunCalculator.filterPoints(raw);
+        expect(beforeFifth.length, 1);
+
+        // Adding a 5th good-accuracy consistent point triggers re-baseline.
+        final withFifth = [
+          ...raw,
+          RoutePoint(
+            lat: _latAfterMeters(40.0),
+            lng: _startLng,
+            elapsedSeconds: 18,
+            time: t0.add(const Duration(seconds: 18)),
+            accuracyMeters: 5.0,
+          ),
+        ];
+
+        final afterFifth = RunCalculator.filterPoints(withFifth);
+        final cumulated = RunCalculator.addCumulativeDistance(afterFifth);
+        expect(afterFifth.length, 5);
+        expect(cumulated.last.cumulativeMeters, closeTo(40.0, 0.5));
+      });
+    });
   });
 }
