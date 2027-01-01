@@ -94,6 +94,20 @@ class SettingsScreen extends StatelessWidget {
             subtitle: 'Choose gym, home, or outdoor',
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.gymSelection),
           ),
+          const SizedBox(height: 12),
+          _SettingsTile(
+            icon: Icons.directions_run,
+            title: 'Start a Run',
+            subtitle: 'Record your run with GPS',
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.runTracker),
+          ),
+          const SizedBox(height: 12),
+          _SettingsTile(
+            icon: Icons.route,
+            title: 'Run History',
+            subtitle: 'Review past runs, routes and splits',
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.runHistory),
+          ),
           const SizedBox(height: 24),
           const _SectionLabel(label: 'Profile'),
           _SettingsTile(
