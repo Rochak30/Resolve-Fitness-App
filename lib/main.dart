@@ -28,6 +28,7 @@ import 'package:resolve/viewmodel/home_workout_viewmodel.dart';
 import 'package:resolve/viewmodel/one_rep_max_viewmodel.dart';
 import 'package:resolve/viewmodel/profile_viewmodel.dart';
 import 'package:resolve/viewmodel/program_viewmodel.dart';
+import 'package:resolve/viewmodel/run_history_viewmodel.dart';
 import 'package:resolve/viewmodel/run_tracker_viewmodel.dart';
 import 'package:resolve/viewmodel/skill_progression_viewmodel.dart';
 import 'package:resolve/viewmodel/training_preferences_viewmodel.dart';
@@ -128,6 +129,7 @@ class MyApp extends StatelessWidget {
             activeRunStorage: ActiveRunStorage(),
           ),
         ),
+        ChangeNotifierProvider(create: (_) => RunHistoryViewModel()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

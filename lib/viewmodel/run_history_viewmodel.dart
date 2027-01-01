@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
+import 'package:resolve/model/run_period.dart';
+import 'package:resolve/model/run_records.dart';
+import 'package:resolve/model/run_week.dart';
 import 'package:resolve/repository/run_repository.dart';
 
 class RunHistoryViewModel extends ChangeNotifier {
@@ -15,6 +18,7 @@ class RunHistoryViewModel extends ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage;
   bool _notSignedIn = false;
+  RunPeriod _period = RunPeriod.all;
 
   // ── Getters ───
 
@@ -30,7 +34,44 @@ class RunHistoryViewModel extends ChangeNotifier {
         (total, run) => total + run.distanceMeters,
       );
 
+  // ── Chosen period (Rochak) ───
+
+  RunPeriod get period => _period;
+
+  List<CompletedRun> get periodRuns {
+    final DateTime today = DateTime.now();
+    return _runs.where((run) => _period.includes(run.startedAt, today)).toList();
+  }
+
+  double get periodDistanceMeters => periodRuns.fold<double>(
+        0.0,
+        (total, run) => total + run.distanceMeters,
+      );
+
+  int get periodSeconds => periodRuns.fold<int>(
+        0,
+        (total, run) => total + run.durationSeconds,
+      );
+
+  double get periodPaceSecPerKm {
+    final double distance = periodDistanceMeters;
+    if (distance <= 0) return 0.0;
+    return periodSeconds / (distance / 1000.0);
+  }
+
+  // ── Records and chart, from every run (Rochak) ───
+
+  RunRecords get records => RunRecords.fromRuns(_runs);
+
+  List<RunWeek> get weeks => RunWeek.lastWeeks(_runs, DateTime.now());
+
   // ── Actions ────
+
+  void selectPeriod(RunPeriod period) {
+    if (_period == period) return;
+    _period = period;
+    notifyListeners();
+  }
 
   Future<void> load() async {
     if (_isLoading) return;
