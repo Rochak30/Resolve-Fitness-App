@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/model/calisthenics_program.dart';
+import 'package:resolve/model/completed_run.dart';
 import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_program.dart';
 import 'package:resolve/model/workout_session.dart';
@@ -29,6 +30,8 @@ import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/programs/program_details_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
 import 'package:resolve/view/run/run_tracker_screen.dart';
+import 'package:resolve/view/run_history/run_details_screen.dart';
+import 'package:resolve/view/run_history/run_history_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
 import 'package:resolve/view/skills/skill_list_screen.dart';
 import 'package:resolve/view/templates/workout_templates_screen.dart';
@@ -71,6 +74,8 @@ class AppRoutes {
   static const String workoutHistory = '/workout-history';
   static const String skillProgressions = '/skill-progressions';
   static const String runTracker = '/run-tracker';
+  static const String runHistory = '/run-history';
+  static const String runDetails = '/run-details';
   static const String hiitWorkouts = '/hiit-workouts';
   static const String hiitWorkoutDetail = '/hiit-workout-detail';
   static const String calisthenicsPrograms = '/calisthenics-programs';
@@ -109,6 +114,7 @@ class AppRoutes {
     workoutHistory: (context) => const WorkoutHistoryScreen(),
     skillProgressions: (context) => const SkillListScreen(),
     runTracker: (context) => const RunTrackerScreen(),
+    runHistory: (context) => const RunHistoryScreen(),
     hiitWorkouts: (context) => const HiitWorkoutScreen(),
     calisthenicsPrograms: (context) => const CalisthenicsScreen(),
     repTrackers: (context) => const RepTrackersHubScreen(),
@@ -125,6 +131,15 @@ class AppRoutes {
           );
         }
         return _badArgs('Program details needs a program.');
+      case runDetails:
+        final run = settings.arguments;
+        if (run is CompletedRun) {
+          return MaterialPageRoute(
+            builder: (_) => RunDetailsScreen(run: run),
+            settings: settings,
+          );
+        }
+        return _badArgs('Run details needs a run.');
       case homeWorkoutDetail:
         final workout = settings.arguments;
         if (workout is HomeWorkout) {
