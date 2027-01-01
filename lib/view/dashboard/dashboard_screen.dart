@@ -173,6 +173,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           const SizedBox(height: 24),
 
+          // ---------- Run history ----------
+          SectionHeader(
+            title: 'Run history',
+            actionText: 'Open',
+            onActionTap: () =>
+                Navigator.pushNamed(context, AppRoutes.runHistory),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Your routes, totals and personal records.',
+            style: TextStyle(fontSize: 13, color: AppColors.grey),
+          ),
+          const SizedBox(height: 24),
+
           // ---------- HIIT & Functional ----------
           SectionHeader(
             title: 'HIIT & functional',

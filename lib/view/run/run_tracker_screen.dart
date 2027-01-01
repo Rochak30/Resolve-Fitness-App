@@ -158,11 +158,32 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => _openHistory(sheetContext),
+                  child: Text(
+                    'View run history',
+                    style: AppTextStyles.labelLg.copyWith(
+                      color: ProfileColors.dark,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
         );
       },
+    );
+  }
+
+  // Opens the history in place of the tracker (Rochak, US-7.3).
+  void _openHistory(BuildContext sheetContext) {
+    Navigator.of(sheetContext).pop();
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      AppRoutes.runHistory,
+      (route) =>
+          route.settings.name != AppRoutes.runTracker &&
+          route.settings.name != AppRoutes.runHistory,
     );
   }
 
