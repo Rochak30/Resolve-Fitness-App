@@ -5,8 +5,7 @@ import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/model/completed_run.dart';
 import 'package:resolve/view/profile/profile_colors.dart';
 
-/// Reusable normalized route sketch painter used for both live run tracking
-/// and run history thumbnails.
+
 class RunRoutePreview extends StatelessWidget {
   final List<RoutePoint> points;
   final double height;
@@ -134,7 +133,7 @@ class _RunRoutePainter extends CustomPainter {
         return Offset(size.width / 2.0, size.height / 2.0);
       }
       final x = offsetX + ((p.lng - minLng) * cosLat) * scaleX;
-      // Higher latitude points north (toward top of canvas).
+      
       final y = offsetY + (maxLat - p.lat) * scaleY;
       return Offset(x, y);
     }

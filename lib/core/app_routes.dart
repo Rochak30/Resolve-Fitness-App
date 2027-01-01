@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/model/calisthenics_program.dart';
+import 'package:resolve/model/completed_run.dart';
 import 'package:resolve/model/home_workout.dart';
 import 'package:resolve/model/workout_program.dart';
 import 'package:resolve/model/workout_session.dart';
@@ -28,6 +29,8 @@ import 'package:resolve/view/profile/edit_profile_screen.dart';
 import 'package:resolve/view/profile/profile_screen.dart';
 import 'package:resolve/view/programs/program_details_screen.dart';
 import 'package:resolve/view/programs/program_list_screen.dart';
+import 'package:resolve/view/run/run_details_screen.dart';
+import 'package:resolve/view/run/run_history_screen.dart';
 import 'package:resolve/view/run/run_tracker_screen.dart';
 import 'package:resolve/view/settings/settings_screen.dart';
 import 'package:resolve/view/skills/skill_list_screen.dart';
@@ -71,6 +74,8 @@ class AppRoutes {
   static const String workoutHistory = '/workout-history';
   static const String skillProgressions = '/skill-progressions';
   static const String runTracker = '/run-tracker';
+  static const String runHistory = '/run-history';
+  static const String runDetails = '/run-details';
   static const String hiitWorkouts = '/hiit-workouts';
   static const String hiitWorkoutDetail = '/hiit-workout-detail';
   static const String calisthenicsPrograms = '/calisthenics-programs';
@@ -109,6 +114,7 @@ class AppRoutes {
     workoutHistory: (context) => const WorkoutHistoryScreen(),
     skillProgressions: (context) => const SkillListScreen(),
     runTracker: (context) => const RunTrackerScreen(),
+    runHistory: (context) => const RunHistoryScreen(),
     hiitWorkouts: (context) => const HiitWorkoutScreen(),
     calisthenicsPrograms: (context) => const CalisthenicsScreen(),
     repTrackers: (context) => const RepTrackersHubScreen(),
@@ -229,6 +235,21 @@ class AppRoutes {
           );
         }
         return _badArgs('Rep session details needs a saved session.');
+      case runDetails:
+        final args = settings.arguments;
+        if (args is CompletedRun) {
+          return MaterialPageRoute(
+            builder: (_) => RunDetailsScreen(run: args),
+            settings: settings,
+          );
+        }
+        if (args is String && args.isNotEmpty) {
+          return MaterialPageRoute(
+            builder: (_) => RunDetailsScreen(runId: args),
+            settings: settings,
+          );
+        }
+        return _badArgs('Run details needs a run or run id.');
       case meals:
         return MaterialPageRoute(
           builder: (_) => _SimpleInfoScreen(

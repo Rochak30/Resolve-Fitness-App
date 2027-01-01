@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/core/app_text_styles.dart';
-import 'package:resolve/core/run_calculator.dart';
-import 'package:resolve/model/completed_run.dart';
 import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/view/run/run_details_screen.dart';
 import 'package:resolve/view/run/widgets/run_controls.dart';
 import 'package:resolve/view/run/widgets/run_gps_badge.dart';
 import 'package:resolve/view/run/widgets/run_live_stats.dart';
+import 'package:resolve/view/run/widgets/run_map_view.dart';
 import 'package:resolve/view/run/widgets/run_permission_gate.dart';
-import 'package:resolve/view/run/widgets/run_route_preview.dart';
 import 'package:resolve/viewmodel/run_tracker_viewmodel.dart';
 
 class RunTrackerScreen extends StatefulWidget {
@@ -29,140 +28,13 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
     });
   }
 
-  String _formatClock(int totalSeconds) {
-    final hours = totalSeconds ~/ 3600;
-    final minutes = (totalSeconds % 3600) ~/ 60;
-    final seconds = totalSeconds % 60;
-    final mm = minutes.toString().padLeft(2, '0');
-    final ss = seconds.toString().padLeft(2, '0');
-    if (hours > 0) return '$hours:$mm:$ss';
-    return '$mm:$ss';
-  }
-
   Future<void> _handleFinish(RunTrackerViewModel vm) async {
     final saved = await vm.finish();
     if (!mounted || saved == null) return;
-    await _showRunSavedSheet(saved);
-  }
-
-  Future<void> _showRunSavedSheet(CompletedRun run) {
-    final distanceKm = (run.distanceMeters / 1000.0).toStringAsFixed(2);
-    final durationText = _formatClock(run.durationSeconds);
-    final paceText = RunCalculator.formatPace(run.avgPaceSecPerKm);
-
-    return showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => RunDetailsScreen(run: saved),
       ),
-      builder: (sheetContext) {
-        return SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: ProfileColors.accent.withValues(alpha: 0.25),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.check_rounded,
-                    size: 26,
-                    color: ProfileColors.dark,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Run saved',
-                  style: AppTextStyles.headlineSm.copyWith(
-                    color: ProfileColors.dark,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Your route and per-kilometre splits have been recorded.',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.bodySm.copyWith(
-                    color: ProfileColors.mid,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: ProfileColors.background,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: ProfileColors.border),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _SavedMetric(
-                          label: 'DISTANCE',
-                          value: '$distanceKm km',
-                        ),
-                      ),
-                      Container(
-                        width: 1,
-                        height: 32,
-                        color: ProfileColors.border,
-                      ),
-                      Expanded(
-                        child: _SavedMetric(
-                          label: 'TIME',
-                          value: durationText,
-                        ),
-                      ),
-                      Container(
-                        width: 1,
-                        height: 32,
-                        color: ProfileColors.border,
-                      ),
-                      Expanded(
-                        child: _SavedMetric(
-                          label: 'AVG PACE',
-                          value: '$paceText /km',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.of(sheetContext).pop(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: ProfileColors.dark,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: Text(
-                      'Close',
-                      style: AppTextStyles.labelLg.copyWith(
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 
@@ -250,9 +122,10 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  RunRoutePreview(
+                  RunMapView.live(
                     points: vm.points,
-                    height: 190,
+                    isPaused: vm.state == RunTrackerState.paused,
+                    height: 210,
                   ),
                   const SizedBox(height: 16),
                   RunLiveStats(
@@ -412,44 +285,6 @@ class _RecoverableRunCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SavedMetric extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _SavedMetric({
-    required this.label,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label,
-          style: AppTextStyles.labelSm.copyWith(
-            color: ProfileColors.mid,
-            fontSize: 10,
-          ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 4),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            style: AppTextStyles.labelLg.copyWith(
-              color: ProfileColors.dark,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
