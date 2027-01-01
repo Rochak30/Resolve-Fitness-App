@@ -41,7 +41,7 @@ dependencies:
   firebase_auth: ^7.1.0
   cloud_firestore: ^7.2.0
   geolocator: ^14.2.0
-
+  mapbox_maps_flutter: 3.37.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
