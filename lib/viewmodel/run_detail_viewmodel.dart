@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
 import 'package:resolve/repository/run_repository.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_colors.dart';
 import 'package:resolve/viewmodel/run_history_viewmodel.dart';
 
@@ -12,10 +12,8 @@ class RunDetailViewModel extends ChangeNotifier {
   final RunRepository _runRepository;
   final RunHistoryViewModel? _historyViewModel;
 
-  RunDetailViewModel({
-    RunRepository? runRepository,
-    this._historyViewModel,
-  }) : _runRepository = runRepository ?? RunRepository();
+  RunDetailViewModel({RunRepository? runRepository, this._historyViewModel})
+    : _runRepository = runRepository ?? RunRepository();
 
   // ── State ──────
   CompletedRun? _run;
@@ -47,11 +45,11 @@ class RunDetailViewModel extends ChangeNotifier {
   int get replayElapsedSeconds {
     final current = _run;
     if (current == null || current.durationSeconds <= 0) return 0;
-    return (_replayProgress * current.durationSeconds)
-        .round()
-        .clamp(0, current.durationSeconds);
+    return (_replayProgress * current.durationSeconds).round().clamp(
+      0,
+      current.durationSeconds,
+    );
   }
-
 
   RoutePoint? get replayPoint {
     final current = _run;
@@ -111,14 +109,13 @@ class RunDetailViewModel extends ChangeNotifier {
     return current.splits.last;
   }
 
-
   Color paceColorForSplit(RunSplit split) {
     final current = _run;
-    if (current == null) return ProfileColors.accent;
-    if (split.isPartial) return ProfileColors.mid;
+    if (current == null) return AppColors.teal;
+    if (split.isPartial) return AppColors.slate;
 
     final full = current.splits.where((s) => !s.isPartial).toList();
-    if (full.length < 2) return ProfileColors.accent;
+    if (full.length < 2) return AppColors.teal;
 
     double minPace = full.first.paceSecPerKm;
     double maxPace = full.first.paceSecPerKm;
@@ -128,12 +125,11 @@ class RunDetailViewModel extends ChangeNotifier {
     }
 
     final range = maxPace - minPace;
-    if (range <= 1e-6) return ProfileColors.accent;
+    if (range <= 1e-6) return AppColors.teal;
     final t = ((split.paceSecPerKm - minPace) / range).clamp(0.0, 1.0);
-    return Color.lerp(ProfileColors.accent, RunColors.slowOrange, t) ??
-        ProfileColors.accent;
+    return Color.lerp(AppColors.teal, RunColors.slowOrange, t) ??
+        AppColors.teal;
   }
-
 
   List<RoutePoint> pointsForSplit(RunSplit split) {
     final current = _run;
@@ -303,8 +299,9 @@ class RunDetailViewModel extends ChangeNotifier {
         _stopReplayTimer();
         return;
       }
-      final durationSec =
-          current.durationSeconds > 0 ? current.durationSeconds.toDouble() : 60.0;
+      final durationSec = current.durationSeconds > 0
+          ? current.durationSeconds.toDouble()
+          : 60.0;
       final step = (tickMs / 1000.0) * _replaySpeed / durationSec;
       final next = _replayProgress + step;
       if (next >= 1.0) {
@@ -328,7 +325,8 @@ class RunDetailViewModel extends ChangeNotifier {
       lat: a.lat + (b.lat - a.lat) * t,
       lng: a.lng + (b.lng - a.lng) * t,
       elapsedSeconds:
-          (a.elapsedSeconds + (b.elapsedSeconds - a.elapsedSeconds) * t).round(),
+          (a.elapsedSeconds + (b.elapsedSeconds - a.elapsedSeconds) * t)
+              .round(),
       time: a.time,
       cumulativeMeters:
           a.cumulativeMeters + (b.cumulativeMeters - a.cumulativeMeters) * t,

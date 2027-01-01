@@ -2,16 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_formatters.dart';
 
 class RunSummaryHeader extends StatefulWidget {
   final CompletedRun run;
 
-  const RunSummaryHeader({
-    super.key,
-    required this.run,
-  });
+  const RunSummaryHeader({super.key, required this.run});
 
   @override
   State<RunSummaryHeader> createState() => _RunSummaryHeaderState();
@@ -47,8 +44,9 @@ class _RunSummaryHeaderState extends State<RunSummaryHeader>
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
-    final animDuration =
-        reduceMotion ? Duration.zero : const Duration(milliseconds: 650);
+    final animDuration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 650);
     final run = widget.run;
 
     return Container(
@@ -59,14 +57,11 @@ class _RunSummaryHeaderState extends State<RunSummaryHeader>
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            ProfileColors.dark,
-            ProfileColors.mid,
-          ],
+          colors: [AppColors.dark, AppColors.slate],
         ),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.14),
+            color: AppColors.dark.withValues(alpha: 0.14),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -78,9 +73,7 @@ class _RunSummaryHeaderState extends State<RunSummaryHeader>
           Text(
             '${RunFormatters.formatDate(run.startedAt)} • '
             '${RunFormatters.formatTime(run.startedAt)}',
-            style: AppTextStyles.labelMd.copyWith(
-              color: ProfileColors.accent,
-            ),
+            style: AppTextStyles.labelMd.copyWith(color: AppColors.teal),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -142,10 +135,7 @@ class _RunSummaryHeaderState extends State<RunSummaryHeader>
                   index: 2,
                   reduceMotion: reduceMotion,
                   child: TweenAnimationBuilder<double>(
-                    tween: Tween<double>(
-                      begin: 0,
-                      end: run.avgPaceSecPerKm,
-                    ),
+                    tween: Tween<double>(begin: 0, end: run.avgPaceSecPerKm),
                     duration: animDuration,
                     curve: Curves.easeOutCubic,
                     builder: (context, value, _) {
@@ -161,6 +151,38 @@ class _RunSummaryHeaderState extends State<RunSummaryHeader>
                   ),
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _buildStaggeredCard(
+                  index: 3,
+                  reduceMotion: reduceMotion,
+                  child: _SummaryMetricCard(
+                    label: 'CALORIES',
+                    value: RunCalculator.estimateCaloriesKcal(
+                      run.distanceMeters,
+                    ).round().toString(),
+                    unit: 'kcal',
+                  ),
+                ),
+              ),
+              if (run.elevationGainMeters > 0) ...[
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _buildStaggeredCard(
+                    index: 4,
+                    reduceMotion: reduceMotion,
+                    child: _SummaryMetricCard(
+                      label: 'ELEVATION GAIN',
+                      value: run.elevationGainMeters.round().toString(),
+                      unit: 'm',
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ],
@@ -211,9 +233,7 @@ class _SummaryMetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.11),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: ProfileColors.accent.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: AppColors.teal.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,7 +262,7 @@ class _SummaryMetricCard extends StatelessWidget {
           Text(
             unit,
             style: AppTextStyles.bodySm.copyWith(
-              color: ProfileColors.accent,
+              color: AppColors.teal,
               fontSize: 11,
             ),
             maxLines: 1,

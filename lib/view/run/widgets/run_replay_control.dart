@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_formatters.dart';
 
 class RunReplayControl extends StatelessWidget {
@@ -32,8 +32,9 @@ class RunReplayControl extends StatelessWidget {
     final splitPace = currentSplit != null
         ? RunCalculator.formatPace(currentSplit!.paceSecPerKm)
         : '--:--';
-    final splitLabel =
-        currentSplit != null ? 'Km ${currentSplit!.km}' : 'Route';
+    final splitLabel = currentSplit != null
+        ? 'Km ${currentSplit!.km}'
+        : 'Route';
 
     return Container(
       width: double.infinity,
@@ -41,10 +42,10 @@ class RunReplayControl extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: ProfileColors.border),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.05),
+            color: AppColors.dark.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -58,7 +59,7 @@ class RunReplayControl extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: onTogglePlay,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: ProfileColors.dark,
+                  backgroundColor: AppColors.green,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(
@@ -72,7 +73,7 @@ class RunReplayControl extends StatelessWidget {
                 icon: Icon(
                   isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   size: 18,
-                  color: ProfileColors.accent,
+                  color: AppColors.mint,
                 ),
                 label: Text(
                   isPlaying ? 'Pause' : 'Replay',
@@ -83,8 +84,8 @@ class RunReplayControl extends StatelessWidget {
               OutlinedButton(
                 onPressed: onCycleSpeed,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: ProfileColors.dark,
-                  side: const BorderSide(color: ProfileColors.border),
+                  foregroundColor: AppColors.dark,
+                  side: const BorderSide(color: AppColors.border),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 10,
@@ -95,9 +96,7 @@ class RunReplayControl extends StatelessWidget {
                 ),
                 child: Text(
                   '${speed}x',
-                  style: AppTextStyles.labelMd.copyWith(
-                    color: ProfileColors.dark,
-                  ),
+                  style: AppTextStyles.labelMd.copyWith(color: AppColors.dark),
                 ),
               ),
               const SizedBox(width: 10),
@@ -108,7 +107,7 @@ class RunReplayControl extends StatelessWidget {
                     Text(
                       RunFormatters.formatClock(elapsedSeconds),
                       style: AppTextStyles.labelLg.copyWith(
-                        color: ProfileColors.dark,
+                        color: AppColors.dark,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -116,7 +115,7 @@ class RunReplayControl extends StatelessWidget {
                     Text(
                       '$splitLabel • $splitPace /km',
                       style: AppTextStyles.bodySm.copyWith(
-                        color: ProfileColors.mid,
+                        color: AppColors.slate,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -129,16 +128,13 @@ class RunReplayControl extends StatelessWidget {
           const SizedBox(height: 6),
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
-              activeTrackColor: ProfileColors.dark,
-              inactiveTrackColor: ProfileColors.border,
-              thumbColor: ProfileColors.accent,
-              overlayColor: ProfileColors.accent.withValues(alpha: 0.2),
+              activeTrackColor: AppColors.dark,
+              inactiveTrackColor: AppColors.border,
+              thumbColor: AppColors.teal,
+              overlayColor: AppColors.teal.withValues(alpha: 0.2),
               trackHeight: 4,
             ),
-            child: Slider(
-              value: progress.clamp(0.0, 1.0),
-              onChanged: onSeek,
-            ),
+            child: Slider(value: progress.clamp(0.0, 1.0), onChanged: onSeek),
           ),
         ],
       ),

@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/core/app_text_styles.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/run_calculator.dart';
+import 'package:resolve/model/completed_run.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/run_details_screen.dart';
 import 'package:resolve/view/run/widgets/run_controls.dart';
 import 'package:resolve/view/run/widgets/run_gps_badge.dart';
@@ -19,22 +22,86 @@ class RunTrackerScreen extends StatefulWidget {
 }
 
 class _RunTrackerScreenState extends State<RunTrackerScreen> {
+  RunTrackerViewModel? _viewModel;
+  int _lastAnnouncedSplitKm = 0;
+  bool _wakelockEnabled = false;
+
   @override
   void initState() {
     super.initState();
+    _viewModel = context.read<RunTrackerViewModel>();
+    _viewModel!.addListener(_onViewModelChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      context.read<RunTrackerViewModel>().prepare();
+      _viewModel!.prepare();
     });
+  }
+
+  @override
+  void dispose() {
+    _viewModel?.removeListener(_onViewModelChanged);
+    if (_wakelockEnabled) {
+      _setWakelock(false);
+    }
+    super.dispose();
+  }
+
+  void _onViewModelChanged() {
+    final vm = _viewModel;
+    if (vm == null || !mounted) return;
+
+    final shouldKeepAwake =
+        vm.state == RunTrackerState.tracking ||
+        vm.state == RunTrackerState.paused;
+    if (shouldKeepAwake != _wakelockEnabled) {
+      _setWakelock(shouldKeepAwake);
+    }
+
+    if (vm.state == RunTrackerState.ready) {
+      _lastAnnouncedSplitKm = 0;
+      return;
+    }
+
+    final split = vm.lastCompletedSplit;
+    if (vm.state == RunTrackerState.tracking &&
+        split != null &&
+        split.km > _lastAnnouncedSplitKm) {
+      _lastAnnouncedSplitKm = split.km;
+      final km = split.km;
+      final pace = RunCalculator.formatPace(split.paceSecPerKm);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Km $km done — $pace/km'),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+      });
+    }
+  }
+
+  Future<void> _applyWakelock(bool enabled) async {
+    // Platform call failures (e.g. in tests) must never break tracking.
+    try {
+      if (enabled) {
+        await WakelockPlus.enable();
+      } else {
+        await WakelockPlus.disable();
+      }
+    } catch (_) {}
+  }
+
+  void _setWakelock(bool enabled) {
+    _wakelockEnabled = enabled;
+    _applyWakelock(enabled);
   }
 
   Future<void> _handleFinish(RunTrackerViewModel vm) async {
     final saved = await vm.finish();
     if (!mounted || saved == null) return;
     await Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
-        builder: (_) => RunDetailsScreen(run: saved),
-      ),
+      MaterialPageRoute<void>(builder: (_) => RunDetailsScreen(run: saved)),
     );
   }
 
@@ -49,9 +116,9 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: ProfileColors.dark,
+        backgroundColor: AppColors.dark,
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text(
@@ -64,7 +131,7 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
           builder: (context, vm, _) {
             if (vm.state == RunTrackerState.idle) {
               return const Center(
-                child: CircularProgressIndicator(color: ProfileColors.dark),
+                child: CircularProgressIndicator(color: AppColors.green),
               );
             }
 
@@ -111,28 +178,81 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
                         child: Text(
                           statusLabel,
                           style: AppTextStyles.headlineSm.copyWith(
-                            color: ProfileColors.dark,
+                            color: AppColors.dark,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 8),
-                      RunGpsBadge(quality: vm.gpsQuality),
+                      RunGpsBadge(
+                        quality: vm.gpsQuality,
+                        accuracyMeters: vm.lastAccuracyMeters,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 14),
                   RunMapView.live(
                     points: vm.points,
                     isPaused: vm.state == RunTrackerState.paused,
+                    previewPoint: vm.currentPosition == null
+                        ? null
+                        : RoutePoint(
+                            lat: vm.currentPosition!.lat,
+                            lng: vm.currentPosition!.lng,
+                            elapsedSeconds: 0,
+                            time: vm.currentPosition!.time,
+                            accuracyMeters: vm.currentPosition!.accuracyMeters,
+                            altitudeMeters: vm.currentPosition!.altitudeMeters,
+                          ),
                     height: 210,
                   ),
+                  if (vm.isWaitingForGps) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Row(
+                        children: [
+                          const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: AppColors.green,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Searching for GPS… head to open sky for a stronger signal.',
+                              style: AppTextStyles.bodySm.copyWith(
+                                color: AppColors.dark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   RunLiveStats(
                     movingSeconds: vm.movingSeconds,
                     distanceMeters: vm.distanceMeters,
                     currentPaceSecPerKm: vm.currentPaceSecPerKm,
                     avgPaceSecPerKm: vm.avgPaceSecPerKm,
+                    currentSpeedKmh: vm.currentSpeedKmh,
+                    estimatedCaloriesKcal: vm.estimatedCaloriesKcal,
+                    elevationGainMeters: vm.elevationGainMeters,
+                    lastSplitPaceSecPerKm: vm.lastCompletedSplit?.paceSecPerKm,
+                    lastSplitKm: vm.lastCompletedSplit?.km,
+                    progressToNextKm: vm.progressToNextKm,
+                    distanceToNextKmMeters: vm.distanceToNextKmMeters,
                   ),
                   if (vm.errorMessage != null) ...[
                     const SizedBox(height: 14),
@@ -142,21 +262,21 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: ProfileColors.border),
+                        border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
                         children: [
                           const Icon(
                             Icons.info_outline_rounded,
                             size: 20,
-                            color: ProfileColors.dark,
+                            color: AppColors.dark,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               vm.errorMessage!,
                               style: AppTextStyles.bodySm.copyWith(
-                                color: ProfileColors.dark,
+                                color: AppColors.dark,
                               ),
                             ),
                           ),
@@ -165,7 +285,7 @@ class _RunTrackerScreenState extends State<RunTrackerScreen> {
                             icon: const Icon(
                               Icons.close_rounded,
                               size: 18,
-                              color: ProfileColors.mid,
+                              color: AppColors.slate,
                             ),
                             visualDensity: VisualDensity.compact,
                           ),
@@ -214,9 +334,9 @@ class _RecoverableRunCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: ProfileColors.accent.withValues(alpha: 0.22),
+        color: AppColors.teal.withValues(alpha: 0.22),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: ProfileColors.dark),
+        border: Border.all(color: AppColors.dark),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,15 +346,13 @@ class _RecoverableRunCard extends StatelessWidget {
               const Icon(
                 Icons.restore_rounded,
                 size: 20,
-                color: ProfileColors.dark,
+                color: AppColors.dark,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   'Unfinished run found',
-                  style: AppTextStyles.labelLg.copyWith(
-                    color: ProfileColors.dark,
-                  ),
+                  style: AppTextStyles.labelLg.copyWith(color: AppColors.dark),
                 ),
               ),
             ],
@@ -242,7 +360,7 @@ class _RecoverableRunCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '$mins:$secs moving time • $pointCount GPS points saved',
-            style: AppTextStyles.bodySm.copyWith(color: ProfileColors.mid),
+            style: AppTextStyles.bodySm.copyWith(color: AppColors.slate),
           ),
           const SizedBox(height: 12),
           Row(
@@ -251,7 +369,7 @@ class _RecoverableRunCard extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: onResume,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: ProfileColors.dark,
+                    backgroundColor: AppColors.green,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -268,17 +386,15 @@ class _RecoverableRunCard extends StatelessWidget {
               OutlinedButton(
                 onPressed: onDiscard,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: ProfileColors.dark,
-                  side: const BorderSide(color: ProfileColors.dark),
+                  foregroundColor: AppColors.dark,
+                  side: const BorderSide(color: AppColors.border),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 child: Text(
                   'Discard',
-                  style: AppTextStyles.labelMd.copyWith(
-                    color: ProfileColors.dark,
-                  ),
+                  style: AppTextStyles.labelMd.copyWith(color: AppColors.dark),
                 ),
               ),
             ],

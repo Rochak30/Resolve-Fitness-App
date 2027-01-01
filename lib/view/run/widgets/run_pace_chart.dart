@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_colors.dart';
 
 class RunPaceChart extends StatefulWidget {
@@ -73,10 +73,10 @@ class _RunPaceChartState extends State<RunPaceChart>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: ProfileColors.border),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.05),
+            color: AppColors.dark.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -90,14 +90,12 @@ class _RunPaceChartState extends State<RunPaceChart>
               Expanded(
                 child: Text(
                   'Pace per kilometre',
-                  style: AppTextStyles.labelLg.copyWith(
-                    color: ProfileColors.dark,
-                  ),
+                  style: AppTextStyles.labelLg.copyWith(color: AppColors.dark),
                 ),
               ),
               Text(
                 'Avg ${RunCalculator.formatPace(widget.run.avgPaceSecPerKm)} /km',
-                style: AppTextStyles.bodySm.copyWith(color: ProfileColors.mid),
+                style: AppTextStyles.bodySm.copyWith(color: AppColors.slate),
               ),
             ],
           ),
@@ -107,12 +105,11 @@ class _RunPaceChartState extends State<RunPaceChart>
               const labelWidth = 54.0;
               const paceWidth = 46.0;
               const gap = 8.0;
-              final barAreaWidth = (constraints.maxWidth -
-                      labelWidth -
-                      paceWidth -
-                      gap * 2)
-                  .clamp(60.0, double.infinity);
-              final avgLineLeft = labelWidth + gap + (barAreaWidth * avgFraction);
+              final barAreaWidth =
+                  (constraints.maxWidth - labelWidth - paceWidth - gap * 2)
+                      .clamp(60.0, double.infinity);
+              final avgLineLeft =
+                  labelWidth + gap + (barAreaWidth * avgFraction);
 
               return Stack(
                 children: [
@@ -171,10 +168,10 @@ class _RunPaceChartState extends State<RunPaceChart>
     final isSelected = widget.selectedKm == split.km;
 
     final Color barColor = isFastest
-        ? ProfileColors.accent
+        ? AppColors.teal
         : isSlowest
-            ? RunColors.slowOrange
-            : ProfileColors.mid;
+        ? RunColors.slowOrange
+        : AppColors.slate;
 
     final targetFraction = (split.paceSecPerKm / maxPace).clamp(0.12, 1.0);
     final kmLabel = split.isPartial
@@ -204,7 +201,7 @@ class _RunPaceChartState extends State<RunPaceChart>
                 child: Text(
                   kmLabel,
                   style: AppTextStyles.labelMd.copyWith(
-                    color: isSelected ? ProfileColors.dark : ProfileColors.mid,
+                    color: isSelected ? AppColors.dark : AppColors.slate,
                     fontSize: 12,
                   ),
                   maxLines: 1,
@@ -232,7 +229,7 @@ class _RunPaceChartState extends State<RunPaceChart>
                       height: 18,
                       alignment: Alignment.centerLeft,
                       decoration: BoxDecoration(
-                        color: ProfileColors.background,
+                        color: AppColors.background,
                         borderRadius: BorderRadius.circular(9),
                       ),
                       child: FractionallySizedBox(
@@ -245,10 +242,7 @@ class _RunPaceChartState extends State<RunPaceChart>
                             color: barColor,
                             borderRadius: BorderRadius.circular(9),
                             border: isSelected
-                                ? Border.all(
-                                    color: ProfileColors.dark,
-                                    width: 2,
-                                  )
+                                ? Border.all(color: AppColors.dark, width: 2)
                                 : null,
                           ),
                         ),
@@ -264,7 +258,7 @@ class _RunPaceChartState extends State<RunPaceChart>
                   paceLabel,
                   textAlign: TextAlign.right,
                   style: AppTextStyles.labelMd.copyWith(
-                    color: ProfileColors.dark,
+                    color: AppColors.dark,
                     fontSize: 12,
                   ),
                   maxLines: 1,
@@ -284,7 +278,7 @@ class _DashedLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = ProfileColors.dark.withValues(alpha: 0.45)
+      ..color = AppColors.dark.withValues(alpha: 0.45)
       ..strokeWidth = 1.5;
 
     const dashHeight = 4.0;

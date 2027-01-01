@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
-
 class GpsFix {
   final double lat;
   final double lng;
   final double accuracyMeters;
   final DateTime time;
   final double speed;
+  final double? altitudeMeters;
 
   const GpsFix({
     required this.lat,
@@ -17,9 +17,9 @@ class GpsFix {
     required this.accuracyMeters,
     required this.time,
     required this.speed,
+    this.altitudeMeters,
   });
 }
-
 
 abstract class LocationRepository {
   Future<LocationPermission> checkPermission();
@@ -27,9 +27,13 @@ abstract class LocationRepository {
   Future<bool> isLocationServiceEnabled();
   Future<bool> openAppSettings();
   Future<bool> openLocationSettings();
+
+  /// One-shot best fix, used to warm up GPS and centre the live map
+  /// before a run starts. Returns null when no fix is available.
+  Future<GpsFix?> getCurrentPosition();
+
   Stream<GpsFix> positions();
 }
-
 
 class GeolocatorLocationRepository implements LocationRepository {
   @override
@@ -55,6 +59,28 @@ class GeolocatorLocationRepository implements LocationRepository {
   @override
   Future<bool> openLocationSettings() {
     return Geolocator.openLocationSettings();
+  }
+
+  @override
+  Future<GpsFix?> getCurrentPosition() async {
+    try {
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.best,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
+      return GpsFix(
+        lat: position.latitude,
+        lng: position.longitude,
+        accuracyMeters: position.accuracy,
+        time: position.timestamp,
+        speed: position.speed,
+        altitudeMeters: position.altitude,
+      );
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
@@ -107,6 +133,7 @@ class GeolocatorLocationRepository implements LocationRepository {
               accuracyMeters: position.accuracy,
               time: position.timestamp,
               speed: position.speed,
+              altitudeMeters: position.altitude,
             ),
           );
         },

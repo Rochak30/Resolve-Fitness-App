@@ -3,8 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
-
+import 'package:resolve/core/app_colors.dart';
 
 class RunRoutePreview extends StatelessWidget {
   final List<RoutePoint> points;
@@ -30,7 +29,7 @@ class RunRoutePreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(compact ? 12 : 18),
-        border: Border.all(color: ProfileColors.border),
+        border: Border.all(color: AppColors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: points.length < 2
@@ -43,7 +42,7 @@ class RunRoutePreview extends StatelessWidget {
                     Icon(
                       Icons.route_outlined,
                       size: compact ? 22 : 30,
-                      color: ProfileColors.mid.withValues(alpha: 0.7),
+                      color: AppColors.slate.withValues(alpha: 0.7),
                     ),
                     if (!compact) ...[
                       const SizedBox(height: 8),
@@ -53,7 +52,7 @@ class RunRoutePreview extends StatelessWidget {
                             : 'Keep moving to draw your route',
                         textAlign: TextAlign.center,
                         style: AppTextStyles.bodySm.copyWith(
-                          color: ProfileColors.mid,
+                          color: AppColors.slate,
                         ),
                       ),
                     ],
@@ -133,7 +132,7 @@ class _RunRoutePainter extends CustomPainter {
         return Offset(size.width / 2.0, size.height / 2.0);
       }
       final x = offsetX + ((p.lng - minLng) * cosLat) * scaleX;
-      
+
       final y = offsetY + (maxLat - p.lat) * scaleY;
       return Offset(x, y);
     }
@@ -147,7 +146,7 @@ class _RunRoutePainter extends CustomPainter {
     }
 
     final routePaint = Paint()
-      ..color = ProfileColors.dark
+      ..color = AppColors.dark
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round
@@ -156,8 +155,8 @@ class _RunRoutePainter extends CustomPainter {
     canvas.drawPath(path, routePaint);
 
     if (showEndpoints) {
-      final startPaint = Paint()..color = ProfileColors.accent;
-      final endPaint = Paint()..color = ProfileColors.dark;
+      final startPaint = Paint()..color = AppColors.teal;
+      final endPaint = Paint()..color = AppColors.dark;
       final borderPaint = Paint()
         ..color = Colors.white
         ..style = PaintingStyle.stroke

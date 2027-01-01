@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_insight_list.dart';
 import 'package:resolve/view/run/widgets/run_map_view.dart';
 import 'package:resolve/view/run/widgets/run_pace_chart.dart';
@@ -17,11 +17,7 @@ class RunDetailsScreen extends StatelessWidget {
   final CompletedRun? run;
   final String? runId;
 
-  const RunDetailsScreen({
-    super.key,
-    this.run,
-    this.runId,
-  });
+  const RunDetailsScreen({super.key, this.run, this.runId});
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +46,9 @@ class _RunDetailsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: ProfileColors.dark,
+        backgroundColor: AppColors.dark,
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text(
@@ -68,12 +64,12 @@ class _RunDetailsBody extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircularProgressIndicator(color: ProfileColors.dark),
+                    const CircularProgressIndicator(color: AppColors.green),
                     const SizedBox(height: 12),
                     Text(
                       'Loading run details...',
                       style: AppTextStyles.bodyMd.copyWith(
-                        color: ProfileColors.mid,
+                        color: AppColors.slate,
                       ),
                     ),
                   ],
@@ -99,8 +95,7 @@ class _RunDetailsBody extends StatelessWidget {
                 title: 'Run unavailable',
                 message: vm.errorMessage ?? 'This run could not be loaded.',
                 actionLabel: runId != null ? 'Retry' : null,
-                onAction:
-                    runId != null ? () => vm.loadById(runId!) : null,
+                onAction: runId != null ? () => vm.loadById(runId!) : null,
               );
             }
 
@@ -143,7 +138,7 @@ class _RunDetailsBody extends StatelessWidget {
                 Text(
                   'Per-kilometre splits',
                   style: AppTextStyles.headlineSm.copyWith(
-                    color: ProfileColors.dark,
+                    color: AppColors.dark,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -165,7 +160,7 @@ class _RunDetailsBody extends StatelessWidget {
                   Text(
                     'Run insights',
                     style: AppTextStyles.headlineSm.copyWith(
-                      color: ProfileColors.dark,
+                      color: AppColors.dark,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -206,31 +201,29 @@ class _DetailStateCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: ProfileColors.border),
+            border: Border.all(color: AppColors.border),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 36, color: ProfileColors.dark),
+              Icon(icon, size: 36, color: AppColors.dark),
               const SizedBox(height: 12),
               Text(
                 title,
-                style: AppTextStyles.headlineSm.copyWith(
-                  color: ProfileColors.dark,
-                ),
+                style: AppTextStyles.headlineSm.copyWith(color: AppColors.dark),
               ),
               const SizedBox(height: 6),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMd.copyWith(color: ProfileColors.mid),
+                style: AppTextStyles.bodyMd.copyWith(color: AppColors.slate),
               ),
               if (actionLabel != null && onAction != null) ...[
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: onAction,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: ProfileColors.dark,
+                    backgroundColor: AppColors.green,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(

@@ -4,7 +4,7 @@ import 'package:resolve/core/app_routes.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/run_details_screen.dart';
 import 'package:resolve/view/run/widgets/run_formatters.dart';
 import 'package:resolve/view/run/widgets/run_route_preview.dart';
@@ -31,10 +31,12 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     Navigator.of(context).push(
       PageRouteBuilder<void>(
-        transitionDuration:
-            reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
-        reverseTransitionDuration:
-            reduceMotion ? Duration.zero : const Duration(milliseconds: 240),
+        transitionDuration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 300),
+        reverseTransitionDuration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 240),
         pageBuilder: (_, _, _) => RunDetailsScreen(run: run),
         transitionsBuilder: (_, animation, _, child) {
           if (reduceMotion) return child;
@@ -57,10 +59,7 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
     );
   }
 
-  Future<void> _confirmDelete(
-    RunHistoryViewModel vm,
-    CompletedRun run,
-  ) async {
+  Future<void> _confirmDelete(RunHistoryViewModel vm, CompletedRun run) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -89,9 +88,9 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ProfileColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: ProfileColors.dark,
+        backgroundColor: AppColors.dark,
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text(
@@ -107,12 +106,12 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircularProgressIndicator(color: ProfileColors.dark),
+                    const CircularProgressIndicator(color: AppColors.green),
                     const SizedBox(height: 12),
                     Text(
                       'Loading your runs...',
                       style: AppTextStyles.bodyMd.copyWith(
-                        color: ProfileColors.mid,
+                        color: AppColors.slate,
                       ),
                     ),
                   ],
@@ -124,7 +123,8 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
               return _RunHistoryStateCard(
                 icon: Icons.lock_outline_rounded,
                 title: 'Please log in',
-                message: 'Sign in to view your recorded runs and split analytics.',
+                message:
+                    'Sign in to view your recorded runs and split analytics.',
                 actionLabel: 'Log in',
                 onAction: () =>
                     Navigator.of(context).pushNamed(AppRoutes.login),
@@ -145,8 +145,7 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
               return _RunHistoryStateCard(
                 icon: Icons.directions_run_rounded,
                 title: 'No runs recorded yet',
-                message:
-                    'Start your first outdoor run to track distance, route map, and per-kilometre splits.',
+                message: 'Start your first outdoor run to track distance, route map, and per-kilometre splits.',
                 actionLabel: 'Start a run',
                 onAction: () =>
                     Navigator.of(context).pushNamed(AppRoutes.runTracker),
@@ -154,7 +153,7 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
             }
 
             return RefreshIndicator(
-              color: ProfileColors.dark,
+              color: AppColors.green,
               onRefresh: vm.load,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -194,8 +193,9 @@ class _RunHistorySummaryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
-    final duration =
-        reduceMotion ? Duration.zero : const Duration(milliseconds: 600);
+    final duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 600);
 
     return Container(
       width: double.infinity,
@@ -205,14 +205,11 @@ class _RunHistorySummaryHeader extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            ProfileColors.dark,
-            ProfileColors.mid,
-          ],
+          colors: [AppColors.dark, AppColors.slate],
         ),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.14),
+            color: AppColors.dark.withValues(alpha: 0.14),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -227,10 +224,7 @@ class _RunHistorySummaryHeader extends StatelessWidget {
               curve: Curves.easeOutCubic,
               builder: (context, value, _) {
                 final count = reduceMotion ? totalRuns : value.round();
-                return _HeaderMetric(
-                  label: 'TOTAL RUNS',
-                  value: '$count',
-                );
+                return _HeaderMetric(label: 'TOTAL RUNS', value: '$count');
               },
             ),
           ),
@@ -271,10 +265,7 @@ class _HeaderMetric extends StatelessWidget {
   final String label;
   final String value;
 
-  const _HeaderMetric({
-    required this.label,
-    required this.value,
-  });
+  const _HeaderMetric({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -339,10 +330,10 @@ class _RunHistoryCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: ProfileColors.border),
+            border: Border.all(color: AppColors.border),
             boxShadow: [
               BoxShadow(
-                color: ProfileColors.dark.withValues(alpha: 0.05),
+                color: AppColors.dark.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -378,7 +369,7 @@ class _RunHistoryCard extends StatelessWidget {
                                 '${RunFormatters.formatDate(run.startedAt)} • '
                                 '${RunFormatters.formatTime(run.startedAt)}',
                                 style: AppTextStyles.bodySm.copyWith(
-                                  color: ProfileColors.mid,
+                                  color: AppColors.slate,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -390,7 +381,7 @@ class _RunHistoryCard extends StatelessWidget {
                               icon: const Icon(
                                 Icons.delete_outline_rounded,
                                 size: 20,
-                                color: ProfileColors.mid,
+                                color: AppColors.slate,
                               ),
                               visualDensity: VisualDensity.compact,
                               padding: EdgeInsets.zero,
@@ -402,7 +393,7 @@ class _RunHistoryCard extends StatelessWidget {
                         Text(
                           '${RunFormatters.formatDistanceKm(run.distanceMeters)} km',
                           style: AppTextStyles.headlineSm.copyWith(
-                            color: ProfileColors.dark,
+                            color: AppColors.dark,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -415,14 +406,14 @@ class _RunHistoryCard extends StatelessWidget {
                             Text(
                               RunFormatters.formatClock(run.durationSeconds),
                               style: AppTextStyles.labelMd.copyWith(
-                                color: ProfileColors.mid,
+                                color: AppColors.slate,
                                 fontSize: 12,
                               ),
                             ),
                             Text(
                               '${RunCalculator.formatPace(run.avgPaceSecPerKm)} /km',
                               style: AppTextStyles.labelMd.copyWith(
-                                color: ProfileColors.dark,
+                                color: AppColors.dark,
                                 fontSize: 12,
                               ),
                             ),
@@ -441,7 +432,7 @@ class _RunHistoryCard extends StatelessWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: ProfileColors.accent.withValues(alpha: 0.22),
+                    color: AppColors.teal.withValues(alpha: 0.22),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -450,14 +441,14 @@ class _RunHistoryCard extends StatelessWidget {
                       const Icon(
                         Icons.bolt_rounded,
                         size: 14,
-                        color: ProfileColors.dark,
+                        color: AppColors.dark,
                       ),
                       const SizedBox(width: 4),
                       Flexible(
                         child: Text(
                           'Fastest km: Km ${fastest.km} (${RunCalculator.formatPace(fastest.paceSecPerKm)} /km)',
                           style: AppTextStyles.labelSm.copyWith(
-                            color: ProfileColors.dark,
+                            color: AppColors.dark,
                             fontSize: 10.5,
                           ),
                           maxLines: 1,
@@ -502,7 +493,7 @@ class _RunHistoryStateCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: ProfileColors.border),
+            border: Border.all(color: AppColors.border),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -511,31 +502,29 @@ class _RunHistoryStateCard extends StatelessWidget {
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
-                  color: ProfileColors.accent.withValues(alpha: 0.22),
+                  color: AppColors.teal.withValues(alpha: 0.22),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 30, color: ProfileColors.dark),
+                child: Icon(icon, size: 30, color: AppColors.dark),
               ),
               const SizedBox(height: 16),
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.headlineSm.copyWith(
-                  color: ProfileColors.dark,
-                ),
+                style: AppTextStyles.headlineSm.copyWith(color: AppColors.dark),
               ),
               const SizedBox(height: 8),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMd.copyWith(color: ProfileColors.mid),
+                style: AppTextStyles.bodyMd.copyWith(color: AppColors.slate),
               ),
               if (actionLabel != null && onAction != null) ...[
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: onAction,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: ProfileColors.dark,
+                    backgroundColor: AppColors.green,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(

@@ -8,8 +8,8 @@ const double _startLat = 27.7172;
 const double _startLng = 85.3240;
 const double _metersPerLatDegree = math.pi * 6371000.0 / 180.0;
 
-double _latAfterMeters(double meters) => _startLat + (meters / _metersPerLatDegree);
-
+double _latAfterMeters(double meters) =>
+    _startLat + (meters / _metersPerLatDegree);
 
 List<RoutePoint> _buildSegmentRun({
   required List<({double meters, int secondsPerKm, int stepMeters})> segments,
@@ -87,9 +87,7 @@ void main() {
   group('RunCalculator', () {
     test('3 km at constant pace gives 3 equal splits', () {
       final points = _buildSegmentRun(
-        segments: [
-          (meters: 3000, secondsPerKm: 300, stepMeters: 100),
-        ],
+        segments: [(meters: 3000, secondsPerKm: 300, stepMeters: 100)],
       );
 
       final splits = RunCalculator.computeSplits(points);
@@ -121,24 +119,27 @@ void main() {
       expect(run.slowestSplit!.km, 1);
     });
 
-    test('final 0.5 km gives a partial split that is never fastest or slowest', () {
-      final points = _buildSegmentRun(
-        segments: [
-          (meters: 1000, secondsPerKm: 360, stepMeters: 100),
-          (meters: 1000, secondsPerKm: 320, stepMeters: 100),
-          (meters: 500, secondsPerKm: 200, stepMeters: 100),
-        ],
-      );
+    test(
+      'final 0.5 km gives a partial split that is never fastest or slowest',
+      () {
+        final points = _buildSegmentRun(
+          segments: [
+            (meters: 1000, secondsPerKm: 360, stepMeters: 100),
+            (meters: 1000, secondsPerKm: 320, stepMeters: 100),
+            (meters: 500, secondsPerKm: 200, stepMeters: 100),
+          ],
+        );
 
-      final run = _runFromPoints('r_partial', points);
+        final run = _runFromPoints('r_partial', points);
 
-      expect(run.splits.length, 3);
-      expect(run.splits[2].isPartial, isTrue);
-      expect(run.splits[2].km, 3);
-      expect(run.splits[2].distanceMeters, closeTo(500.0, 0.01));
-      expect(run.fastestSplit!.km, 2);
-      expect(run.slowestSplit!.km, 1);
-    });
+        expect(run.splits.length, 3);
+        expect(run.splits[2].isPartial, isTrue);
+        expect(run.splits[2].km, 3);
+        expect(run.splits[2].distanceMeters, closeTo(500.0, 0.01));
+        expect(run.fastestSplit!.km, 2);
+        expect(run.slowestSplit!.km, 1);
+      },
+    );
 
     test('paused time is excluded from split duration and pace', () {
       final points = _buildSegmentRun(
@@ -146,7 +147,7 @@ void main() {
           (meters: 1000, secondsPerKm: 300, stepMeters: 100),
           (meters: 1000, secondsPerKm: 300, stepMeters: 100),
         ],
-        pauseSecondsAfterFirstSegment: 600, 
+        pauseSecondsAfterFirstSegment: 600,
       );
 
       final splits = RunCalculator.computeSplits(points);
@@ -175,7 +176,7 @@ void main() {
           time: t0.add(const Duration(seconds: 20)),
           accuracyMeters: 40.0,
         ),
-       
+
         RoutePoint(
           lat: _latAfterMeters(100),
           lng: _startLng,
@@ -183,7 +184,7 @@ void main() {
           time: t0.add(const Duration(seconds: 30)),
           accuracyMeters: 8.0,
         ),
-        
+
         RoutePoint(
           lat: _latAfterMeters(600),
           lng: _startLng,
@@ -191,7 +192,7 @@ void main() {
           time: t0.add(const Duration(seconds: 35)),
           accuracyMeters: 5.0,
         ),
-        
+
         RoutePoint(
           lat: _latAfterMeters(200),
           lng: _startLng,
@@ -211,9 +212,7 @@ void main() {
 
     test('under 1 km gives no full splits and no fastest or slowest', () {
       final points = _buildSegmentRun(
-        segments: [
-          (meters: 800, secondsPerKm: 330, stepMeters: 100),
-        ],
+        segments: [(meters: 800, secondsPerKm: 330, stepMeters: 100)],
       );
 
       final run = _runFromPoints('r_short', points);
@@ -231,50 +230,102 @@ void main() {
       expect(RunCalculator.formatPace(0), '--:--');
     });
 
-    test('cumulativeMeters increases along the route and survives simplification',
-        () {
-      final points = _buildSegmentRun(
-        segments: [
-          (meters: 2000, secondsPerKm: 300, stepMeters: 10),
-        ],
-      );
-
-      final withDist = RunCalculator.addCumulativeDistance(points);
-      for (int i = 1; i < withDist.length; i++) {
-        expect(
-          withDist[i].cumulativeMeters,
-          greaterThan(withDist[i - 1].cumulativeMeters),
-        );
-      }
-
-      final simplified = RunCalculator.simplifyRoute(withDist, maxPoints: 25);
-
-      expect(simplified.length, lessThanOrEqualTo(25));
-      expect(simplified.first.lat, withDist.first.lat);
-      expect(simplified.last.lat, withDist.last.lat);
-      expect(simplified.first.cumulativeMeters, 0.0);
+    test('estimateCaloriesKcal is ~1 kcal per kg per km', () {
+      expect(RunCalculator.estimateCaloriesKcal(1000), closeTo(70.0, 0.001));
       expect(
-        simplified.last.cumulativeMeters,
-        closeTo(withDist.last.cumulativeMeters, 0.001),
+        RunCalculator.estimateCaloriesKcal(5000, weightKg: 80),
+        closeTo(400.0, 0.001),
       );
-      for (int i = 1; i < simplified.length; i++) {
-        expect(
-          simplified[i].cumulativeMeters,
-          greaterThan(simplified[i - 1].cumulativeMeters),
-        );
-      }
+      expect(RunCalculator.estimateCaloriesKcal(0), 0.0);
+      expect(RunCalculator.estimateCaloriesKcal(-5), 0.0);
+      expect(RunCalculator.estimateCaloriesKcal(1000, weightKg: 0), 0.0);
     });
+
+    test('elevationGainMeters sums climbs above the 1 m deadband', () {
+      final t0 = DateTime(2026, 12, 29, 7, 0, 0);
+      RoutePoint at(double altitude, int i) => RoutePoint(
+        lat: _latAfterMeters(i * 50.0),
+        lng: _startLng,
+        elapsedSeconds: i * 10,
+        time: t0.add(Duration(seconds: i * 10)),
+        altitudeMeters: altitude,
+      );
+
+      // Flat jitter within +/-1 m counts nothing.
+      expect(
+        RunCalculator.elevationGainMeters([
+          at(100, 0),
+          at(100.5, 1),
+          at(99.6, 2),
+          at(100.4, 3),
+        ]),
+        0.0,
+      );
+      // +20 m climb, -15 m dip (re-baselines), +5 m climb = 25 m gain.
+      expect(
+        RunCalculator.elevationGainMeters([
+          at(100, 0),
+          at(120, 1),
+          at(105, 2),
+          at(110, 3),
+        ]),
+        closeTo(25.0, 0.001),
+      );
+      // Points without altitude are ignored.
+      expect(
+        RunCalculator.elevationGainMeters([
+          RoutePoint(
+            lat: _startLat,
+            lng: _startLng,
+            elapsedSeconds: 0,
+            time: t0,
+          ),
+          at(100, 1),
+        ]),
+        0.0,
+      );
+      expect(RunCalculator.elevationGainMeters(const []), 0.0);
+    });
+
+    test(
+      'cumulativeMeters increases along the route and survives simplification',
+      () {
+        final points = _buildSegmentRun(
+          segments: [(meters: 2000, secondsPerKm: 300, stepMeters: 10)],
+        );
+
+        final withDist = RunCalculator.addCumulativeDistance(points);
+        for (int i = 1; i < withDist.length; i++) {
+          expect(
+            withDist[i].cumulativeMeters,
+            greaterThan(withDist[i - 1].cumulativeMeters),
+          );
+        }
+
+        final simplified = RunCalculator.simplifyRoute(withDist, maxPoints: 25);
+
+        expect(simplified.length, lessThanOrEqualTo(25));
+        expect(simplified.first.lat, withDist.first.lat);
+        expect(simplified.last.lat, withDist.last.lat);
+        expect(simplified.first.cumulativeMeters, 0.0);
+        expect(
+          simplified.last.cumulativeMeters,
+          closeTo(withDist.last.cumulativeMeters, 0.001),
+        );
+        for (int i = 1; i < simplified.length; i++) {
+          expect(
+            simplified[i].cumulativeMeters,
+            greaterThan(simplified[i - 1].cumulativeMeters),
+          );
+        }
+      },
+    );
 
     test('endLat/endLng sits between the two surrounding points', () {
       final t0 = DateTime(2026, 12, 29, 7, 0, 0);
-      
+
       final points = [
-        RoutePoint(
-          lat: _startLat,
-          lng: _startLng,
-          elapsedSeconds: 0,
-          time: t0,
-        ),
+        RoutePoint(lat: _startLat, lng: _startLng, elapsedSeconds: 0, time: t0),
         RoutePoint(
           lat: _latAfterMeters(800),
           lng: _startLng + 0.001,
@@ -310,8 +361,9 @@ void main() {
         final run = _runFromPoints('fade', points);
 
         final insights = RunCalculator.buildInsights(run, previousRuns: [run]);
-        final fadeInsights =
-            insights.where((i) => i.kind == RunInsightKind.fade).toList();
+        final fadeInsights = insights
+            .where((i) => i.kind == RunInsightKind.fade)
+            .toList();
 
         expect(fadeInsights, hasLength(1));
         expect(fadeInsights.first.message, contains('20%'));
@@ -328,8 +380,9 @@ void main() {
         final run = _runFromPoints('neg', points);
 
         final insights = RunCalculator.buildInsights(run, previousRuns: [run]);
-        final pacingInsights =
-            insights.where((i) => i.kind == RunInsightKind.pacing).toList();
+        final pacingInsights = insights
+            .where((i) => i.kind == RunInsightKind.pacing)
+            .toList();
 
         expect(
           pacingInsights.any(
@@ -414,9 +467,7 @@ void main() {
     });
 
     group('re-baseline protection', () {
-      test(
-          'bad first point far away followed by 20 good points keeps only good points',
-          () {
+      test('bad first point far away followed by 20 good points keeps only good points', () {
         final t0 = DateTime(2026, 12, 29, 7, 0, 0);
         final raw = <RoutePoint>[
           RoutePoint(
@@ -447,9 +498,7 @@ void main() {
         );
       });
 
-      test(
-          '2 km jump in the middle followed by 10 good points adds no jump distance',
-          () {
+      test('2 km jump in the middle followed by 10 good points adds no jump distance', () {
         final t0 = DateTime(2026, 12, 29, 7, 0, 0);
         final raw = <RoutePoint>[
           for (var i = 0; i < 5; i++)
@@ -486,9 +535,7 @@ void main() {
         expect(splits.first.distanceMeters, closeTo(195.0, 1.5));
       });
 
-      test(
-          'poor accuracy points do not count toward filterPoints re-baseline counter',
-          () {
+      test('poor accuracy points do not count toward filterPoints re-baseline counter', () {
         final t0 = DateTime(2026, 12, 29, 7, 0, 0);
         final raw = <RoutePoint>[
           RoutePoint(

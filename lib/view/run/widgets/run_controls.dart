@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/viewmodel/run_tracker_viewmodel.dart';
 
 class RunControls extends StatelessWidget {
@@ -29,7 +29,7 @@ class RunControls extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(color: ProfileColors.dark),
+            CircularProgressIndicator(color: AppColors.green),
             SizedBox(height: 10),
             Text('Saving your run...'),
           ],
@@ -44,7 +44,7 @@ class RunControls extends StatelessWidget {
         child: ElevatedButton.icon(
           onPressed: onStart,
           style: ElevatedButton.styleFrom(
-            backgroundColor: ProfileColors.dark,
+            backgroundColor: AppColors.green,
             foregroundColor: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(
@@ -54,7 +54,7 @@ class RunControls extends StatelessWidget {
           icon: const Icon(
             Icons.play_arrow_rounded,
             size: 26,
-            color: ProfileColors.accent,
+            color: AppColors.mint,
           ),
           label: Text(
             'Start Run',
@@ -73,8 +73,8 @@ class RunControls extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: onPause,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: ProfileColors.dark,
-                  side: const BorderSide(color: ProfileColors.dark, width: 1.5),
+                  foregroundColor: AppColors.dark,
+                  side: const BorderSide(color: AppColors.dark, width: 1.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -82,9 +82,7 @@ class RunControls extends StatelessWidget {
                 icon: const Icon(Icons.pause_rounded),
                 label: Text(
                   'Pause',
-                  style: AppTextStyles.labelLg.copyWith(
-                    color: ProfileColors.dark,
-                  ),
+                  style: AppTextStyles.labelLg.copyWith(color: AppColors.dark),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -92,9 +90,7 @@ class RunControls extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Expanded(
-            child: _HoldToFinishButton(onFinish: onFinish),
-          ),
+          Expanded(child: _HoldToFinishButton(onFinish: onFinish)),
         ],
       );
     }
@@ -111,7 +107,7 @@ class RunControls extends StatelessWidget {
                   child: ElevatedButton.icon(
                     onPressed: onResume,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: ProfileColors.dark,
+                      backgroundColor: AppColors.green,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -120,7 +116,7 @@ class RunControls extends StatelessWidget {
                     ),
                     icon: const Icon(
                       Icons.play_arrow_rounded,
-                      color: ProfileColors.accent,
+                      color: AppColors.mint,
                     ),
                     label: Text(
                       'Resume',
@@ -134,9 +130,7 @@ class RunControls extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              Expanded(
-                child: _HoldToFinishButton(onFinish: onFinish),
-              ),
+              Expanded(child: _HoldToFinishButton(onFinish: onFinish)),
             ],
           ),
           const SizedBox(height: 10),
@@ -145,11 +139,11 @@ class RunControls extends StatelessWidget {
             icon: const Icon(
               Icons.delete_outline_rounded,
               size: 18,
-              color: ProfileColors.mid,
+              color: AppColors.slate,
             ),
             label: Text(
               'Discard run',
-              style: AppTextStyles.labelMd.copyWith(color: ProfileColors.mid),
+              style: AppTextStyles.labelMd.copyWith(color: AppColors.slate),
             ),
           ),
         ],
@@ -177,15 +171,16 @@ class _HoldToFinishButtonState extends State<_HoldToFinishButton>
   @override
   void initState() {
     super.initState();
-    _holdController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1500),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed && !_triggered) {
-          _triggered = true;
-          widget.onFinish();
-        }
-      });
+    _holdController =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 1500),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed && !_triggered) {
+            _triggered = true;
+            widget.onFinish();
+          }
+        });
   }
 
   @override
@@ -220,12 +215,9 @@ class _HoldToFinishButtonState extends State<_HoldToFinishButton>
             height: 54,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: ProfileColors.accent.withValues(alpha: 0.25),
+              color: AppColors.teal.withValues(alpha: 0.25),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: ProfileColors.dark,
-                width: 1.5,
-              ),
+              border: Border.all(color: AppColors.dark, width: 1.5),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -241,15 +233,15 @@ class _HoldToFinishButtonState extends State<_HoldToFinishButton>
                             ? (progress > 0 ? 1.0 : 0.0)
                             : progress,
                         strokeWidth: 3,
-                        backgroundColor: ProfileColors.border,
+                        backgroundColor: AppColors.border,
                         valueColor: const AlwaysStoppedAnimation<Color>(
-                          ProfileColors.dark,
+                          AppColors.green,
                         ),
                       ),
                       const Icon(
                         Icons.stop_rounded,
                         size: 14,
-                        color: ProfileColors.dark,
+                        color: AppColors.dark,
                       ),
                     ],
                   ),
@@ -259,7 +251,7 @@ class _HoldToFinishButtonState extends State<_HoldToFinishButton>
                   child: Text(
                     progress > 0 ? 'Keep holding...' : 'Hold to Finish',
                     style: AppTextStyles.labelMd.copyWith(
-                      color: ProfileColors.dark,
+                      color: AppColors.dark,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

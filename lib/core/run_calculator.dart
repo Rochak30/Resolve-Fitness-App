@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:resolve/model/completed_run.dart';
 
-
 class RunCalculator {
   RunCalculator._();
 
@@ -10,7 +9,6 @@ class RunCalculator {
   static const double maxAccuracyMeters = 25.0;
   static const double maxSpeedMetersPerSec = 12.0;
   static const double _splitDistanceMeters = 1000.0;
-
 
   static double distanceMeters(
     double lat1,
@@ -23,7 +21,8 @@ class RunCalculator {
     final rLat1 = _toRadians(lat1);
     final rLat2 = _toRadians(lat2);
 
-    final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
+    final a =
+        math.sin(dLat / 2) * math.sin(dLat / 2) +
         math.cos(rLat1) *
             math.cos(rLat2) *
             math.sin(dLng / 2) *
@@ -31,7 +30,6 @@ class RunCalculator {
     final c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
     return _earthRadiusMeters * c;
   }
-
 
   static double totalDistanceMeters(List<RoutePoint> points) {
     if (points.length < 2) return 0.0;
@@ -48,7 +46,6 @@ class RunCalculator {
     }
     return total;
   }
-
 
   static List<RoutePoint> filterPoints(List<RoutePoint> points) {
     final accurate = points.where((p) {
@@ -117,7 +114,6 @@ class RunCalculator {
     return kept;
   }
 
-
   static List<RoutePoint> addCumulativeDistance(List<RoutePoint> points) {
     if (points.isEmpty) return [];
 
@@ -163,7 +159,6 @@ class RunCalculator {
     return true;
   }
 
-  
   static List<RunSplit> computeSplits(List<RoutePoint> points) {
     if (points.length < 2) return [];
 
@@ -189,8 +184,10 @@ class RunCalculator {
       final segEndElapsed = curr.elapsedSeconds.toDouble();
 
       while (segEndDist >= nextTargetMeters - 1e-3) {
-        final fraction =
-            ((nextTargetMeters - segStartDist) / segDist).clamp(0.0, 1.0);
+        final fraction = ((nextTargetMeters - segStartDist) / segDist).clamp(
+          0.0,
+          1.0,
+        );
         final crossingElapsed =
             segStartElapsed + fraction * (segEndElapsed - segStartElapsed);
         final crossingLat = prev.lat + fraction * (curr.lat - prev.lat);
@@ -201,8 +198,7 @@ class RunCalculator {
           0.0,
           double.infinity,
         );
-        final pace =
-            splitDist > 0 ? exactDuration * 1000.0 / splitDist : 0.0;
+        final pace = splitDist > 0 ? exactDuration * 1000.0 / splitDist : 0.0;
 
         splits.add(
           RunSplit(
@@ -228,8 +224,10 @@ class RunCalculator {
     final remainingMeters = totalDist - splitStartMeters;
     if (remainingMeters >= 1.0) {
       final last = pts.last;
-      final remainingDuration =
-          (last.elapsedSeconds - splitStartElapsed).clamp(0.0, double.infinity);
+      final remainingDuration = (last.elapsedSeconds - splitStartElapsed).clamp(
+        0.0,
+        double.infinity,
+      );
       final pace = remainingDuration * 1000.0 / remainingMeters;
       splits.add(
         RunSplit(
@@ -249,7 +247,6 @@ class RunCalculator {
     return splits;
   }
 
- 
   static List<RoutePoint> simplifyRoute(
     List<RoutePoint> points, {
     int maxPoints = 1500,
@@ -274,6 +271,40 @@ class RunCalculator {
     return simplified;
   }
 
+  /// Total uphill gain in metres from point altitudes.
+  ///
+  /// A 1 m deadband around the last counted altitude suppresses GPS
+  /// altitude jitter on flat ground. Points without altitude are skipped.
+  static double elevationGainMeters(List<RoutePoint> points) {
+    double? baseline;
+    double gain = 0.0;
+    for (final point in points) {
+      final altitude = point.altitudeMeters;
+      if (altitude == null) continue;
+      if (baseline == null) {
+        baseline = altitude;
+        continue;
+      }
+      final delta = altitude - baseline;
+      if (delta >= 1.0) {
+        gain += delta;
+        baseline = altitude;
+      } else if (delta <= -1.0) {
+        baseline = altitude;
+      }
+    }
+    return gain;
+  }
+
+  /// Rough running energy estimate: ~1 kcal per kg per km travelled.
+  static double estimateCaloriesKcal(
+    double distanceMeters, {
+    double weightKg = 70.0,
+  }) {
+    if (!distanceMeters.isFinite || distanceMeters <= 0) return 0.0;
+    if (!weightKg.isFinite || weightKg <= 0) return 0.0;
+    return (distanceMeters / 1000.0) * weightKg;
+  }
 
   static String formatPace(double secPerKm) {
     if (!secPerKm.isFinite || secPerKm <= 0) return '--:--';
@@ -283,7 +314,6 @@ class RunCalculator {
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
- 
   static List<RunInsight> buildInsights(
     CompletedRun run, {
     List<CompletedRun> previousRuns = const [],
@@ -312,15 +342,11 @@ class RunCalculator {
       final mid = fullSplits.length ~/ 2;
       final firstHalf = fullSplits.sublist(0, mid);
       final secondHalf = fullSplits.sublist(mid);
-      final firstAvg = firstHalf.fold<double>(
-            0.0,
-            (total, s) => total + s.paceSecPerKm,
-          ) /
+      final firstAvg =
+          firstHalf.fold<double>(0.0, (total, s) => total + s.paceSecPerKm) /
           firstHalf.length;
-      final secondAvg = secondHalf.fold<double>(
-            0.0,
-            (total, s) => total + s.paceSecPerKm,
-          ) /
+      final secondAvg =
+          secondHalf.fold<double>(0.0, (total, s) => total + s.paceSecPerKm) /
           secondHalf.length;
 
       if (secondAvg < firstAvg - 1e-6) {
@@ -334,13 +360,12 @@ class RunCalculator {
         );
       }
 
-      final mean = fullSplits.fold<double>(
-            0.0,
-            (total, s) => total + s.paceSecPerKm,
-          ) /
+      final mean =
+          fullSplits.fold<double>(0.0, (total, s) => total + s.paceSecPerKm) /
           fullSplits.length;
       if (mean > 0) {
-        final variance = fullSplits.fold<double>(
+        final variance =
+            fullSplits.fold<double>(
               0.0,
               (total, s) => total + math.pow(s.paceSecPerKm - mean, 2),
             ) /
@@ -380,8 +405,7 @@ class RunCalculator {
         const RunInsight(
           kind: RunInsightKind.achievement,
           title: 'First recorded run',
-          message:
-              'You completed your first recorded run! Every kilometre builds momentum.',
+          message: 'You completed your first recorded run! Every kilometre builds momentum.',
         ),
       );
     } else {

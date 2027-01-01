@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/viewmodel/run_tracker_viewmodel.dart';
 
 class RunGpsBadge extends StatelessWidget {
   final GpsQuality quality;
+  final double? accuracyMeters;
 
-  const RunGpsBadge({
-    super.key,
-    required this.quality,
-  });
+  const RunGpsBadge({super.key, required this.quality, this.accuracyMeters});
 
   @override
   Widget build(BuildContext context) {
@@ -23,21 +21,21 @@ class RunGpsBadge extends StatelessWidget {
       case GpsQuality.good:
         label = 'GPS Good';
         icon = Icons.gps_fixed_rounded;
-        backgroundColor = ProfileColors.accent.withValues(alpha: 0.25);
-        foregroundColor = ProfileColors.dark;
-        borderColor = ProfileColors.dark;
+        backgroundColor = AppColors.teal.withValues(alpha: 0.25);
+        foregroundColor = AppColors.dark;
+        borderColor = AppColors.dark;
       case GpsQuality.weak:
         label = 'GPS Weak';
         icon = Icons.gps_not_fixed_rounded;
-        backgroundColor = ProfileColors.background;
-        foregroundColor = ProfileColors.mid;
-        borderColor = ProfileColors.mid;
+        backgroundColor = AppColors.background;
+        foregroundColor = AppColors.slate;
+        borderColor = AppColors.slate;
       case GpsQuality.none:
         label = 'Searching GPS';
         icon = Icons.gps_off_rounded;
-        backgroundColor = ProfileColors.background;
-        foregroundColor = ProfileColors.mid;
-        borderColor = ProfileColors.border;
+        backgroundColor = AppColors.background;
+        foregroundColor = AppColors.slate;
+        borderColor = AppColors.border;
     }
 
     return AnimatedContainer(
@@ -56,7 +54,9 @@ class RunGpsBadge extends StatelessWidget {
           Icon(icon, size: 15, color: foregroundColor),
           const SizedBox(width: 6),
           Text(
-            label,
+            accuracyMeters != null && quality != GpsQuality.good
+                ? '$label · ${accuracyMeters!.round()} m'
+                : label,
             style: AppTextStyles.labelSm.copyWith(color: foregroundColor),
           ),
         ],

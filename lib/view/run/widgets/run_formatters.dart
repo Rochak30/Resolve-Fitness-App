@@ -45,7 +45,10 @@ class RunFormatters {
   }
 
   /// Formats difference from average pace in seconds per km (negative = faster).
-  static String formatPaceDiff(double splitPaceSecPerKm, double avgPaceSecPerKm) {
+  static String formatPaceDiff(
+    double splitPaceSecPerKm,
+    double avgPaceSecPerKm,
+  ) {
     final diff = (splitPaceSecPerKm - avgPaceSecPerKm).round();
     if (diff == 0) return '0s';
     final sign = diff > 0 ? '+' : '-';

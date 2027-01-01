@@ -1,12 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-
 class RoutePoint {
   final double lat;
   final double lng;
   final int elapsedSeconds;
   final DateTime time;
   final double? accuracyMeters;
+  final double? altitudeMeters;
   final double cumulativeMeters;
 
   const RoutePoint({
@@ -15,6 +15,7 @@ class RoutePoint {
     required this.elapsedSeconds,
     required this.time,
     this.accuracyMeters,
+    this.altitudeMeters,
     this.cumulativeMeters = 0.0,
   });
 
@@ -24,6 +25,7 @@ class RoutePoint {
     int? elapsedSeconds,
     DateTime? time,
     double? accuracyMeters,
+    double? altitudeMeters,
     double? cumulativeMeters,
   }) {
     return RoutePoint(
@@ -32,6 +34,7 @@ class RoutePoint {
       elapsedSeconds: elapsedSeconds ?? this.elapsedSeconds,
       time: time ?? this.time,
       accuracyMeters: accuracyMeters ?? this.accuracyMeters,
+      altitudeMeters: altitudeMeters ?? this.altitudeMeters,
       cumulativeMeters: cumulativeMeters ?? this.cumulativeMeters,
     );
   }
@@ -43,6 +46,7 @@ class RoutePoint {
       'elapsedSeconds': elapsedSeconds,
       'time': Timestamp.fromDate(time),
       if (accuracyMeters != null) 'accuracyMeters': accuracyMeters,
+      if (altitudeMeters != null) 'altitudeMeters': altitudeMeters,
       'cumulativeMeters': cumulativeMeters,
     };
   }
@@ -54,11 +58,11 @@ class RoutePoint {
       elapsedSeconds: (map['elapsedSeconds'] as num?)?.toInt() ?? 0,
       time: _parseDateTime(map['time'], fallback: DateTime.now()),
       accuracyMeters: (map['accuracyMeters'] as num?)?.toDouble(),
+      altitudeMeters: (map['altitudeMeters'] as num?)?.toDouble(),
       cumulativeMeters: (map['cumulativeMeters'] as num?)?.toDouble() ?? 0.0,
     );
   }
 }
-
 
 class RunSplit {
   final int km;
@@ -112,13 +116,13 @@ class RunSplit {
   }
 }
 
-
 class CompletedRun {
   final String id;
   final DateTime startedAt;
   final int durationSeconds;
   final double distanceMeters;
   final double avgPaceSecPerKm;
+  final double elevationGainMeters;
   final List<RoutePoint> route;
   final List<RunSplit> splits;
 
@@ -128,10 +132,10 @@ class CompletedRun {
     required this.durationSeconds,
     required this.distanceMeters,
     required this.avgPaceSecPerKm,
+    this.elevationGainMeters = 0.0,
     required this.route,
     required this.splits,
   });
-
 
   RunSplit? get fastestSplit {
     final full = splits.where((s) => !s.isPartial).toList();
@@ -144,7 +148,6 @@ class CompletedRun {
     }
     return best;
   }
-
 
   RunSplit? get slowestSplit {
     final full = splits.where((s) => !s.isPartial).toList();
@@ -164,6 +167,7 @@ class CompletedRun {
     int? durationSeconds,
     double? distanceMeters,
     double? avgPaceSecPerKm,
+    double? elevationGainMeters,
     List<RoutePoint>? route,
     List<RunSplit>? splits,
   }) {
@@ -173,6 +177,7 @@ class CompletedRun {
       durationSeconds: durationSeconds ?? this.durationSeconds,
       distanceMeters: distanceMeters ?? this.distanceMeters,
       avgPaceSecPerKm: avgPaceSecPerKm ?? this.avgPaceSecPerKm,
+      elevationGainMeters: elevationGainMeters ?? this.elevationGainMeters,
       route: route ?? this.route,
       splits: splits ?? this.splits,
     );
@@ -184,6 +189,7 @@ class CompletedRun {
       'durationSeconds': durationSeconds,
       'distanceMeters': distanceMeters,
       'avgPaceSecPerKm': avgPaceSecPerKm,
+      'elevationGainMeters': elevationGainMeters,
       'route': route.map((p) => p.toMap()).toList(),
       'splits': splits.map((s) => s.toMap()).toList(),
     };
@@ -213,20 +219,15 @@ class CompletedRun {
       durationSeconds: (map['durationSeconds'] as num?)?.toInt() ?? 0,
       distanceMeters: (map['distanceMeters'] as num?)?.toDouble() ?? 0.0,
       avgPaceSecPerKm: (map['avgPaceSecPerKm'] as num?)?.toDouble() ?? 0.0,
+      elevationGainMeters:
+          (map['elevationGainMeters'] as num?)?.toDouble() ?? 0.0,
       route: route,
       splits: splits,
     );
   }
 }
 
-
-enum RunInsightKind {
-  pacing,
-  fade,
-  consistency,
-  achievement,
-}
-
+enum RunInsightKind { pacing, fade, consistency, achievement }
 
 class RunInsight {
   final RunInsightKind kind;

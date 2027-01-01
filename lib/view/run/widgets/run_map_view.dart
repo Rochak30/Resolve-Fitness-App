@@ -12,7 +12,7 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/core/map_config.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_route_preview.dart';
 
 class RunMapView extends StatefulWidget {
@@ -25,6 +25,10 @@ class RunMapView extends StatefulWidget {
 
   final bool isLive;
   final List<RoutePoint> livePoints;
+
+  /// Last known position before the first live fix; centres the map on
+  /// the runner instead of a default location while GPS warms up.
+  final RoutePoint? previewPoint;
   final bool isPaused;
   final double height;
 
@@ -37,23 +41,25 @@ class RunMapView extends StatefulWidget {
     required List<RoutePoint> Function(RunSplit split) this.pointsForSplit,
     required ValueChanged<int> this.onSelectKm,
     this.height = 280,
-  })  : isLive = false,
-        livePoints = const [],
-        isPaused = false;
+  }) : isLive = false,
+       livePoints = const [],
+       previewPoint = null,
+       isPaused = false;
 
   const RunMapView.live({
     super.key,
     required List<RoutePoint> points,
     required this.isPaused,
+    this.previewPoint,
     this.height = 220,
-  })  : isLive = true,
-        livePoints = points,
-        run = null,
-        selectedKm = null,
-        replayPoint = null,
-        colorForSplit = null,
-        pointsForSplit = null,
-        onSelectKm = null;
+  }) : isLive = true,
+       livePoints = points,
+       run = null,
+       selectedKm = null,
+       replayPoint = null,
+       colorForSplit = null,
+       pointsForSplit = null,
+       onSelectKm = null;
 
   @override
   State<RunMapView> createState() => _RunMapViewState();
@@ -166,6 +172,13 @@ class _RunMapViewState extends State<RunMapView>
           zoom: 16.5,
         );
       }
+      if (widget.previewPoint != null) {
+        final preview = widget.previewPoint!;
+        return CameraViewportState(
+          center: Point(coordinates: Position(preview.lng, preview.lat)),
+          zoom: 16,
+        );
+      }
       return CameraViewportState(
         center: Point(coordinates: Position(85.3240, 27.7172)),
         zoom: 14,
@@ -198,7 +211,7 @@ class _RunMapViewState extends State<RunMapView>
   }
 
   List<({RunSplit split, List<RoutePoint> points, Color color})>
-      _buildSegments() {
+  _buildSegments() {
     final run = widget.run;
     if (run == null || run.route.length < 2) return const [];
 
@@ -217,13 +230,13 @@ class _RunMapViewState extends State<RunMapView>
             endLng: run.route.last.lng,
           ),
           points: run.route,
-          color: ProfileColors.accent,
+          color: AppColors.teal,
         ),
       ];
     }
 
     final List<({RunSplit split, List<RoutePoint> points, Color color})>
-        segments = [];
+    segments = [];
     for (int i = 0; i < run.splits.length; i++) {
       final split = run.splits[i];
       final rawSegment =
@@ -260,7 +273,7 @@ class _RunMapViewState extends State<RunMapView>
         segments.add((
           split: split,
           points: pts,
-          color: widget.colorForSplit?.call(split) ?? ProfileColors.accent,
+          color: widget.colorForSplit?.call(split) ?? AppColors.teal,
         ));
       }
     }
@@ -279,10 +292,10 @@ class _RunMapViewState extends State<RunMapView>
     setState(() => _styleLoaded = true);
 
     try {
-      _polylineManager =
-          await mapboxMap.annotations.createPolylineAnnotationManager();
-      _circleManager =
-          await mapboxMap.annotations.createCircleAnnotationManager();
+      _polylineManager = await mapboxMap.annotations
+          .createPolylineAnnotationManager();
+      _circleManager = await mapboxMap.annotations
+          .createCircleAnnotationManager();
 
       await _polylineManager?.setLineCap(LineCap.ROUND);
       await _polylineManager?.setLineJoin(LineJoin.ROUND);
@@ -297,11 +310,14 @@ class _RunMapViewState extends State<RunMapView>
         });
         await _syncLiveAnnotations(forceFlush: true);
         await _followRunnerIfNeeded();
+        if (widget.livePoints.isEmpty && widget.previewPoint != null) {
+          await _centerOnPreview();
+        }
         return;
       }
 
-      _pointManager =
-          await mapboxMap.annotations.createPointAnnotationManager();
+      _pointManager = await mapboxMap.annotations
+          .createPointAnnotationManager();
       await _pointManager?.setIconAllowOverlap(true);
       await _pointManager?.setIconIgnorePlacement(true);
 
@@ -335,8 +351,36 @@ class _RunMapViewState extends State<RunMapView>
 
   // ── Live Mode Updates ──────────────────────────────────────────────────────
 
+  Future<void> _centerOnPreview() async {
+    final mapboxMap = _mapboxMap;
+    final preview = widget.previewPoint;
+    if (mapboxMap == null || preview == null || !_styleLoaded || _useFallback) {
+      return;
+    }
+    final camera = CameraOptions(
+      center: Point(coordinates: Position(preview.lng, preview.lat)),
+      zoom: 16,
+    );
+    try {
+      if (MediaQuery.of(context).disableAnimations) {
+        await mapboxMap.setCamera(camera);
+      } else {
+        await mapboxMap.easeTo(camera, MapAnimationOptions(duration: 450));
+      }
+    } catch (_) {}
+  }
+
   void _handleLiveUpdate(RunMapView oldWidget) {
     if (_useFallback || !_styleLoaded) return;
+
+    if (widget.livePoints.isEmpty &&
+        widget.previewPoint != null &&
+        (oldWidget.previewPoint == null ||
+            oldWidget.previewPoint!.lat != widget.previewPoint!.lat ||
+            oldWidget.previewPoint!.lng != widget.previewPoint!.lng)) {
+      unawaited(_centerOnPreview());
+      return;
+    }
 
     if (widget.isPaused) {
       _polylineThrottleTimer?.cancel();
@@ -440,9 +484,9 @@ class _RunMapViewState extends State<RunMapView>
       _liveRunnerAnnotation = await circleMgr.create(
         CircleAnnotationOptions(
           geometry: geom,
-          circleColor: ProfileColors.dark.toARGB32(),
+          circleColor: AppColors.dark.toARGB32(),
           circleRadius: 8.0,
-          circleStrokeColor: ProfileColors.accent.toARGB32(),
+          circleStrokeColor: AppColors.teal.toARGB32(),
           circleStrokeWidth: 3.0,
         ),
       );
@@ -465,7 +509,7 @@ class _RunMapViewState extends State<RunMapView>
       _livePolylineAnnotation = await polylineMgr.create(
         PolylineAnnotationOptions(
           geometry: geom,
-          lineColor: ProfileColors.accent.toARGB32(),
+          lineColor: AppColors.teal.toARGB32(),
           lineWidth: 5.5,
           lineOpacity: 1.0,
         ),
@@ -502,10 +546,7 @@ class _RunMapViewState extends State<RunMapView>
       if (reduceMotion) {
         await mapboxMap.setCamera(camera);
       } else {
-        await mapboxMap.easeTo(
-          camera,
-          MapAnimationOptions(duration: 450),
-        );
+        await mapboxMap.easeTo(camera, MapAnimationOptions(duration: 450));
       }
     } catch (_) {}
   }
@@ -535,8 +576,7 @@ class _RunMapViewState extends State<RunMapView>
 
     for (final seg in segments) {
       final isSelected = widget.selectedKm == seg.split.km;
-      final opacity =
-          (widget.selectedKm == null || isSelected) ? 1.0 : 0.45;
+      final opacity = (widget.selectedKm == null || isSelected) ? 1.0 : 0.45;
       final created = await polylineMgr.create(
         PolylineAnnotationOptions(
           geometry: LineString(
@@ -560,7 +600,7 @@ class _RunMapViewState extends State<RunMapView>
           geometry: Point(
             coordinates: Position(run.route.first.lng, run.route.first.lat),
           ),
-          circleColor: ProfileColors.accent.toARGB32(),
+          circleColor: AppColors.teal.toARGB32(),
           circleRadius: 7.0,
           circleStrokeColor: Colors.white.toARGB32(),
           circleStrokeWidth: 2.0,
@@ -573,7 +613,7 @@ class _RunMapViewState extends State<RunMapView>
           geometry: Point(
             coordinates: Position(run.route.last.lng, run.route.last.lat),
           ),
-          circleColor: ProfileColors.dark.toARGB32(),
+          circleColor: AppColors.dark.toARGB32(),
           circleRadius: 7.0,
           circleStrokeColor: Colors.white.toARGB32(),
           circleStrokeWidth: 2.0,
@@ -583,7 +623,7 @@ class _RunMapViewState extends State<RunMapView>
 
     final fullSplits = run.splits.where((s) => !s.isPartial).toList();
     for (final split in fullSplits) {
-      final color = widget.colorForSplit?.call(split) ?? ProfileColors.accent;
+      final color = widget.colorForSplit?.call(split) ?? AppColors.teal;
       final badgeBytes = await _renderKmBadgeBytes(split.km, color);
       final marker = await pointMgr.create(
         PointAnnotationOptions(
@@ -606,8 +646,9 @@ class _RunMapViewState extends State<RunMapView>
     for (final entry in _polylineEntries) {
       final isSelected = widget.selectedKm == entry.km;
       entry.annotation.lineWidth = isSelected ? 7.0 : 5.0;
-      entry.annotation.lineOpacity =
-          (widget.selectedKm == null || isSelected) ? 1.0 : 0.45;
+      entry.annotation.lineOpacity = (widget.selectedKm == null || isSelected)
+          ? 1.0
+          : 0.45;
       try {
         await polylineMgr.update(entry.annotation);
       } catch (_) {}
@@ -634,9 +675,9 @@ class _RunMapViewState extends State<RunMapView>
       _replayAnnotation = await circleMgr.create(
         CircleAnnotationOptions(
           geometry: geom,
-          circleColor: ProfileColors.dark.toARGB32(),
+          circleColor: AppColors.dark.toARGB32(),
           circleRadius: 7.5,
-          circleStrokeColor: ProfileColors.accent.toARGB32(),
+          circleStrokeColor: AppColors.teal.toARGB32(),
           circleStrokeWidth: 3.0,
         ),
       );
@@ -677,8 +718,10 @@ class _RunMapViewState extends State<RunMapView>
       if (targetPoints.length == 1) {
         camera = CameraOptions(
           center: Point(
-            coordinates:
-                Position(targetPoints.first.lng, targetPoints.first.lat),
+            coordinates: Position(
+              targetPoints.first.lng,
+              targetPoints.first.lat,
+            ),
           ),
           zoom: 16.0,
         );
@@ -698,10 +741,7 @@ class _RunMapViewState extends State<RunMapView>
       if (reduceMotion) {
         await mapboxMap.setCamera(camera);
       } else {
-        await mapboxMap.flyTo(
-          camera,
-          MapAnimationOptions(duration: 650),
-        );
+        await mapboxMap.flyTo(camera, MapAnimationOptions(duration: 650));
       }
     } catch (_) {
       // Ignore camera failures if widget is disposing.
@@ -714,11 +754,7 @@ class _RunMapViewState extends State<RunMapView>
     final canvas = Canvas(recorder);
     const center = Offset(size / 2, size / 2);
 
-    canvas.drawCircle(
-      center,
-      24,
-      Paint()..color = Colors.white,
-    );
+    canvas.drawCircle(center, 24, Paint()..color = Colors.white);
     canvas.drawCircle(
       center,
       24,
@@ -732,7 +768,7 @@ class _RunMapViewState extends State<RunMapView>
       text: TextSpan(
         text: '$km',
         style: const TextStyle(
-          color: ProfileColors.dark,
+          color: AppColors.dark,
           fontSize: 22,
           fontWeight: FontWeight.w800,
         ),
@@ -741,16 +777,13 @@ class _RunMapViewState extends State<RunMapView>
     )..layout();
     painter.paint(
       canvas,
-      Offset(
-        (size - painter.width) / 2,
-        (size - painter.height) / 2,
-      ),
+      Offset((size - painter.width) / 2, (size - painter.height) / 2),
     );
 
     final image = await recorder.endRecording().toImage(
-          size.toInt(),
-          size.toInt(),
-        );
+      size.toInt(),
+      size.toInt(),
+    );
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     return byteData!.buffer.asUint8List();
   }
@@ -769,10 +802,10 @@ class _RunMapViewState extends State<RunMapView>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: ProfileColors.border),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.08),
+            color: AppColors.dark.withValues(alpha: 0.08),
             blurRadius: 14,
             offset: const Offset(0, 4),
           ),
@@ -787,19 +820,22 @@ class _RunMapViewState extends State<RunMapView>
 
   Widget _buildLiveContainer() {
     if (_useFallback) {
-      final caption =
-          !MapConfig.hasMapToken ? 'Map unavailable' : 'Offline route view';
+      final caption = !MapConfig.hasMapToken
+          ? 'Map unavailable'
+          : 'Offline route view';
+      final displayPoints = widget.livePoints.isNotEmpty
+          ? widget.livePoints
+          : (widget.previewPoint != null
+                ? [widget.previewPoint!]
+                : const <RoutePoint>[]);
       return SizedBox(
         width: double.infinity,
         height: widget.height,
         child: Stack(
           children: [
-            RunRoutePreview(
-              points: widget.livePoints,
-              height: widget.height,
-            ),
+            RunRoutePreview(points: displayPoints, height: widget.height),
             _FallbackCaption(
-              text: widget.livePoints.isEmpty ? 'Searching GPS' : caption,
+              text: displayPoints.isEmpty ? 'Searching GPS' : caption,
             ),
           ],
         ),
@@ -812,10 +848,10 @@ class _RunMapViewState extends State<RunMapView>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: ProfileColors.border),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.08),
+            color: AppColors.dark.withValues(alpha: 0.08),
             blurRadius: 14,
             offset: const Offset(0, 4),
           ),
@@ -845,16 +881,18 @@ class _RunMapViewState extends State<RunMapView>
               }
             },
           ),
-          if (widget.livePoints.isEmpty)
+          if (widget.livePoints.isEmpty && widget.previewPoint == null)
             const _FallbackCaption(text: 'Searching GPS'),
-          if (!_isFollowingRunner && _styleLoaded && widget.livePoints.isNotEmpty)
+          if (!_isFollowingRunner &&
+              _styleLoaded &&
+              widget.livePoints.isNotEmpty)
             Positioned(
               right: 12,
               bottom: 12,
               child: ElevatedButton.icon(
                 onPressed: _recenterOnRunner,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: ProfileColors.dark,
+                  backgroundColor: AppColors.green,
                   foregroundColor: Colors.white,
                   elevation: 3,
                   padding: const EdgeInsets.symmetric(
@@ -868,7 +906,7 @@ class _RunMapViewState extends State<RunMapView>
                 icon: const Icon(
                   Icons.my_location_rounded,
                   size: 16,
-                  color: ProfileColors.accent,
+                  color: AppColors.mint,
                 ),
                 label: Text(
                   'Recenter',
@@ -910,8 +948,9 @@ class _RunMapViewState extends State<RunMapView>
     List<({RunSplit split, List<RoutePoint> points, Color color})> segments,
   ) {
     final run = widget.run!;
-    final caption =
-        !MapConfig.hasMapToken ? 'Map unavailable' : 'Offline route view';
+    final caption = !MapConfig.hasMapToken
+        ? 'Map unavailable'
+        : 'Offline route view';
 
     if (run.route.length < 2) {
       return Stack(
@@ -919,7 +958,7 @@ class _RunMapViewState extends State<RunMapView>
           Center(
             child: Text(
               'Not enough GPS points to display a map.',
-              style: AppTextStyles.bodyMd.copyWith(color: ProfileColors.mid),
+              style: AppTextStyles.bodyMd.copyWith(color: AppColors.slate),
             ),
           ),
           _FallbackCaption(text: caption),
@@ -944,7 +983,7 @@ class _RunMapViewState extends State<RunMapView>
               children: [
                 Positioned.fill(
                   child: ColoredBox(
-                    color: ProfileColors.background.withValues(alpha: 0.55),
+                    color: AppColors.background.withValues(alpha: 0.55),
                     child: CustomPaint(
                       painter: _FallbackRoutePainter(
                         segments: segments,
@@ -956,14 +995,16 @@ class _RunMapViewState extends State<RunMapView>
                   ),
                 ),
                 Positioned(
-                  left: projector
+                  left:
+                      projector
                           .projectLatLng(
                             run.route.first.lat,
                             run.route.first.lng,
                           )
                           .dx -
                       11,
-                  top: projector
+                  top:
+                      projector
                           .projectLatLng(
                             run.route.first.lat,
                             run.route.first.lng,
@@ -973,52 +1014,48 @@ class _RunMapViewState extends State<RunMapView>
                   child: const _EndpointPin(label: 'S', isStart: true),
                 ),
                 Positioned(
-                  left: projector
-                          .projectLatLng(
-                            run.route.last.lat,
-                            run.route.last.lng,
-                          )
+                  left:
+                      projector
+                          .projectLatLng(run.route.last.lat, run.route.last.lng)
                           .dx -
                       11,
-                  top: projector
-                          .projectLatLng(
-                            run.route.last.lat,
-                            run.route.last.lng,
-                          )
+                  top:
+                      projector
+                          .projectLatLng(run.route.last.lat, run.route.last.lng)
                           .dy -
                       11,
                   child: const _EndpointPin(label: 'F', isStart: false),
                 ),
                 for (final split in fullSplits)
                   Positioned(
-                    left: projector
-                            .projectLatLng(split.endLat, split.endLng)
-                            .dx -
+                    left:
+                        projector.projectLatLng(split.endLat, split.endLng).dx -
                         13,
-                    top: projector
-                            .projectLatLng(split.endLat, split.endLng)
-                            .dy -
+                    top:
+                        projector.projectLatLng(split.endLat, split.endLng).dy -
                         13,
                     child: GestureDetector(
                       onTap: () => widget.onSelectKm?.call(split.km),
                       child: _KmPin(
                         km: split.km,
                         selected: widget.selectedKm == split.km,
-                        color: widget.colorForSplit?.call(split) ??
-                            ProfileColors.accent,
+                        color:
+                            widget.colorForSplit?.call(split) ?? AppColors.teal,
                       ),
                     ),
                   ),
                 if (widget.replayPoint != null)
                   Positioned(
-                    left: projector
+                    left:
+                        projector
                             .projectLatLng(
                               widget.replayPoint!.lat,
                               widget.replayPoint!.lng,
                             )
                             .dx -
                         9,
-                    top: projector
+                    top:
+                        projector
                             .projectLatLng(
                               widget.replayPoint!.lat,
                               widget.replayPoint!.lng,
@@ -1052,12 +1089,12 @@ class _FallbackCaption extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: ProfileColors.border),
+          border: Border.all(color: AppColors.border),
         ),
         child: Text(
           text,
           style: AppTextStyles.labelSm.copyWith(
-            color: ProfileColors.mid,
+            color: AppColors.slate,
             fontSize: 10,
           ),
         ),
@@ -1070,10 +1107,7 @@ class _EndpointPin extends StatelessWidget {
   final String label;
   final bool isStart;
 
-  const _EndpointPin({
-    required this.label,
-    required this.isStart,
-  });
+  const _EndpointPin({required this.label, required this.isStart});
 
   @override
   Widget build(BuildContext context) {
@@ -1082,12 +1116,12 @@ class _EndpointPin extends StatelessWidget {
       height: 22,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: isStart ? ProfileColors.accent : ProfileColors.dark,
+        color: isStart ? AppColors.teal : AppColors.dark,
         shape: BoxShape.circle,
         border: Border.all(color: Colors.white, width: 2),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.25),
+            color: AppColors.dark.withValues(alpha: 0.25),
             blurRadius: 4,
           ),
         ],
@@ -1095,7 +1129,7 @@ class _EndpointPin extends StatelessWidget {
       child: Text(
         label,
         style: AppTextStyles.labelSm.copyWith(
-          color: isStart ? ProfileColors.dark : Colors.white,
+          color: isStart ? AppColors.dark : Colors.white,
           fontSize: 10,
         ),
       ),
@@ -1108,11 +1142,7 @@ class _KmPin extends StatelessWidget {
   final bool selected;
   final Color color;
 
-  const _KmPin({
-    required this.km,
-    required this.selected,
-    required this.color,
-  });
+  const _KmPin({required this.km, required this.selected, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -1126,15 +1156,15 @@ class _KmPin extends StatelessWidget {
         height: 26,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? ProfileColors.dark : Colors.white,
+          color: selected ? AppColors.dark : Colors.white,
           shape: BoxShape.circle,
           border: Border.all(
-            color: selected ? ProfileColors.accent : color,
+            color: selected ? AppColors.teal : color,
             width: 2.2,
           ),
           boxShadow: [
             BoxShadow(
-              color: ProfileColors.dark.withValues(alpha: 0.2),
+              color: AppColors.dark.withValues(alpha: 0.2),
               blurRadius: 4,
             ),
           ],
@@ -1142,7 +1172,7 @@ class _KmPin extends StatelessWidget {
         child: Text(
           '$km',
           style: AppTextStyles.labelSm.copyWith(
-            color: selected ? Colors.white : ProfileColors.dark,
+            color: selected ? Colors.white : AppColors.dark,
             fontSize: 10,
           ),
         ),
@@ -1160,12 +1190,12 @@ class _ReplayDot extends StatelessWidget {
       width: 18,
       height: 18,
       decoration: BoxDecoration(
-        color: ProfileColors.dark,
+        color: AppColors.dark,
         shape: BoxShape.circle,
-        border: Border.all(color: ProfileColors.accent, width: 3),
+        border: Border.all(color: AppColors.teal, width: 3),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.35),
+            color: AppColors.dark.withValues(alpha: 0.35),
             blurRadius: 6,
           ),
         ],

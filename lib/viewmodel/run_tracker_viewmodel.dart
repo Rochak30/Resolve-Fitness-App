@@ -23,11 +23,7 @@ enum RunTrackerState {
   error,
 }
 
-enum GpsQuality {
-  good,
-  weak,
-  none,
-}
+enum GpsQuality { good, weak, none }
 
 class RunTrackerViewModel extends ChangeNotifier {
   static const double minSaveDistanceMeters = 100.0;
@@ -50,7 +46,8 @@ class RunTrackerViewModel extends ChangeNotifier {
     String? Function()? currentUserIdProvider,
     DateTime Function()? clock,
   }) : _currentUserIdProvider =
-            currentUserIdProvider ?? (() => FirebaseAuth.instance.currentUser?.uid),
+           currentUserIdProvider ??
+           (() => FirebaseAuth.instance.currentUser?.uid),
        _clock = clock ?? DateTime.now;
 
   // ── State ────
@@ -62,6 +59,12 @@ class RunTrackerViewModel extends ChangeNotifier {
   double _distanceMeters = 0.0;
   GpsQuality _gpsQuality = GpsQuality.none;
   List<RoutePoint> _points = [];
+  GpsFix? _currentPosition;
+  double? _lastAccuracyMeters;
+  double? _currentSpeedMetersPerSec;
+  double _elevationGainMeters = 0.0;
+  List<RunSplit> _liveSplits = [];
+  int _liveSplitKmCount = 0;
   final List<({GpsFix fix, int movingSeconds})> _speedRejectBuffer = [];
   ActiveRunSnapshot? _recoverableRun;
   CompletedRun? _lastSavedRun;
@@ -88,6 +91,46 @@ class RunTrackerViewModel extends ChangeNotifier {
     return _movingSeconds / (_distanceMeters / 1000.0);
   }
 
+  /// Latest known position from the GPS warm-up (before a run starts),
+  /// used to centre the live map preview on the runner.
+  GpsFix? get currentPosition => _currentPosition;
+
+  /// Accuracy (metres) of the most recent GPS fix, accepted or not.
+  double? get lastAccuracyMeters => _lastAccuracyMeters;
+
+  /// Smoothed current speed from accepted segments; null until GPS locks.
+  double? get currentSpeedMetersPerSec => _currentSpeedMetersPerSec;
+
+  double get currentSpeedKmh => (_currentSpeedMetersPerSec ?? 0.0) * 3.6;
+
+  double get estimatedCaloriesKcal =>
+      RunCalculator.estimateCaloriesKcal(_distanceMeters);
+
+  double get elevationGainMeters => _elevationGainMeters;
+
+  /// Splits computed from the points recorded so far in this run.
+  List<RunSplit> get liveSplits => List.unmodifiable(_liveSplits);
+
+  /// Most recently completed full kilometre split, if any.
+  RunSplit? get lastCompletedSplit {
+    for (var i = _liveSplits.length - 1; i >= 0; i--) {
+      if (!_liveSplits[i].isPartial) return _liveSplits[i];
+    }
+    return null;
+  }
+
+  /// Metres remaining until the next kilometre marker.
+  double get distanceToNextKmMeters {
+    final intoKm = _distanceMeters % 1000.0;
+    return intoKm == 0 && _distanceMeters > 0 ? 0.0 : 1000.0 - intoKm;
+  }
+
+  /// 0..1 progress through the current kilometre.
+  double get progressToNextKm => (_distanceMeters % 1000.0) / 1000.0;
+
+  /// True while recording but no GPS point has been accepted yet.
+  bool get isWaitingForGps =>
+      _state == RunTrackerState.tracking && _points.isEmpty;
 
   double get currentPaceSecPerKm {
     if (_points.length < 2) return 0.0;
@@ -124,8 +167,8 @@ class RunTrackerViewModel extends ChangeNotifier {
     }
 
     try {
-      final servicesEnabled =
-          await _locationRepository.isLocationServiceEnabled();
+      final servicesEnabled = await _locationRepository
+          .isLocationServiceEnabled();
       if (!servicesEnabled) {
         _state = RunTrackerState.locationServicesOff;
         notifyListeners();
@@ -138,6 +181,7 @@ class RunTrackerViewModel extends ChangeNotifier {
         case LocationPermission.whileInUse:
           _state = RunTrackerState.ready;
           await _checkForRecoverableRun();
+          await _warmUpGps();
         case LocationPermission.deniedForever:
           _state = RunTrackerState.permissionDeniedForever;
         case LocationPermission.denied:
@@ -163,8 +207,8 @@ class RunTrackerViewModel extends ChangeNotifier {
     }
 
     try {
-      final servicesEnabled =
-          await _locationRepository.isLocationServiceEnabled();
+      final servicesEnabled = await _locationRepository
+          .isLocationServiceEnabled();
       if (!servicesEnabled) {
         _state = RunTrackerState.locationServicesOff;
         notifyListeners();
@@ -177,6 +221,7 @@ class RunTrackerViewModel extends ChangeNotifier {
         case LocationPermission.whileInUse:
           _state = RunTrackerState.ready;
           await _checkForRecoverableRun();
+          await _warmUpGps();
         case LocationPermission.deniedForever:
           _state = RunTrackerState.permissionDeniedForever;
         case LocationPermission.denied:
@@ -212,6 +257,13 @@ class RunTrackerViewModel extends ChangeNotifier {
     _recoverableRun = null;
     _lastSavedRun = null;
     _errorMessage = null;
+    _currentSpeedMetersPerSec = null;
+    _elevationGainMeters = 0.0;
+    _liveSplits = [];
+    _liveSplitKmCount = 0;
+    // A fresh run supersedes any persisted unfinished snapshot; clear it
+    // now so a crash before the first autosave cannot resurrect the old run.
+    unawaited(_activeRunStorage.clear());
     _state = RunTrackerState.tracking;
 
     _startMovingTimer();
@@ -224,6 +276,7 @@ class RunTrackerViewModel extends ChangeNotifier {
 
     _stopTrackingSensors();
     _speedRejectBuffer.clear();
+    _currentSpeedMetersPerSec = null;
     _state = RunTrackerState.paused;
     notifyListeners();
 
@@ -264,8 +317,9 @@ class RunTrackerViewModel extends ChangeNotifier {
         durationSeconds: _movingSeconds,
         distanceMeters: _distanceMeters,
         avgPaceSecPerKm: avgPaceSecPerKm,
+        elevationGainMeters: _elevationGainMeters,
         route: List<RoutePoint>.from(_points),
-        splits: const [],
+        splits: List<RunSplit>.from(_liveSplits),
       );
 
       final saved = await _runRepository.save(rawRun);
@@ -276,7 +330,15 @@ class RunTrackerViewModel extends ChangeNotifier {
       _movingSeconds = 0;
       _distanceMeters = 0.0;
       _points = [];
-      _gpsQuality = GpsQuality.none;
+      _gpsQuality = _currentPosition == null
+          ? GpsQuality.none
+          : (_currentPosition!.accuracyMeters <= 12.0
+                ? GpsQuality.good
+                : GpsQuality.weak);
+      _currentSpeedMetersPerSec = null;
+      _elevationGainMeters = 0.0;
+      _liveSplits = [];
+      _liveSplitKmCount = 0;
       _startedAt = null;
       _state = RunTrackerState.ready;
       notifyListeners();
@@ -304,6 +366,10 @@ class RunTrackerViewModel extends ChangeNotifier {
     _speedRejectBuffer.clear();
     _recoverableRun = null;
     _errorMessage = null;
+    _currentSpeedMetersPerSec = null;
+    _elevationGainMeters = 0.0;
+    _liveSplits = [];
+    _liveSplitKmCount = 0;
 
     await _activeRunStorage.clear();
 
@@ -327,6 +393,10 @@ class RunTrackerViewModel extends ChangeNotifier {
     _speedRejectBuffer.clear();
     _recoverableRun = null;
     _errorMessage = null;
+    _currentSpeedMetersPerSec = null;
+    _elevationGainMeters = RunCalculator.elevationGainMeters(_points);
+    _liveSplits = RunCalculator.computeSplits(_points);
+    _liveSplitKmCount = _liveSplits.where((s) => !s.isPartial).length;
     _state = RunTrackerState.paused;
     notifyListeners();
   }
@@ -350,6 +420,45 @@ class RunTrackerViewModel extends ChangeNotifier {
   }
 
   // ── Internal helpers ─────
+
+  /// Best-effort one-shot fix so the map can centre on the runner and the
+  /// GPS badge can show signal quality before Start is pressed.
+  /// Failures are non-fatal: tracking still works without a warm-up fix.
+  Future<void> _warmUpGps() async {
+    try {
+      final fix = await _locationRepository.getCurrentPosition();
+      if (fix == null) return;
+      _currentPosition = fix;
+      _lastAccuracyMeters = fix.accuracyMeters;
+      if (_state == RunTrackerState.ready) {
+        _gpsQuality = fix.accuracyMeters <= 12.0
+            ? GpsQuality.good
+            : GpsQuality.weak;
+      }
+    } catch (_) {
+      // Ignore warm-up failures; the live stream is the source of truth.
+    }
+  }
+
+  /// Recomputes derived live values (speed smoothing, elevation gain and
+  /// kilometre splits) after points change. Splits are recomputed only
+  /// when a kilometre boundary is crossed.
+  void _updateLiveDerived({double? instantaneousSpeedMetersPerSec}) {
+    if (instantaneousSpeedMetersPerSec != null &&
+        instantaneousSpeedMetersPerSec.isFinite &&
+        instantaneousSpeedMetersPerSec >= 0) {
+      final previous = _currentSpeedMetersPerSec;
+      _currentSpeedMetersPerSec = previous == null
+          ? instantaneousSpeedMetersPerSec
+          : (previous * 0.7) + (instantaneousSpeedMetersPerSec * 0.3);
+    }
+    _elevationGainMeters = RunCalculator.elevationGainMeters(_points);
+    final kmCount = (_distanceMeters / 1000.0).floor();
+    if (kmCount >= 1 && kmCount != _liveSplitKmCount) {
+      _liveSplitKmCount = kmCount;
+      _liveSplits = RunCalculator.computeSplits(_points);
+    }
+  }
 
   Future<void> _checkForRecoverableRun() async {
     final snapshot = await _activeRunStorage.load();
@@ -379,6 +488,7 @@ class RunTrackerViewModel extends ChangeNotifier {
       _onGpsFix,
       onError: (Object error) {
         _gpsQuality = GpsQuality.none;
+        _currentSpeedMetersPerSec = null;
         // TEMPORARY debug logging
         if (kDebugMode) {
           debugPrint(
@@ -415,7 +525,8 @@ class RunTrackerViewModel extends ChangeNotifier {
 
     final now = _clock();
     final startedAt = _startedAt;
-    final isBeforeStart = startedAt != null &&
+    final isBeforeStart =
+        startedAt != null &&
         fix.time.isBefore(startedAt.subtract(_stalePreStartGrace));
     final isTooOld = now.difference(fix.time) > _staleMaxAge;
     if (isBeforeStart || isTooOld) {
@@ -433,6 +544,7 @@ class RunTrackerViewModel extends ChangeNotifier {
 
     if (fix.accuracyMeters > RunCalculator.maxAccuracyMeters) {
       _gpsQuality = GpsQuality.weak;
+      _lastAccuracyMeters = fix.accuracyMeters;
       // TEMPORARY debug logging
       if (kDebugMode) {
         debugPrint(
@@ -445,8 +557,9 @@ class RunTrackerViewModel extends ChangeNotifier {
       return;
     }
 
-    final quality =
-        fix.accuracyMeters <= 12.0 ? GpsQuality.good : GpsQuality.weak;
+    final quality = fix.accuracyMeters <= 12.0
+        ? GpsQuality.good
+        : GpsQuality.weak;
 
     if (_points.isEmpty) {
       _speedRejectBuffer.clear();
@@ -457,10 +570,16 @@ class RunTrackerViewModel extends ChangeNotifier {
           elapsedSeconds: _movingSeconds,
           time: fix.time,
           accuracyMeters: fix.accuracyMeters,
+          altitudeMeters: fix.altitudeMeters,
           cumulativeMeters: 0.0,
         ),
       ];
       _gpsQuality = quality;
+      _currentPosition = fix;
+      _lastAccuracyMeters = fix.accuracyMeters;
+      _updateLiveDerived(
+        instantaneousSpeedMetersPerSec: fix.speed >= 0 ? fix.speed : null,
+      );
       // TEMPORARY debug logging
       if (kDebugMode) {
         debugPrint(
@@ -530,10 +649,18 @@ class RunTrackerViewModel extends ChangeNotifier {
         elapsedSeconds: _movingSeconds,
         time: fix.time,
         accuracyMeters: fix.accuracyMeters,
+        altitudeMeters: fix.altitudeMeters,
         cumulativeMeters: _distanceMeters,
       ),
     ];
     _gpsQuality = quality;
+    _currentPosition = fix;
+    _lastAccuracyMeters = fix.accuracyMeters;
+    _updateLiveDerived(
+      instantaneousSpeedMetersPerSec: effectiveDt > 0
+          ? segDist / effectiveDt
+          : (fix.speed >= 0 ? fix.speed : null),
+    );
     // TEMPORARY debug logging
     if (kDebugMode) {
       debugPrint(
@@ -594,6 +721,7 @@ class RunTrackerViewModel extends ChangeNotifier {
             elapsedSeconds: item.movingSeconds,
             time: item.fix.time,
             accuracyMeters: item.fix.accuracyMeters,
+            altitudeMeters: item.fix.altitudeMeters,
             cumulativeMeters: cumulative,
           ),
         );
@@ -603,6 +731,15 @@ class RunTrackerViewModel extends ChangeNotifier {
       _gpsQuality = group.last.fix.accuracyMeters <= 12.0
           ? GpsQuality.good
           : GpsQuality.weak;
+      _currentPosition = group.last.fix;
+      _lastAccuracyMeters = group.last.fix.accuracyMeters;
+      _liveSplits = [];
+      _liveSplitKmCount = 0;
+      _updateLiveDerived(
+        instantaneousSpeedMetersPerSec: group.last.fix.speed >= 0
+            ? group.last.fix.speed
+            : null,
+      );
       _speedRejectBuffer.clear();
       // TEMPORARY debug logging
       if (kDebugMode) {
@@ -627,12 +764,20 @@ class RunTrackerViewModel extends ChangeNotifier {
         elapsedSeconds: latest.movingSeconds,
         time: latest.fix.time,
         accuracyMeters: latest.fix.accuracyMeters,
+        altitudeMeters: latest.fix.altitudeMeters,
         cumulativeMeters: _distanceMeters,
       ),
     ];
     _gpsQuality = latest.fix.accuracyMeters <= 12.0
         ? GpsQuality.good
         : GpsQuality.weak;
+    _currentPosition = latest.fix;
+    _lastAccuracyMeters = latest.fix.accuracyMeters;
+    _updateLiveDerived(
+      instantaneousSpeedMetersPerSec: latest.fix.speed >= 0
+          ? latest.fix.speed
+          : null,
+    );
     _speedRejectBuffer.clear();
     // TEMPORARY debug logging
     if (kDebugMode) {

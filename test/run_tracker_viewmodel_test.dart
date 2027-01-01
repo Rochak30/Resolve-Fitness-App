@@ -13,12 +13,14 @@ const double _startLat = 27.7172;
 const double _startLng = 85.3240;
 const double _metersPerLatDegree = math.pi * 6371000.0 / 180.0;
 
-double _latAfterMeters(double meters) => _startLat + (meters / _metersPerLatDegree);
+double _latAfterMeters(double meters) =>
+    _startLat + (meters / _metersPerLatDegree);
 
 class _FakeLocationRepository implements LocationRepository {
   LocationPermission checkResult = LocationPermission.whileInUse;
   LocationPermission requestResult = LocationPermission.whileInUse;
   bool serviceEnabled = true;
+  GpsFix? currentPositionFix;
 
   final StreamController<GpsFix> _controller =
       StreamController<GpsFix>.broadcast();
@@ -37,6 +39,9 @@ class _FakeLocationRepository implements LocationRepository {
 
   @override
   Future<bool> openLocationSettings() async => true;
+
+  @override
+  Future<GpsFix?> getCurrentPosition() async => currentPositionFix;
 
   @override
   Stream<GpsFix> positions() => _controller.stream;
@@ -133,58 +138,59 @@ void main() {
       vm.dispose();
     });
 
-    test('distance accumulates from fake stream and ignores poor accuracy',
-        () async {
-      final vm = createVm();
-      await vm.prepare();
-      await vm.start();
+    test(
+      'distance accumulates from fake stream and ignores poor accuracy',
+      () async {
+        final vm = createVm();
+        await vm.prepare();
+        await vm.start();
 
-      final t0 = DateTime(2026, 12, 29, 7, 0, 0);
-      locationRepo.emit(
-        GpsFix(
-          lat: _startLat,
-          lng: _startLng,
-          accuracyMeters: 5.0,
-          time: t0,
-          speed: 3.0,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(vm.gpsQuality, GpsQuality.good);
-      expect(vm.points.length, 1);
+        final t0 = DateTime(2026, 12, 29, 7, 0, 0);
+        locationRepo.emit(
+          GpsFix(
+            lat: _startLat,
+            lng: _startLng,
+            accuracyMeters: 5.0,
+            time: t0,
+            speed: 3.0,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(vm.gpsQuality, GpsQuality.good);
+        expect(vm.points.length, 1);
 
-      // Poor accuracy fix (> 25m) must be ignored.
-      locationRepo.emit(
-        GpsFix(
-          lat: _latAfterMeters(100),
-          lng: _startLng,
-          accuracyMeters: 45.0,
-          time: t0.add(const Duration(seconds: 20)),
-          speed: 3.0,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(vm.points.length, 1);
-      expect(vm.distanceMeters, 0.0);
-      expect(vm.gpsQuality, GpsQuality.weak);
+        // Poor accuracy fix (> 25m) must be ignored.
+        locationRepo.emit(
+          GpsFix(
+            lat: _latAfterMeters(100),
+            lng: _startLng,
+            accuracyMeters: 45.0,
+            time: t0.add(const Duration(seconds: 20)),
+            speed: 3.0,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(vm.points.length, 1);
+        expect(vm.distanceMeters, 0.0);
+        expect(vm.gpsQuality, GpsQuality.weak);
 
-      
-      locationRepo.emit(
-        GpsFix(
-          lat: _latAfterMeters(60),
-          lng: _startLng,
-          accuracyMeters: 6.0,
-          time: t0.add(const Duration(seconds: 20)),
-          speed: 3.0,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(vm.points.length, 2);
-      expect(vm.distanceMeters, closeTo(60.0, 0.5));
-      expect(vm.gpsQuality, GpsQuality.good);
+        locationRepo.emit(
+          GpsFix(
+            lat: _latAfterMeters(60),
+            lng: _startLng,
+            accuracyMeters: 6.0,
+            time: t0.add(const Duration(seconds: 20)),
+            speed: 3.0,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(vm.points.length, 2);
+        expect(vm.distanceMeters, closeTo(60.0, 0.5));
+        expect(vm.gpsQuality, GpsQuality.good);
 
-      vm.dispose();
-    });
+        vm.dispose();
+      },
+    );
 
     test('too-short run is not saved and reports too short', () async {
       final vm = createVm();
@@ -288,9 +294,7 @@ void main() {
       vm4.dispose();
     });
 
-    test(
-        'bad first fix far away followed by 20 good fixes measures only the good fixes',
-        () async {
+    test('bad first fix far away followed by 20 good fixes measures only the good fixes', () async {
       final vm = createVm();
       await vm.prepare();
       await vm.start();
@@ -330,9 +334,7 @@ void main() {
       vm.dispose();
     });
 
-    test(
-        '2 km jump in the middle followed by 10 good fixes re-baselines without adding jump distance',
-        () async {
+    test('2 km jump in the middle followed by 10 good fixes re-baselines without adding jump distance', () async {
       final vm = createVm();
       await vm.prepare();
       await vm.start();
@@ -457,69 +459,161 @@ void main() {
     });
 
     test(
-        'poor accuracy fixes do not count toward the 5-fix re-baseline counter',
-        () async {
-      final vm = createVm();
-      await vm.prepare();
-      await vm.start();
+      'poor accuracy fixes do not count toward the 5-fix re-baseline counter',
+      () async {
+        final vm = createVm();
+        await vm.prepare();
+        await vm.start();
 
-      // Bad first fix 5 km away.
-      locationRepo.emit(
-        GpsFix(
-          lat: _latAfterMeters(5000),
-          lng: _startLng,
-          accuracyMeters: 5.0,
-          time: currentNow,
-          speed: 0.0,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-      expect(vm.points.length, 1);
-
-      // 4 good-accuracy consistent fixes + 3 poor-accuracy fixes interleaved.
-      for (var i = 0; i < 4; i++) {
-        currentNow = currentNow.add(const Duration(seconds: 3));
+        // Bad first fix 5 km away.
         locationRepo.emit(
           GpsFix(
-            lat: _latAfterMeters(i * 10.0),
+            lat: _latAfterMeters(5000),
+            lng: _startLng,
+            accuracyMeters: 5.0,
+            time: currentNow,
+            speed: 0.0,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        expect(vm.points.length, 1);
+
+        // 4 good-accuracy consistent fixes + 3 poor-accuracy fixes interleaved.
+        for (var i = 0; i < 4; i++) {
+          currentNow = currentNow.add(const Duration(seconds: 3));
+          locationRepo.emit(
+            GpsFix(
+              lat: _latAfterMeters(i * 10.0),
+              lng: _startLng,
+              accuracyMeters: 5.0,
+              time: currentNow,
+              speed: 3.3,
+            ),
+          );
+          currentNow = currentNow.add(const Duration(seconds: 1));
+          locationRepo.emit(
+            GpsFix(
+              lat: _latAfterMeters(i * 10.0 + 3.0),
+              lng: _startLng,
+              accuracyMeters: 50.0,
+              time: currentNow,
+              speed: 3.0,
+            ),
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+
+        // Only 4 speed-rejected fixes so far -> must NOT have re-baselined yet.
+        expect(vm.points.length, 1);
+        expect(vm.distanceMeters, 0.0);
+
+        // 5th good-accuracy consistent fix triggers re-baseline.
+        currentNow = currentNow.add(const Duration(seconds: 2));
+        locationRepo.emit(
+          GpsFix(
+            lat: _latAfterMeters(40.0),
             lng: _startLng,
             accuracyMeters: 5.0,
             time: currentNow,
             speed: 3.3,
           ),
         );
-        currentNow = currentNow.add(const Duration(seconds: 1));
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+
+        expect(vm.points.length, 5);
+        expect(vm.distanceMeters, closeTo(40.0, 0.5));
+
+        vm.dispose();
+      },
+    );
+
+    test('prepare warms up GPS and exposes the current position', () async {
+      locationRepo.currentPositionFix = GpsFix(
+        lat: _startLat,
+        lng: _startLng,
+        accuracyMeters: 8.0,
+        time: currentNow,
+        speed: 0.0,
+      );
+
+      final vm = createVm();
+      await vm.prepare();
+
+      expect(vm.state, RunTrackerState.ready);
+      expect(vm.currentPosition, isNotNull);
+      expect(vm.currentPosition!.lat, _startLat);
+      expect(vm.lastAccuracyMeters, 8.0);
+      expect(vm.gpsQuality, GpsQuality.good);
+
+      vm.dispose();
+    });
+
+    test(
+      'starting a fresh run clears any persisted unfinished snapshot',
+      () async {
+        final t0 = DateTime(2026, 12, 29, 7, 0, 0);
+        activeStorage.stored = ActiveRunSnapshot(
+          startedAt: t0,
+          state: 'paused',
+          movingSeconds: 60,
+          points: [
+            RoutePoint(
+              lat: _startLat,
+              lng: _startLng,
+              elapsedSeconds: 0,
+              time: t0,
+            ),
+          ],
+        );
+
+        final vm = createVm();
+        await vm.prepare();
+        expect(vm.hasRecoverableRun, isTrue);
+
+        await vm.start();
+        expect(activeStorage.clearCalls, greaterThanOrEqualTo(1));
+        expect(activeStorage.stored, isNull);
+        expect(vm.hasRecoverableRun, isFalse);
+
+        vm.dispose();
+      },
+    );
+
+    test('live derived values: speed, calories, elevation and km split update while tracking', () async {
+      final vm = createVm();
+      await vm.prepare();
+      await vm.start();
+      expect(vm.isWaitingForGps, isTrue);
+
+      // 12 fixes: start + 11 steps of 100 m every 25 s (4 m/s), altitude
+      // climbing 3 m per step.
+      for (var i = 0; i <= 11; i++) {
         locationRepo.emit(
           GpsFix(
-            lat: _latAfterMeters(i * 10.0 + 3.0),
+            lat: _latAfterMeters(i * 100.0),
             lng: _startLng,
-            accuracyMeters: 50.0,
+            accuracyMeters: 5.0,
             time: currentNow,
-            speed: 3.0,
+            speed: 4.0,
+            altitudeMeters: 100.0 + (i * 3.0),
           ),
         );
         await Future<void>.delayed(const Duration(milliseconds: 5));
+        if (i < 11) {
+          currentNow = currentNow.add(const Duration(seconds: 25));
+        }
       }
 
-      // Only 4 speed-rejected fixes so far -> must NOT have re-baselined yet.
-      expect(vm.points.length, 1);
-      expect(vm.distanceMeters, 0.0);
-
-      // 5th good-accuracy consistent fix triggers re-baseline.
-      currentNow = currentNow.add(const Duration(seconds: 2));
-      locationRepo.emit(
-        GpsFix(
-          lat: _latAfterMeters(40.0),
-          lng: _startLng,
-          accuracyMeters: 5.0,
-          time: currentNow,
-          speed: 3.3,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-
-      expect(vm.points.length, 5);
-      expect(vm.distanceMeters, closeTo(40.0, 0.5));
+      expect(vm.isWaitingForGps, isFalse);
+      expect(vm.distanceMeters, closeTo(1100.0, 2.0));
+      expect(vm.currentSpeedKmh, closeTo(14.4, 1.5));
+      expect(vm.estimatedCaloriesKcal, closeTo(77.0, 2.0));
+      expect(vm.elevationGainMeters, closeTo(33.0, 0.5));
+      expect(vm.lastCompletedSplit, isNotNull);
+      expect(vm.lastCompletedSplit!.km, 1);
+      expect(vm.distanceToNextKmMeters, closeTo(900.0, 2.0));
+      expect(vm.progressToNextKm, closeTo(0.1, 0.01));
+      expect(vm.points.last.altitudeMeters, 133.0);
 
       vm.dispose();
     });

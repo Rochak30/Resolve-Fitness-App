@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
 import 'package:resolve/core/run_calculator.dart';
 import 'package:resolve/model/completed_run.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/view/run/widgets/run_colors.dart';
 import 'package:resolve/view/run/widgets/run_formatters.dart';
 
@@ -61,10 +61,10 @@ class _RunSplitTableState extends State<RunSplitTable>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: ProfileColors.border),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: ProfileColors.dark.withValues(alpha: 0.05),
+            color: AppColors.dark.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -81,7 +81,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                   child: Text(
                     'KM',
                     style: AppTextStyles.labelSm.copyWith(
-                      color: ProfileColors.mid,
+                      color: AppColors.slate,
                     ),
                   ),
                 ),
@@ -90,7 +90,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                   child: Text(
                     'PACE',
                     style: AppTextStyles.labelSm.copyWith(
-                      color: ProfileColors.mid,
+                      color: AppColors.slate,
                     ),
                   ),
                 ),
@@ -99,7 +99,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                   child: Text(
                     'TIME',
                     style: AppTextStyles.labelSm.copyWith(
-                      color: ProfileColors.mid,
+                      color: AppColors.slate,
                     ),
                   ),
                 ),
@@ -109,7 +109,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                     'DIFF',
                     textAlign: TextAlign.right,
                     style: AppTextStyles.labelSm.copyWith(
-                      color: ProfileColors.mid,
+                      color: AppColors.slate,
                     ),
                   ),
                 ),
@@ -121,7 +121,7 @@ class _RunSplitTableState extends State<RunSplitTable>
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 16),
               child: Text(
                 'No split data recorded for this run.',
-                style: AppTextStyles.bodySm.copyWith(color: ProfileColors.mid),
+                style: AppTextStyles.bodySm.copyWith(color: AppColors.slate),
               ),
             )
           else
@@ -130,10 +130,8 @@ class _RunSplitTableState extends State<RunSplitTable>
                 split: splits[i],
                 index: i,
                 total: splits.length,
-                isFastest:
-                    !splits[i].isPartial && fastest?.km == splits[i].km,
-                isSlowest:
-                    !splits[i].isPartial && slowest?.km == splits[i].km,
+                isFastest: !splits[i].isPartial && fastest?.km == splits[i].km,
+                isSlowest: !splits[i].isPartial && slowest?.km == splits[i].km,
                 isSelected: widget.selectedKm == splits[i].km,
                 reduceMotion: reduceMotion,
               ),
@@ -159,12 +157,12 @@ class _RunSplitTableState extends State<RunSplitTable>
     );
 
     final Color? highlightBg = isSelected
-        ? ProfileColors.background
+        ? AppColors.background
         : isFastest
-            ? ProfileColors.accent.withValues(alpha: 0.16)
-            : isSlowest
-                ? RunColors.slowOrange.withValues(alpha: 0.12)
-                : null;
+        ? AppColors.teal.withValues(alpha: 0.16)
+        : isSlowest
+        ? RunColors.slowOrange.withValues(alpha: 0.12)
+        : null;
 
     final kmLabel = split.isPartial
         ? '${(split.distanceMeters / 1000.0).toStringAsFixed(2)} km'
@@ -186,9 +184,9 @@ class _RunSplitTableState extends State<RunSplitTable>
           decoration: BoxDecoration(
             color: highlightBg,
             border: Border(
-              top: const BorderSide(color: ProfileColors.border),
+              top: const BorderSide(color: AppColors.border),
               left: isSelected
-                  ? const BorderSide(color: ProfileColors.dark, width: 3.5)
+                  ? const BorderSide(color: AppColors.dark, width: 3.5)
                   : BorderSide.none,
             ),
           ),
@@ -203,7 +201,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                     Text(
                       kmLabel,
                       style: AppTextStyles.labelMd.copyWith(
-                        color: ProfileColors.dark,
+                        color: AppColors.dark,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -213,7 +211,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                       _SplitBadge(
                         label: isFastest ? 'Fastest' : 'Slowest',
                         color: isFastest
-                            ? ProfileColors.accent
+                            ? AppColors.teal
                             : RunColors.slowOrange,
                         darkText: isFastest,
                         reduceMotion: reduceMotion,
@@ -227,7 +225,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                 child: Text(
                   '$paceText /km',
                   style: AppTextStyles.bodyMd.copyWith(
-                    color: ProfileColors.dark,
+                    color: AppColors.dark,
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 1,
@@ -238,9 +236,7 @@ class _RunSplitTableState extends State<RunSplitTable>
                 flex: 2,
                 child: Text(
                   timeText,
-                  style: AppTextStyles.bodySm.copyWith(
-                    color: ProfileColors.mid,
-                  ),
+                  style: AppTextStyles.bodySm.copyWith(color: AppColors.slate),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -252,10 +248,10 @@ class _RunSplitTableState extends State<RunSplitTable>
                   textAlign: TextAlign.right,
                   style: AppTextStyles.labelMd.copyWith(
                     color: isFastest
-                        ? ProfileColors.dark
+                        ? AppColors.dark
                         : isSlowest
-                            ? RunColors.slowOrange
-                            : ProfileColors.mid,
+                        ? RunColors.slowOrange
+                        : AppColors.slate,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -342,7 +338,7 @@ class _SplitBadgeState extends State<_SplitBadge>
       child: Text(
         widget.label,
         style: AppTextStyles.labelSm.copyWith(
-          color: widget.darkText ? ProfileColors.dark : Colors.white,
+          color: widget.darkText ? AppColors.dark : Colors.white,
           fontSize: 9.5,
         ),
       ),
@@ -353,13 +349,17 @@ class _SplitBadgeState extends State<_SplitBadge>
     return ScaleTransition(
       scale: TweenSequence<double>([
         TweenSequenceItem(
-          tween: Tween(begin: 0.75, end: 1.08)
-              .chain(CurveTween(curve: Curves.easeOut)),
+          tween: Tween(
+            begin: 0.75,
+            end: 1.08,
+          ).chain(CurveTween(curve: Curves.easeOut)),
           weight: 55,
         ),
         TweenSequenceItem(
-          tween: Tween(begin: 1.08, end: 1.0)
-              .chain(CurveTween(curve: Curves.easeInOut)),
+          tween: Tween(
+            begin: 1.08,
+            end: 1.0,
+          ).chain(CurveTween(curve: Curves.easeInOut)),
           weight: 45,
         ),
       ]).animate(_popController),

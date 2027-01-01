@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resolve/core/app_text_styles.dart';
-import 'package:resolve/view/profile/profile_colors.dart';
+import 'package:resolve/core/app_colors.dart';
 import 'package:resolve/viewmodel/run_tracker_viewmodel.dart';
 
 class RunPermissionGate extends StatelessWidget {
@@ -33,15 +33,13 @@ class RunPermissionGate extends StatelessWidget {
       case RunTrackerState.notSignedIn:
         icon = Icons.lock_outline_rounded;
         title = 'Please log in';
-        body =
-            'Sign in to record runs, save your GPS route, and view per-kilometre splits.';
+        body = 'Sign in to record runs, save your GPS route, and view per-kilometre splits.';
         primaryLabel = 'Log in';
         primaryAction = onLogin;
       case RunTrackerState.locationServicesOff:
         icon = Icons.location_off_rounded;
         title = 'Turn on Location Services';
-        body =
-            'Resolve uses your location while you record a run, to measure distance and draw your route. It is saved only to your account.';
+        body = 'Resolve uses your location while you record a run, to measure distance and draw your route. It is saved only to your account.';
         primaryLabel = 'Open settings';
         primaryAction = onOpenSettings;
         secondaryLabel = 'I turned it on';
@@ -49,8 +47,7 @@ class RunPermissionGate extends StatelessWidget {
       case RunTrackerState.permissionDeniedForever:
         icon = Icons.settings_outlined;
         title = 'Location permission needed';
-        body =
-            'Location access was permanently denied. Enable location permission in app settings so Resolve can record your run.';
+        body = 'Location access was permanently denied. Enable location permission in app settings so Resolve can record your run.';
         primaryLabel = 'Open settings';
         primaryAction = onOpenSettings;
         secondaryLabel = 'Check again';
@@ -58,8 +55,7 @@ class RunPermissionGate extends StatelessWidget {
       case RunTrackerState.permissionDenied:
         icon = Icons.my_location_rounded;
         title = 'Location access required';
-        body =
-            'Resolve uses your location while you record a run, to measure distance and draw your route. It is saved only to your account.';
+        body = 'Resolve uses your location while you record a run, to measure distance and draw your route. It is saved only to your account.';
         primaryLabel = 'Allow';
         primaryAction = onAllow;
       case RunTrackerState.needsRationale:
@@ -71,8 +67,7 @@ class RunPermissionGate extends StatelessWidget {
       case RunTrackerState.error:
         icon = Icons.directions_run_rounded;
         title = 'Allow location for run tracking';
-        body =
-            'Resolve uses your location while you record a run, to measure distance and draw your route. It is saved only to your account.';
+        body = 'Resolve uses your location while you record a run, to measure distance and draw your route. It is saved only to your account.';
         primaryLabel = 'Allow';
         primaryAction = onAllow;
     }
@@ -86,10 +81,10 @@ class RunPermissionGate extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: ProfileColors.border),
+            border: Border.all(color: AppColors.border),
             boxShadow: [
               BoxShadow(
-                color: ProfileColors.dark.withValues(alpha: 0.06),
+                color: AppColors.dark.withValues(alpha: 0.06),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -102,26 +97,22 @@ class RunPermissionGate extends StatelessWidget {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: ProfileColors.accent.withValues(alpha: 0.24),
+                  color: AppColors.teal.withValues(alpha: 0.24),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 32, color: ProfileColors.dark),
+                child: Icon(icon, size: 32, color: AppColors.dark),
               ),
               const SizedBox(height: 18),
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.headlineSm.copyWith(
-                  color: ProfileColors.dark,
-                ),
+                style: AppTextStyles.headlineSm.copyWith(color: AppColors.dark),
               ),
               const SizedBox(height: 10),
               Text(
                 body,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMd.copyWith(
-                  color: ProfileColors.mid,
-                ),
+                style: AppTextStyles.bodyMd.copyWith(color: AppColors.slate),
               ),
               const SizedBox(height: 22),
               SizedBox(
@@ -130,7 +121,7 @@ class RunPermissionGate extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: primaryAction,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: ProfileColors.dark,
+                    backgroundColor: AppColors.green,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -150,7 +141,7 @@ class RunPermissionGate extends StatelessWidget {
                   child: Text(
                     secondaryLabel,
                     style: AppTextStyles.labelMd.copyWith(
-                      color: ProfileColors.mid,
+                      color: AppColors.slate,
                     ),
                   ),
                 ),

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:resolve/model/completed_run.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class ActiveRunSnapshot {
   final DateTime startedAt;
   final String state;
@@ -30,6 +29,7 @@ class ActiveRunSnapshot {
               'elapsedSeconds': p.elapsedSeconds,
               'time': p.time.toIso8601String(),
               if (p.accuracyMeters != null) 'accuracyMeters': p.accuracyMeters,
+              if (p.altitudeMeters != null) 'altitudeMeters': p.altitudeMeters,
               'cumulativeMeters': p.cumulativeMeters,
             },
           )
@@ -39,8 +39,9 @@ class ActiveRunSnapshot {
 
   factory ActiveRunSnapshot.fromJsonMap(Map<String, dynamic> map) {
     final rawStartedAt = map['startedAt'] as String?;
-    final startedAt =
-        rawStartedAt != null ? DateTime.tryParse(rawStartedAt) : null;
+    final startedAt = rawStartedAt != null
+        ? DateTime.tryParse(rawStartedAt)
+        : null;
     if (startedAt == null) {
       throw const FormatException('ActiveRunSnapshot missing startedAt.');
     }
@@ -60,14 +61,13 @@ class ActiveRunSnapshot {
   }
 }
 
-
 class ActiveRunStorage {
   static const String _storageKey = 'resolve_active_run_snapshot';
 
   final Future<SharedPreferences> Function() _prefsProvider;
 
   ActiveRunStorage({Future<SharedPreferences> Function()? prefsProvider})
-      : _prefsProvider = prefsProvider ?? SharedPreferences.getInstance;
+    : _prefsProvider = prefsProvider ?? SharedPreferences.getInstance;
 
   Future<void> save(ActiveRunSnapshot snapshot) async {
     final prefs = await _prefsProvider();
